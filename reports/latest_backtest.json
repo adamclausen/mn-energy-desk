@@ -1,0 +1,5973 @@
+{
+  "start_date": "2024-03-26",
+  "end_date": "2026-12-24",
+  "friction_usd_mmbtu": 0.04,
+  "load_mmbtu_per_day": 1000.0,
+  "horizon_days": 5,
+  "metrics": {
+    "spot_benchmark": {
+      "model_name": "spot_benchmark",
+      "display_name": "Buy Spot (0%)",
+      "days": 718,
+      "total_savings_usd": 0.0,
+      "avg_hedge_ratio": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown_usd": 0.0,
+      "calmar": 0.0,
+      "win_rate": 0.0,
+      "biggest_month": "2024-03",
+      "biggest_month_usd": 0.0,
+      "ex_outlier_savings_usd": 0.0,
+      "ex_outlier_sharpe": 0.0,
+      "cost_vol_reduction_pct": 0.0,
+      "brake_days": 0,
+      "friction_paid_usd": 0.0
+    },
+    "baseline_seasonal": {
+      "model_name": "baseline_seasonal",
+      "display_name": "Baseline: Seasonal + Trend",
+      "days": 718,
+      "total_savings_usd": -2744.04,
+      "avg_hedge_ratio": 0.396,
+      "sharpe": -1.05,
+      "max_drawdown_usd": 3337.39,
+      "calmar": -0.29,
+      "win_rate": 0.496,
+      "biggest_month": "2024-11",
+      "biggest_month_usd": 1347.73,
+      "ex_outlier_savings_usd": -4091.79,
+      "ex_outlier_sharpe": -1.66,
+      "cost_vol_reduction_pct": 0.0,
+      "brake_days": 0,
+      "friction_paid_usd": 1398.0
+    },
+    "challenger_storage_weather": {
+      "model_name": "challenger_storage_weather",
+      "display_name": "Challenger: Storage + Weather",
+      "days": 718,
+      "total_savings_usd": 1765.9,
+      "avg_hedge_ratio": 0.148,
+      "sharpe": 1.27,
+      "max_drawdown_usd": 1027.0,
+      "calmar": 0.6,
+      "win_rate": 0.308,
+      "biggest_month": "2026-10",
+      "biggest_month_usd": 767.72,
+      "ex_outlier_savings_usd": 998.17,
+      "ex_outlier_sharpe": 0.79,
+      "cost_vol_reduction_pct": 0.4,
+      "brake_days": 0,
+      "friction_paid_usd": 988.0
+    },
+    "ensemble_vol_sized": {
+      "model_name": "ensemble_vol_sized",
+      "display_name": "Champion: Blended + Vol-Sized",
+      "days": 718,
+      "total_savings_usd": 1268.69,
+      "avg_hedge_ratio": 0.186,
+      "sharpe": 0.8,
+      "max_drawdown_usd": 979.32,
+      "calmar": 0.45,
+      "win_rate": 0.368,
+      "biggest_month": "2024-11",
+      "biggest_month_usd": 893.76,
+      "ex_outlier_savings_usd": 374.95,
+      "ex_outlier_sharpe": 0.25,
+      "cost_vol_reduction_pct": 0.4,
+      "brake_days": 0,
+      "friction_paid_usd": 1012.0
+    }
+  },
+  "equity_curve": [
+    {
+      "date": "2024-03-26",
+      "spot": 2.585,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -69.81,
+      "challenger_storage_weather": -69.81,
+      "ensemble_vol_sized": -69.81
+    },
+    {
+      "date": "2024-03-27",
+      "spot": 2.58,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -65.11,
+      "challenger_storage_weather": -65.1,
+      "ensemble_vol_sized": -63.77
+    },
+    {
+      "date": "2024-03-28",
+      "spot": 2.551,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -99.58,
+      "challenger_storage_weather": -109.91,
+      "ensemble_vol_sized": -110.58
+    },
+    {
+      "date": "2024-03-29",
+      "spot": 2.509,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -147.53,
+      "challenger_storage_weather": -172.24,
+      "ensemble_vol_sized": -170.12
+    },
+    {
+      "date": "2024-04-01",
+      "spot": 2.481,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -183.41,
+      "challenger_storage_weather": -212.36,
+      "ensemble_vol_sized": -208.24
+    },
+    {
+      "date": "2024-04-02",
+      "spot": 2.441,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -240.99,
+      "challenger_storage_weather": -267.94,
+      "ensemble_vol_sized": -263.81
+    },
+    {
+      "date": "2024-04-03",
+      "spot": 2.385,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -311.85,
+      "challenger_storage_weather": -329.15,
+      "ensemble_vol_sized": -334.67
+    },
+    {
+      "date": "2024-04-04",
+      "spot": 2.323,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -373.82,
+      "challenger_storage_weather": -389.12,
+      "ensemble_vol_sized": -396.65
+    },
+    {
+      "date": "2024-04-05",
+      "spot": 2.27,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -420.41,
+      "challenger_storage_weather": -435.71,
+      "ensemble_vol_sized": -443.23
+    },
+    {
+      "date": "2024-04-08",
+      "spot": 2.215,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -491.04,
+      "challenger_storage_weather": -449.71,
+      "ensemble_vol_sized": -465.32
+    },
+    {
+      "date": "2024-04-09",
+      "spot": 2.147,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -573.03,
+      "challenger_storage_weather": -463.42,
+      "ensemble_vol_sized": -490.75
+    },
+    {
+      "date": "2024-04-10",
+      "spot": 2.109,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -624.64,
+      "challenger_storage_weather": -470.79,
+      "ensemble_vol_sized": -505.5
+    },
+    {
+      "date": "2024-04-11",
+      "spot": 2.072,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -654.53,
+      "challenger_storage_weather": -475.44,
+      "ensemble_vol_sized": -514.79
+    },
+    {
+      "date": "2024-04-12",
+      "spot": 2.084,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -672.26,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -519.04
+    },
+    {
+      "date": "2024-04-15",
+      "spot": 2.066,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -699.32,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -522.9
+    },
+    {
+      "date": "2024-04-16",
+      "spot": 2.05,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -697.97,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -522.35
+    },
+    {
+      "date": "2024-04-17",
+      "spot": 2.029,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -713.99,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -524.35
+    },
+    {
+      "date": "2024-04-18",
+      "spot": 2.011,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -706.79,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -524.35
+    },
+    {
+      "date": "2024-04-19",
+      "spot": 1.97,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -797.66,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -524.35
+    },
+    {
+      "date": "2024-04-22",
+      "spot": 1.99,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -823.07,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -524.35
+    },
+    {
+      "date": "2024-04-23",
+      "spot": 2.019,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -801.74,
+      "challenger_storage_weather": -477.44,
+      "ensemble_vol_sized": -524.35
+    },
+    {
+      "date": "2024-04-24",
+      "spot": 2.049,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -770.81,
+      "challenger_storage_weather": -475.02,
+      "ensemble_vol_sized": -517.09
+    },
+    {
+      "date": "2024-04-25",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -716.55,
+      "challenger_storage_weather": -458.27,
+      "ensemble_vol_sized": -488.96
+    },
+    {
+      "date": "2024-04-26",
+      "spot": 2.098,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -681.74,
+      "challenger_storage_weather": -442.86,
+      "ensemble_vol_sized": -471.55
+    },
+    {
+      "date": "2024-04-29",
+      "spot": 2.105,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -704.54,
+      "challenger_storage_weather": -448.86,
+      "ensemble_vol_sized": -478.6
+    },
+    {
+      "date": "2024-04-30",
+      "spot": 2.136,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -692.46,
+      "challenger_storage_weather": -450.33,
+      "ensemble_vol_sized": -474.56
+    },
+    {
+      "date": "2024-05-01",
+      "spot": 2.146,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -677.95,
+      "challenger_storage_weather": -445.08,
+      "ensemble_vol_sized": -467.5
+    },
+    {
+      "date": "2024-05-02",
+      "spot": 2.184,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -623.58,
+      "challenger_storage_weather": -420.03,
+      "ensemble_vol_sized": -431.92
+    },
+    {
+      "date": "2024-05-03",
+      "spot": 2.234,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -558.1,
+      "challenger_storage_weather": -386.28,
+      "ensemble_vol_sized": -391.74
+    },
+    {
+      "date": "2024-05-06",
+      "spot": 2.257,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -535.78,
+      "challenger_storage_weather": -377.86,
+      "ensemble_vol_sized": -379.84
+    },
+    {
+      "date": "2024-05-07",
+      "spot": 2.247,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -542.46,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -383.6
+    },
+    {
+      "date": "2024-05-08",
+      "spot": 2.248,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -506.59,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -376.63
+    },
+    {
+      "date": "2024-05-09",
+      "spot": 2.206,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -529.55,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -381.29
+    },
+    {
+      "date": "2024-05-10",
+      "spot": 2.152,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -610.42,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -406.95
+    },
+    {
+      "date": "2024-05-13",
+      "spot": 2.088,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -701.61,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -430.75
+    },
+    {
+      "date": "2024-05-14",
+      "spot": 2.001,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -776.18,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-15",
+      "spot": 1.935,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -855.7,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-16",
+      "spot": 1.892,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -903.32,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-17",
+      "spot": 1.863,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -949.96,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-20",
+      "spot": 1.839,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -986.3,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-21",
+      "spot": 1.861,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -970.78,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-22",
+      "spot": 1.891,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -958.5,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -434.75
+    },
+    {
+      "date": "2024-05-23",
+      "spot": 1.934,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -927.66,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -431.28
+    },
+    {
+      "date": "2024-05-24",
+      "spot": 1.971,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -905.44,
+      "challenger_storage_weather": -383.86,
+      "ensemble_vol_sized": -427.57
+    },
+    {
+      "date": "2024-05-27",
+      "spot": 2.072,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -855.95,
+      "challenger_storage_weather": -367.26,
+      "ensemble_vol_sized": -400.68
+    },
+    {
+      "date": "2024-05-28",
+      "spot": 2.165,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -761.94,
+      "challenger_storage_weather": -339.26,
+      "ensemble_vol_sized": -358.67
+    },
+    {
+      "date": "2024-05-29",
+      "spot": 2.238,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -663.0,
+      "challenger_storage_weather": -282.18,
+      "ensemble_vol_sized": -288.97
+    },
+    {
+      "date": "2024-05-30",
+      "spot": 2.329,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -545.63,
+      "challenger_storage_weather": -196.15,
+      "ensemble_vol_sized": -200.94
+    },
+    {
+      "date": "2024-05-31",
+      "spot": 2.394,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -421.18,
+      "challenger_storage_weather": -120.37,
+      "ensemble_vol_sized": -107.61
+    },
+    {
+      "date": "2024-06-03",
+      "spot": 2.38,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -422.26,
+      "challenger_storage_weather": -118.13,
+      "ensemble_vol_sized": -106.47
+    },
+    {
+      "date": "2024-06-04",
+      "spot": 2.34,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -428.7,
+      "challenger_storage_weather": -122.79,
+      "ensemble_vol_sized": -109.58
+    },
+    {
+      "date": "2024-06-05",
+      "spot": 2.304,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -451.83,
+      "challenger_storage_weather": -141.23,
+      "ensemble_vol_sized": -126.01
+    },
+    {
+      "date": "2024-06-06",
+      "spot": 2.246,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -561.92,
+      "challenger_storage_weather": -226.85,
+      "ensemble_vol_sized": -211.64
+    },
+    {
+      "date": "2024-06-07",
+      "spot": 2.211,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -642.85,
+      "challenger_storage_weather": -288.06,
+      "ensemble_vol_sized": -280.71
+    },
+    {
+      "date": "2024-06-10",
+      "spot": 2.169,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -681.86,
+      "challenger_storage_weather": -327.67,
+      "ensemble_vol_sized": -322.32
+    },
+    {
+      "date": "2024-06-11",
+      "spot": 2.17,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -679.79,
+      "challenger_storage_weather": -321.57,
+      "ensemble_vol_sized": -316.22
+    },
+    {
+      "date": "2024-06-12",
+      "spot": 2.182,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -677.47,
+      "challenger_storage_weather": -318.07,
+      "ensemble_vol_sized": -312.73
+    },
+    {
+      "date": "2024-06-13",
+      "spot": 2.181,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -680.85,
+      "challenger_storage_weather": -324.3,
+      "ensemble_vol_sized": -318.96
+    },
+    {
+      "date": "2024-06-14",
+      "spot": 2.169,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -699.4,
+      "challenger_storage_weather": -340.86,
+      "ensemble_vol_sized": -335.51
+    },
+    {
+      "date": "2024-06-17",
+      "spot": 2.191,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -674.64,
+      "challenger_storage_weather": -323.05,
+      "ensemble_vol_sized": -310.75
+    },
+    {
+      "date": "2024-06-18",
+      "spot": 2.203,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -661.78,
+      "challenger_storage_weather": -313.41,
+      "ensemble_vol_sized": -298.71
+    },
+    {
+      "date": "2024-06-19",
+      "spot": 2.205,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -670.8,
+      "challenger_storage_weather": -318.57,
+      "ensemble_vol_sized": -305.15
+    },
+    {
+      "date": "2024-06-20",
+      "spot": 2.192,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -671.88,
+      "challenger_storage_weather": -321.34,
+      "ensemble_vol_sized": -308.07
+    },
+    {
+      "date": "2024-06-21",
+      "spot": 2.175,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -672.35,
+      "challenger_storage_weather": -320.07,
+      "ensemble_vol_sized": -308.8
+    },
+    {
+      "date": "2024-06-24",
+      "spot": 2.128,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -701.48,
+      "challenger_storage_weather": -339.45,
+      "ensemble_vol_sized": -334.05
+    },
+    {
+      "date": "2024-06-25",
+      "spot": 2.087,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -745.53,
+      "challenger_storage_weather": -370.91,
+      "ensemble_vol_sized": -371.81
+    },
+    {
+      "date": "2024-06-26",
+      "spot": 2.046,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -806.72,
+      "challenger_storage_weather": -420.23,
+      "ensemble_vol_sized": -423.13
+    },
+    {
+      "date": "2024-06-27",
+      "spot": 2.023,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -834.32,
+      "challenger_storage_weather": -445.84,
+      "ensemble_vol_sized": -448.74
+    },
+    {
+      "date": "2024-06-28",
+      "spot": 2.01,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -854.32,
+      "challenger_storage_weather": -465.83,
+      "ensemble_vol_sized": -468.73
+    },
+    {
+      "date": "2024-07-01",
+      "spot": 1.991,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -854.98,
+      "challenger_storage_weather": -460.27,
+      "ensemble_vol_sized": -466.28
+    },
+    {
+      "date": "2024-07-02",
+      "spot": 1.977,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -859.69,
+      "challenger_storage_weather": -468.12,
+      "ensemble_vol_sized": -472.56
+    },
+    {
+      "date": "2024-07-03",
+      "spot": 1.947,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -873.35,
+      "challenger_storage_weather": -490.89,
+      "ensemble_vol_sized": -490.78
+    },
+    {
+      "date": "2024-07-04",
+      "spot": 1.922,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -886.93,
+      "challenger_storage_weather": -513.52,
+      "ensemble_vol_sized": -508.88
+    },
+    {
+      "date": "2024-07-05",
+      "spot": 1.911,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -910.91,
+      "challenger_storage_weather": -541.0,
+      "ensemble_vol_sized": -530.86
+    },
+    {
+      "date": "2024-07-08",
+      "spot": 1.913,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -903.22,
+      "challenger_storage_weather": -535.3,
+      "ensemble_vol_sized": -523.17
+    },
+    {
+      "date": "2024-07-09",
+      "spot": 1.92,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -909.84,
+      "challenger_storage_weather": -539.0,
+      "ensemble_vol_sized": -526.86
+    },
+    {
+      "date": "2024-07-10",
+      "spot": 1.937,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -902.13,
+      "challenger_storage_weather": -529.29,
+      "ensemble_vol_sized": -517.16
+    },
+    {
+      "date": "2024-07-11",
+      "spot": 1.951,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -889.05,
+      "challenger_storage_weather": -514.94,
+      "ensemble_vol_sized": -504.08
+    },
+    {
+      "date": "2024-07-12",
+      "spot": 1.955,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -891.34,
+      "challenger_storage_weather": -517.8,
+      "ensemble_vol_sized": -508.93
+    },
+    {
+      "date": "2024-07-15",
+      "spot": 1.952,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -876.86,
+      "challenger_storage_weather": -501.32,
+      "ensemble_vol_sized": -492.46
+    },
+    {
+      "date": "2024-07-16",
+      "spot": 1.941,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -885.38,
+      "challenger_storage_weather": -509.84,
+      "ensemble_vol_sized": -500.98
+    },
+    {
+      "date": "2024-07-17",
+      "spot": 1.931,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -899.04,
+      "challenger_storage_weather": -519.56,
+      "ensemble_vol_sized": -510.69
+    },
+    {
+      "date": "2024-07-18",
+      "spot": 1.938,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -904.43,
+      "challenger_storage_weather": -524.05,
+      "ensemble_vol_sized": -515.18
+    },
+    {
+      "date": "2024-07-19",
+      "spot": 1.932,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -920.33,
+      "challenger_storage_weather": -542.73,
+      "ensemble_vol_sized": -529.08
+    },
+    {
+      "date": "2024-07-22",
+      "spot": 1.941,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -903.42,
+      "challenger_storage_weather": -522.44,
+      "ensemble_vol_sized": -512.18
+    },
+    {
+      "date": "2024-07-23",
+      "spot": 1.944,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -900.42,
+      "challenger_storage_weather": -514.94,
+      "ensemble_vol_sized": -505.93
+    },
+    {
+      "date": "2024-07-24",
+      "spot": 1.944,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -895.25,
+      "challenger_storage_weather": -510.47,
+      "ensemble_vol_sized": -502.75
+    },
+    {
+      "date": "2024-07-25",
+      "spot": 1.906,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -919.04,
+      "challenger_storage_weather": -538.62,
+      "ensemble_vol_sized": -526.54
+    },
+    {
+      "date": "2024-07-26",
+      "spot": 1.87,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -941.31,
+      "challenger_storage_weather": -565.35,
+      "ensemble_vol_sized": -548.82
+    },
+    {
+      "date": "2024-07-29",
+      "spot": 1.864,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -958.46,
+      "challenger_storage_weather": -580.5,
+      "ensemble_vol_sized": -561.44
+    },
+    {
+      "date": "2024-07-30",
+      "spot": 1.853,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -982.87,
+      "challenger_storage_weather": -602.84,
+      "ensemble_vol_sized": -581.78
+    },
+    {
+      "date": "2024-07-31",
+      "spot": 1.831,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1006.41,
+      "challenger_storage_weather": -624.38,
+      "ensemble_vol_sized": -603.33
+    },
+    {
+      "date": "2024-08-01",
+      "spot": 1.843,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1000.74,
+      "challenger_storage_weather": -614.88,
+      "ensemble_vol_sized": -593.74
+    },
+    {
+      "date": "2024-08-02",
+      "spot": 1.829,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -991.05,
+      "challenger_storage_weather": -600.34,
+      "ensemble_vol_sized": -581.63
+    },
+    {
+      "date": "2024-08-05",
+      "spot": 1.759,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1032.85,
+      "challenger_storage_weather": -633.84,
+      "ensemble_vol_sized": -613.12
+    },
+    {
+      "date": "2024-08-06",
+      "spot": 1.692,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1081.28,
+      "challenger_storage_weather": -680.27,
+      "ensemble_vol_sized": -659.56
+    },
+    {
+      "date": "2024-08-07",
+      "spot": 1.644,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1121.38,
+      "challenger_storage_weather": -720.37,
+      "ensemble_vol_sized": -699.66
+    },
+    {
+      "date": "2024-08-08",
+      "spot": 1.589,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1223.4,
+      "challenger_storage_weather": -806.39,
+      "ensemble_vol_sized": -785.67
+    },
+    {
+      "date": "2024-08-09",
+      "spot": 1.552,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1266.7,
+      "challenger_storage_weather": -853.55,
+      "ensemble_vol_sized": -832.83
+    },
+    {
+      "date": "2024-08-12",
+      "spot": 1.55,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1270.98,
+      "challenger_storage_weather": -849.55,
+      "ensemble_vol_sized": -830.55
+    },
+    {
+      "date": "2024-08-13",
+      "spot": 1.524,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1272.78,
+      "challenger_storage_weather": -855.85,
+      "ensemble_vol_sized": -835.05
+    },
+    {
+      "date": "2024-08-14",
+      "spot": 1.499,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1284.96,
+      "challenger_storage_weather": -878.19,
+      "ensemble_vol_sized": -852.0
+    },
+    {
+      "date": "2024-08-15",
+      "spot": 1.45,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1306.53,
+      "challenger_storage_weather": -921.34,
+      "ensemble_vol_sized": -887.96
+    },
+    {
+      "date": "2024-08-16",
+      "spot": 1.415,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1330.68,
+      "challenger_storage_weather": -954.57,
+      "ensemble_vol_sized": -915.65
+    },
+    {
+      "date": "2024-08-19",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1375.2,
+      "challenger_storage_weather": -995.09,
+      "ensemble_vol_sized": -949.42
+    },
+    {
+      "date": "2024-08-20",
+      "spot": 1.375,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1386.46,
+      "challenger_storage_weather": -1006.17,
+      "ensemble_vol_sized": -958.49
+    },
+    {
+      "date": "2024-08-21",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1403.13,
+      "challenger_storage_weather": -1027.0,
+      "ensemble_vol_sized": -979.32
+    },
+    {
+      "date": "2024-08-22",
+      "spot": 1.379,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1404.23,
+      "challenger_storage_weather": -1023.2,
+      "ensemble_vol_sized": -978.98
+    },
+    {
+      "date": "2024-08-23",
+      "spot": 1.437,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1393.11,
+      "challenger_storage_weather": -1012.08,
+      "ensemble_vol_sized": -965.85
+    },
+    {
+      "date": "2024-08-26",
+      "spot": 1.474,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1377.54,
+      "challenger_storage_weather": -998.91,
+      "ensemble_vol_sized": -952.68
+    },
+    {
+      "date": "2024-08-27",
+      "spot": 1.535,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1333.19,
+      "challenger_storage_weather": -963.83,
+      "ensemble_vol_sized": -917.6
+    },
+    {
+      "date": "2024-08-28",
+      "spot": 1.587,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1287.75,
+      "challenger_storage_weather": -886.8,
+      "ensemble_vol_sized": -850.43
+    },
+    {
+      "date": "2024-08-29",
+      "spot": 1.605,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1242.48,
+      "challenger_storage_weather": -835.53,
+      "ensemble_vol_sized": -801.16
+    },
+    {
+      "date": "2024-08-30",
+      "spot": 1.622,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1258.93,
+      "challenger_storage_weather": -848.94,
+      "ensemble_vol_sized": -814.57
+    },
+    {
+      "date": "2024-09-02",
+      "spot": 1.671,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1222.53,
+      "challenger_storage_weather": -803.49,
+      "ensemble_vol_sized": -769.12
+    },
+    {
+      "date": "2024-09-03",
+      "spot": 1.687,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1211.11,
+      "challenger_storage_weather": -790.98,
+      "ensemble_vol_sized": -756.16
+    },
+    {
+      "date": "2024-09-04",
+      "spot": 1.711,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1167.33,
+      "challenger_storage_weather": -729.94,
+      "ensemble_vol_sized": -700.2
+    },
+    {
+      "date": "2024-09-05",
+      "spot": 1.752,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1099.41,
+      "challenger_storage_weather": -618.94,
+      "ensemble_vol_sized": -599.47
+    },
+    {
+      "date": "2024-09-06",
+      "spot": 1.751,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1090.78,
+      "challenger_storage_weather": -608.6,
+      "ensemble_vol_sized": -590.36
+    },
+    {
+      "date": "2024-09-09",
+      "spot": 1.763,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1124.24,
+      "challenger_storage_weather": -631.58,
+      "ensemble_vol_sized": -612.84
+    },
+    {
+      "date": "2024-09-10",
+      "spot": 1.791,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1105.01,
+      "challenger_storage_weather": -619.96,
+      "ensemble_vol_sized": -600.32
+    },
+    {
+      "date": "2024-09-11",
+      "spot": 1.758,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1094.33,
+      "challenger_storage_weather": -617.74,
+      "ensemble_vol_sized": -596.69
+    },
+    {
+      "date": "2024-09-12",
+      "spot": 1.707,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1119.43,
+      "challenger_storage_weather": -624.36,
+      "ensemble_vol_sized": -605.93
+    },
+    {
+      "date": "2024-09-13",
+      "spot": 1.643,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1155.43,
+      "challenger_storage_weather": -630.36,
+      "ensemble_vol_sized": -619.93
+    },
+    {
+      "date": "2024-09-16",
+      "spot": 1.542,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1288.7,
+      "challenger_storage_weather": -632.36,
+      "ensemble_vol_sized": -625.93
+    },
+    {
+      "date": "2024-09-17",
+      "spot": 1.446,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1506.7,
+      "challenger_storage_weather": -632.36,
+      "ensemble_vol_sized": -625.93
+    },
+    {
+      "date": "2024-09-18",
+      "spot": 1.408,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1562.11,
+      "challenger_storage_weather": -632.36,
+      "ensemble_vol_sized": -635.83
+    },
+    {
+      "date": "2024-09-19",
+      "spot": 1.378,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1597.82,
+      "challenger_storage_weather": -632.36,
+      "ensemble_vol_sized": -637.83
+    },
+    {
+      "date": "2024-09-20",
+      "spot": 1.395,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1601.44,
+      "challenger_storage_weather": -632.36,
+      "ensemble_vol_sized": -640.15
+    },
+    {
+      "date": "2024-09-23",
+      "spot": 1.424,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1592.24,
+      "challenger_storage_weather": -631.56,
+      "ensemble_vol_sized": -635.75
+    },
+    {
+      "date": "2024-09-24",
+      "spot": 1.427,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1586.62,
+      "challenger_storage_weather": -630.16,
+      "ensemble_vol_sized": -631.54
+    },
+    {
+      "date": "2024-09-25",
+      "spot": 1.438,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1571.14,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -621.8
+    },
+    {
+      "date": "2024-09-26",
+      "spot": 1.458,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1538.6,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -612.96
+    },
+    {
+      "date": "2024-09-27",
+      "spot": 1.47,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1547.73,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -616.96
+    },
+    {
+      "date": "2024-09-30",
+      "spot": 1.455,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1577.17,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -622.0
+    },
+    {
+      "date": "2024-10-01",
+      "spot": 1.475,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1559.78,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -624.0
+    },
+    {
+      "date": "2024-10-02",
+      "spot": 1.48,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1540.62,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -624.0
+    },
+    {
+      "date": "2024-10-03",
+      "spot": 1.496,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1522.3,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -624.0
+    },
+    {
+      "date": "2024-10-04",
+      "spot": 1.485,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1547.19,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -628.87
+    },
+    {
+      "date": "2024-10-07",
+      "spot": 1.467,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1543.09,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -628.17
+    },
+    {
+      "date": "2024-10-08",
+      "spot": 1.441,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1576.37,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -633.83
+    },
+    {
+      "date": "2024-10-09",
+      "spot": 1.421,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1589.25,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -635.83
+    },
+    {
+      "date": "2024-10-10",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1646.58,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -635.83
+    },
+    {
+      "date": "2024-10-11",
+      "spot": 1.369,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1690.11,
+      "challenger_storage_weather": -632.16,
+      "ensemble_vol_sized": -635.83
+    },
+    {
+      "date": "2024-10-14",
+      "spot": 1.374,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1684.86,
+      "challenger_storage_weather": -634.53,
+      "ensemble_vol_sized": -638.99
+    },
+    {
+      "date": "2024-10-15",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1690.07,
+      "challenger_storage_weather": -640.0,
+      "ensemble_vol_sized": -645.33
+    },
+    {
+      "date": "2024-10-16",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1686.03,
+      "challenger_storage_weather": -639.42,
+      "ensemble_vol_sized": -643.89
+    },
+    {
+      "date": "2024-10-17",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1687.98,
+      "challenger_storage_weather": -640.25,
+      "ensemble_vol_sized": -646.72
+    },
+    {
+      "date": "2024-10-18",
+      "spot": 1.355,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1704.81,
+      "challenger_storage_weather": -645.96,
+      "ensemble_vol_sized": -652.28
+    },
+    {
+      "date": "2024-10-21",
+      "spot": 1.374,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1707.14,
+      "challenger_storage_weather": -656.21,
+      "ensemble_vol_sized": -662.57
+    },
+    {
+      "date": "2024-10-22",
+      "spot": 1.41,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1679.95,
+      "challenger_storage_weather": -640.09,
+      "ensemble_vol_sized": -648.44
+    },
+    {
+      "date": "2024-10-23",
+      "spot": 1.435,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1641.5,
+      "challenger_storage_weather": -620.73,
+      "ensemble_vol_sized": -622.81
+    },
+    {
+      "date": "2024-10-24",
+      "spot": 1.479,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1583.51,
+      "challenger_storage_weather": -596.95,
+      "ensemble_vol_sized": -584.15
+    },
+    {
+      "date": "2024-10-25",
+      "spot": 1.496,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1527.26,
+      "challenger_storage_weather": -586.39,
+      "ensemble_vol_sized": -568.31
+    },
+    {
+      "date": "2024-10-28",
+      "spot": 1.5,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1517.17,
+      "challenger_storage_weather": -586.98,
+      "ensemble_vol_sized": -564.08
+    },
+    {
+      "date": "2024-10-29",
+      "spot": 1.502,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1534.89,
+      "challenger_storage_weather": -588.98,
+      "ensemble_vol_sized": -568.94
+    },
+    {
+      "date": "2024-10-30",
+      "spot": 1.528,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1505.99,
+      "challenger_storage_weather": -588.98,
+      "ensemble_vol_sized": -563.69
+    },
+    {
+      "date": "2024-10-31",
+      "spot": 1.553,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1516.17,
+      "challenger_storage_weather": -588.98,
+      "ensemble_vol_sized": -565.05
+    },
+    {
+      "date": "2024-11-01",
+      "spot": 1.598,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1438.04,
+      "challenger_storage_weather": -588.98,
+      "ensemble_vol_sized": -548.62
+    },
+    {
+      "date": "2024-11-04",
+      "spot": 1.648,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1361.21,
+      "challenger_storage_weather": -543.52,
+      "ensemble_vol_sized": -493.48
+    },
+    {
+      "date": "2024-11-05",
+      "spot": 1.694,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1292.75,
+      "challenger_storage_weather": -500.54,
+      "ensemble_vol_sized": -442.67
+    },
+    {
+      "date": "2024-11-06",
+      "spot": 1.773,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1204.45,
+      "challenger_storage_weather": -460.59,
+      "ensemble_vol_sized": -383.94
+    },
+    {
+      "date": "2024-11-07",
+      "spot": 1.831,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1138.95,
+      "challenger_storage_weather": -435.59,
+      "ensemble_vol_sized": -354.19
+    },
+    {
+      "date": "2024-11-08",
+      "spot": 1.919,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -985.66,
+      "challenger_storage_weather": -372.05,
+      "ensemble_vol_sized": -266.44
+    },
+    {
+      "date": "2024-11-11",
+      "spot": 1.998,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -822.1,
+      "challenger_storage_weather": -265.43,
+      "ensemble_vol_sized": -145.08
+    },
+    {
+      "date": "2024-11-12",
+      "spot": 2.05,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -640.66,
+      "challenger_storage_weather": -171.73,
+      "ensemble_vol_sized": -21.46
+    },
+    {
+      "date": "2024-11-13",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -582.06,
+      "challenger_storage_weather": -148.69,
+      "ensemble_vol_sized": 16.09
+    },
+    {
+      "date": "2024-11-14",
+      "spot": 2.101,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -503.73,
+      "challenger_storage_weather": -129.74,
+      "ensemble_vol_sized": 52.26
+    },
+    {
+      "date": "2024-11-15",
+      "spot": 2.062,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -534.66,
+      "challenger_storage_weather": -137.11,
+      "ensemble_vol_sized": 40.16
+    },
+    {
+      "date": "2024-11-18",
+      "spot": 2.036,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -616.43,
+      "challenger_storage_weather": -154.44,
+      "ensemble_vol_sized": 2.38
+    },
+    {
+      "date": "2024-11-19",
+      "spot": 2.053,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -605.86,
+      "challenger_storage_weather": -153.24,
+      "ensemble_vol_sized": 8.71
+    },
+    {
+      "date": "2024-11-20",
+      "spot": 2.048,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -682.63,
+      "challenger_storage_weather": -180.66,
+      "ensemble_vol_sized": -35.16
+    },
+    {
+      "date": "2024-11-21",
+      "spot": 2.057,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -699.56,
+      "challenger_storage_weather": -187.25,
+      "ensemble_vol_sized": -46.05
+    },
+    {
+      "date": "2024-11-22",
+      "spot": 2.134,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -590.61,
+      "challenger_storage_weather": -122.28,
+      "ensemble_vol_sized": 32.42
+    },
+    {
+      "date": "2024-11-25",
+      "spot": 2.207,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -489.91,
+      "challenger_storage_weather": -61.86,
+      "ensemble_vol_sized": 102.91
+    },
+    {
+      "date": "2024-11-26",
+      "spot": 2.251,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -413.86,
+      "challenger_storage_weather": -30.5,
+      "ensemble_vol_sized": 149.6
+    },
+    {
+      "date": "2024-11-27",
+      "spot": 2.306,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -320.49,
+      "challenger_storage_weather": 19.52,
+      "ensemble_vol_sized": 210.29
+    },
+    {
+      "date": "2024-11-28",
+      "spot": 2.343,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -200.87,
+      "challenger_storage_weather": 102.51,
+      "ensemble_vol_sized": 304.16
+    },
+    {
+      "date": "2024-11-29",
+      "spot": 2.341,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -168.42,
+      "challenger_storage_weather": 124.39,
+      "ensemble_vol_sized": 328.69
+    },
+    {
+      "date": "2024-12-02",
+      "spot": 2.309,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -219.61,
+      "challenger_storage_weather": 97.99,
+      "ensemble_vol_sized": 297.9
+    },
+    {
+      "date": "2024-12-03",
+      "spot": 2.253,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -280.64,
+      "challenger_storage_weather": 69.48,
+      "ensemble_vol_sized": 263.31
+    },
+    {
+      "date": "2024-12-04",
+      "spot": 2.172,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -446.71,
+      "challenger_storage_weather": -13.56,
+      "ensemble_vol_sized": 154.55
+    },
+    {
+      "date": "2024-12-05",
+      "spot": 2.14,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -559.62,
+      "challenger_storage_weather": -94.34,
+      "ensemble_vol_sized": 77.77
+    },
+    {
+      "date": "2024-12-06",
+      "spot": 2.107,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -656.73,
+      "challenger_storage_weather": -180.99,
+      "ensemble_vol_sized": -8.88
+    },
+    {
+      "date": "2024-12-09",
+      "spot": 2.086,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -722.41,
+      "challenger_storage_weather": -244.67,
+      "ensemble_vol_sized": -68.19
+    },
+    {
+      "date": "2024-12-10",
+      "spot": 2.076,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -716.19,
+      "challenger_storage_weather": -235.54,
+      "ensemble_vol_sized": -59.98
+    },
+    {
+      "date": "2024-12-11",
+      "spot": 2.092,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -688.32,
+      "challenger_storage_weather": -187.45,
+      "ensemble_vol_sized": -19.0
+    },
+    {
+      "date": "2024-12-12",
+      "spot": 2.075,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -727.97,
+      "challenger_storage_weather": -242.95,
+      "ensemble_vol_sized": -66.57
+    },
+    {
+      "date": "2024-12-13",
+      "spot": 2.076,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -742.7,
+      "challenger_storage_weather": -264.04,
+      "ensemble_vol_sized": -84.48
+    },
+    {
+      "date": "2024-12-16",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -756.17,
+      "challenger_storage_weather": -284.41,
+      "ensemble_vol_sized": -100.12
+    },
+    {
+      "date": "2024-12-17",
+      "spot": 2.1,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -713.14,
+      "challenger_storage_weather": -268.4,
+      "ensemble_vol_sized": -73.11
+    },
+    {
+      "date": "2024-12-18",
+      "spot": 2.098,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -703.38,
+      "challenger_storage_weather": -264.49,
+      "ensemble_vol_sized": -67.25
+    },
+    {
+      "date": "2024-12-19",
+      "spot": 2.118,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -683.73,
+      "challenger_storage_weather": -254.06,
+      "ensemble_vol_sized": -52.41
+    },
+    {
+      "date": "2024-12-20",
+      "spot": 2.128,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -681.2,
+      "challenger_storage_weather": -254.72,
+      "ensemble_vol_sized": -51.07
+    },
+    {
+      "date": "2024-12-23",
+      "spot": 2.146,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -676.46,
+      "challenger_storage_weather": -253.98,
+      "ensemble_vol_sized": -48.76
+    },
+    {
+      "date": "2024-12-24",
+      "spot": 2.116,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -667.01,
+      "challenger_storage_weather": -250.25,
+      "ensemble_vol_sized": -40.17
+    },
+    {
+      "date": "2024-12-25",
+      "spot": 2.112,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -647.87,
+      "challenger_storage_weather": -247.68,
+      "ensemble_vol_sized": -31.37
+    },
+    {
+      "date": "2024-12-26",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -697.22,
+      "challenger_storage_weather": -266.9,
+      "ensemble_vol_sized": -59.2
+    },
+    {
+      "date": "2024-12-27",
+      "spot": 2.091,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -735.91,
+      "challenger_storage_weather": -292.91,
+      "ensemble_vol_sized": -86.88
+    },
+    {
+      "date": "2024-12-30",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -810.04,
+      "challenger_storage_weather": -326.56,
+      "ensemble_vol_sized": -127.95
+    },
+    {
+      "date": "2024-12-31",
+      "spot": 2.134,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -739.37,
+      "challenger_storage_weather": -300.56,
+      "ensemble_vol_sized": -81.28
+    },
+    {
+      "date": "2025-01-01",
+      "spot": 2.183,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -680.87,
+      "challenger_storage_weather": -289.12,
+      "ensemble_vol_sized": -47.67
+    },
+    {
+      "date": "2025-01-02",
+      "spot": 2.232,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -583.56,
+      "challenger_storage_weather": -258.68,
+      "ensemble_vol_sized": 6.39
+    },
+    {
+      "date": "2025-01-03",
+      "spot": 2.268,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -558.38,
+      "challenger_storage_weather": -250.53,
+      "ensemble_vol_sized": 20.7
+    },
+    {
+      "date": "2025-01-06",
+      "spot": 2.309,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -495.76,
+      "challenger_storage_weather": -227.48,
+      "ensemble_vol_sized": 58.27
+    },
+    {
+      "date": "2025-01-07",
+      "spot": 2.379,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -390.93,
+      "challenger_storage_weather": -180.32,
+      "ensemble_vol_sized": 122.48
+    },
+    {
+      "date": "2025-01-08",
+      "spot": 2.455,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -287.21,
+      "challenger_storage_weather": -120.5,
+      "ensemble_vol_sized": 192.28
+    },
+    {
+      "date": "2025-01-09",
+      "spot": 2.555,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -96.33,
+      "challenger_storage_weather": 22.33,
+      "ensemble_vol_sized": 337.11
+    },
+    {
+      "date": "2025-01-10",
+      "spot": 2.625,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 43.2,
+      "challenger_storage_weather": 159.86,
+      "ensemble_vol_sized": 464.85
+    },
+    {
+      "date": "2025-01-13",
+      "spot": 2.697,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 226.69,
+      "challenger_storage_weather": 356.64,
+      "ensemble_vol_sized": 646.34
+    },
+    {
+      "date": "2025-01-14",
+      "spot": 2.742,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 350.62,
+      "challenger_storage_weather": 475.44,
+      "ensemble_vol_sized": 755.99
+    },
+    {
+      "date": "2025-01-15",
+      "spot": 2.729,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 389.13,
+      "challenger_storage_weather": 511.95,
+      "ensemble_vol_sized": 789.76
+    },
+    {
+      "date": "2025-01-16",
+      "spot": 2.687,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 331.17,
+      "challenger_storage_weather": 459.72,
+      "ensemble_vol_sized": 741.25
+    },
+    {
+      "date": "2025-01-17",
+      "spot": 2.661,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 275.25,
+      "challenger_storage_weather": 405.8,
+      "ensemble_vol_sized": 691.19
+    },
+    {
+      "date": "2025-01-20",
+      "spot": 2.606,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 172.31,
+      "challenger_storage_weather": 329.63,
+      "ensemble_vol_sized": 611.66
+    },
+    {
+      "date": "2025-01-21",
+      "spot": 2.564,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 25.52,
+      "challenger_storage_weather": 247.66,
+      "ensemble_vol_sized": 509.42
+    },
+    {
+      "date": "2025-01-22",
+      "spot": 2.548,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -9.52,
+      "challenger_storage_weather": 228.73,
+      "ensemble_vol_sized": 484.84
+    },
+    {
+      "date": "2025-01-23",
+      "spot": 2.551,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -11.69,
+      "challenger_storage_weather": 224.66,
+      "ensemble_vol_sized": 480.74
+    },
+    {
+      "date": "2025-01-24",
+      "spot": 2.526,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -53.27,
+      "challenger_storage_weather": 210.19,
+      "ensemble_vol_sized": 455.79
+    },
+    {
+      "date": "2025-01-27",
+      "spot": 2.541,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -26.95,
+      "challenger_storage_weather": 209.33,
+      "ensemble_vol_sized": 464.38
+    },
+    {
+      "date": "2025-01-28",
+      "spot": 2.542,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -49.07,
+      "challenger_storage_weather": 196.75,
+      "ensemble_vol_sized": 450.5
+    },
+    {
+      "date": "2025-01-29",
+      "spot": 2.57,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -24.85,
+      "challenger_storage_weather": 205.76,
+      "ensemble_vol_sized": 463.71
+    },
+    {
+      "date": "2025-01-30",
+      "spot": 2.609,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2.31,
+      "challenger_storage_weather": 215.98,
+      "ensemble_vol_sized": 476.03
+    },
+    {
+      "date": "2025-01-31",
+      "spot": 2.683,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 92.57,
+      "challenger_storage_weather": 273.31,
+      "ensemble_vol_sized": 545.24
+    },
+    {
+      "date": "2025-02-03",
+      "spot": 2.744,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 204.96,
+      "challenger_storage_weather": 284.71,
+      "ensemble_vol_sized": 589.74
+    },
+    {
+      "date": "2025-02-04",
+      "spot": 2.778,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 311.55,
+      "challenger_storage_weather": 304.45,
+      "ensemble_vol_sized": 639.1
+    },
+    {
+      "date": "2025-02-05",
+      "spot": 2.82,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 401.86,
+      "challenger_storage_weather": 319.83,
+      "ensemble_vol_sized": 677.56
+    },
+    {
+      "date": "2025-02-06",
+      "spot": 2.821,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 436.72,
+      "challenger_storage_weather": 325.64,
+      "ensemble_vol_sized": 692.08
+    },
+    {
+      "date": "2025-02-07",
+      "spot": 2.798,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 399.18,
+      "challenger_storage_weather": 315.44,
+      "ensemble_vol_sized": 673.68
+    },
+    {
+      "date": "2025-02-10",
+      "spot": 2.79,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 356.91,
+      "challenger_storage_weather": 295.19,
+      "ensemble_vol_sized": 648.92
+    },
+    {
+      "date": "2025-02-11",
+      "spot": 2.813,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 385.19,
+      "challenger_storage_weather": 309.86,
+      "ensemble_vol_sized": 669.46
+    },
+    {
+      "date": "2025-02-12",
+      "spot": 2.839,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 365.17,
+      "challenger_storage_weather": 300.76,
+      "ensemble_vol_sized": 656.54
+    },
+    {
+      "date": "2025-02-13",
+      "spot": 2.884,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 413.79,
+      "challenger_storage_weather": 333.84,
+      "ensemble_vol_sized": 695.47
+    },
+    {
+      "date": "2025-02-14",
+      "spot": 2.901,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 485.79,
+      "challenger_storage_weather": 393.84,
+      "ensemble_vol_sized": 757.47
+    },
+    {
+      "date": "2025-02-17",
+      "spot": 2.895,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 522.07,
+      "challenger_storage_weather": 428.12,
+      "ensemble_vol_sized": 791.75
+    },
+    {
+      "date": "2025-02-18",
+      "spot": 2.888,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 530.72,
+      "challenger_storage_weather": 434.64,
+      "ensemble_vol_sized": 798.27
+    },
+    {
+      "date": "2025-02-19",
+      "spot": 2.856,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 446.63,
+      "challenger_storage_weather": 385.86,
+      "ensemble_vol_sized": 744.03
+    },
+    {
+      "date": "2025-02-20",
+      "spot": 2.859,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 374.95,
+      "challenger_storage_weather": 351.28,
+      "ensemble_vol_sized": 698.41
+    },
+    {
+      "date": "2025-02-21",
+      "spot": 2.9,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 409.74,
+      "challenger_storage_weather": 371.35,
+      "ensemble_vol_sized": 724.17
+    },
+    {
+      "date": "2025-02-24",
+      "spot": 2.929,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 480.57,
+      "challenger_storage_weather": 444.35,
+      "ensemble_vol_sized": 794.08
+    },
+    {
+      "date": "2025-02-25",
+      "spot": 2.952,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 539.79,
+      "challenger_storage_weather": 515.41,
+      "ensemble_vol_sized": 863.14
+    },
+    {
+      "date": "2025-02-26",
+      "spot": 2.941,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 581.67,
+      "challenger_storage_weather": 576.8,
+      "ensemble_vol_sized": 921.66
+    },
+    {
+      "date": "2025-02-27",
+      "spot": 2.909,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 531.16,
+      "challenger_storage_weather": 513.74,
+      "ensemble_vol_sized": 863.44
+    },
+    {
+      "date": "2025-02-28",
+      "spot": 2.857,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 423.68,
+      "challenger_storage_weather": 414.88,
+      "ensemble_vol_sized": 766.58
+    },
+    {
+      "date": "2025-03-03",
+      "spot": 2.778,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 337.71,
+      "challenger_storage_weather": 347.81,
+      "ensemble_vol_sized": 699.52
+    },
+    {
+      "date": "2025-03-04",
+      "spot": 2.701,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 201.18,
+      "challenger_storage_weather": 310.99,
+      "ensemble_vol_sized": 631.46
+    },
+    {
+      "date": "2025-03-05",
+      "spot": 2.683,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 149.55,
+      "challenger_storage_weather": 293.11,
+      "ensemble_vol_sized": 605.0
+    },
+    {
+      "date": "2025-03-06",
+      "spot": 2.607,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": 51.23,
+      "challenger_storage_weather": 277.07,
+      "ensemble_vol_sized": 554.83
+    },
+    {
+      "date": "2025-03-07",
+      "spot": 2.554,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -33.95,
+      "challenger_storage_weather": 266.42,
+      "ensemble_vol_sized": 520.89
+    },
+    {
+      "date": "2025-03-10",
+      "spot": 2.547,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -33.02,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 517.31
+    },
+    {
+      "date": "2025-03-11",
+      "spot": 2.531,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -44.39,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 515.68
+    },
+    {
+      "date": "2025-03-12",
+      "spot": 2.491,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -129.43,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 505.3
+    },
+    {
+      "date": "2025-03-13",
+      "spot": 2.502,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -120.16,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 506.91
+    },
+    {
+      "date": "2025-03-14",
+      "spot": 2.492,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -125.71,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 504.03
+    },
+    {
+      "date": "2025-03-17",
+      "spot": 2.5,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -127.73,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 502.02
+    },
+    {
+      "date": "2025-03-18",
+      "spot": 2.478,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -132.99,
+      "challenger_storage_weather": 264.42,
+      "ensemble_vol_sized": 498.39
+    },
+    {
+      "date": "2025-03-19",
+      "spot": 2.482,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -140.53,
+      "challenger_storage_weather": 261.63,
+      "ensemble_vol_sized": 495.23
+    },
+    {
+      "date": "2025-03-20",
+      "spot": 2.5,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -155.98,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 488.68
+    },
+    {
+      "date": "2025-03-21",
+      "spot": 2.508,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -130.67,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 494.31
+    },
+    {
+      "date": "2025-03-24",
+      "spot": 2.492,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -150.93,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 489.8
+    },
+    {
+      "date": "2025-03-25",
+      "spot": 2.529,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -92.64,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 510.41
+    },
+    {
+      "date": "2025-03-26",
+      "spot": 2.523,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -91.15,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 509.97
+    },
+    {
+      "date": "2025-03-27",
+      "spot": 2.489,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -149.77,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 488.42
+    },
+    {
+      "date": "2025-03-28",
+      "spot": 2.467,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -160.0,
+      "challenger_storage_weather": 259.63,
+      "ensemble_vol_sized": 485.02
+    },
+    {
+      "date": "2025-03-31",
+      "spot": 2.462,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -160.49,
+      "challenger_storage_weather": 257.82,
+      "ensemble_vol_sized": 483.77
+    },
+    {
+      "date": "2025-04-01",
+      "spot": 2.413,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -237.84,
+      "challenger_storage_weather": 250.49,
+      "ensemble_vol_sized": 445.09
+    },
+    {
+      "date": "2025-04-02",
+      "spot": 2.362,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -297.38,
+      "challenger_storage_weather": 244.09,
+      "ensemble_vol_sized": 417.52
+    },
+    {
+      "date": "2025-04-03",
+      "spot": 2.314,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -353.97,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 395.05
+    },
+    {
+      "date": "2025-04-04",
+      "spot": 2.262,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -400.8,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 377.49
+    },
+    {
+      "date": "2025-04-07",
+      "spot": 2.169,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -521.53,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-08",
+      "spot": 2.065,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -622.21,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-09",
+      "spot": 1.942,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -727.32,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-10",
+      "spot": 1.798,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -893.47,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-11",
+      "spot": 1.644,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1061.76,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-14",
+      "spot": 1.52,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1177.82,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-15",
+      "spot": 1.432,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1251.5,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-16",
+      "spot": 1.378,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1279.9,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-17",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1288.88,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-18",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1290.88,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-21",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1292.88,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-22",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1294.88,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-23",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1296.88,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-24",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1297.44,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-25",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1299.27,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-28",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1297.11,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-29",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1294.94,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-04-30",
+      "spot": 1.392,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1282.46,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-01",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1282.98,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-02",
+      "spot": 1.387,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1272.02,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-05",
+      "spot": 1.387,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1264.89,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-06",
+      "spot": 1.387,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1255.76,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-07",
+      "spot": 1.36,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1326.39,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 371.49
+    },
+    {
+      "date": "2025-05-08",
+      "spot": 1.371,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1327.13,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 370.54
+    },
+    {
+      "date": "2025-05-09",
+      "spot": 1.369,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1326.67,
+      "challenger_storage_weather": 242.09,
+      "ensemble_vol_sized": 369.36
+    },
+    {
+      "date": "2025-05-12",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1320.76,
+      "challenger_storage_weather": 240.06,
+      "ensemble_vol_sized": 370.32
+    },
+    {
+      "date": "2025-05-13",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1314.84,
+      "challenger_storage_weather": 242.04,
+      "ensemble_vol_sized": 373.28
+    },
+    {
+      "date": "2025-05-14",
+      "spot": 1.374,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1321.1,
+      "challenger_storage_weather": 240.33,
+      "ensemble_vol_sized": 369.57
+    },
+    {
+      "date": "2025-05-15",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1343.28,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 365.53
+    },
+    {
+      "date": "2025-05-16",
+      "spot": 1.382,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1334.18,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 365.11
+    },
+    {
+      "date": "2025-05-19",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1321.78,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-20",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1307.94,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-21",
+      "spot": 1.377,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1323.69,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-22",
+      "spot": 1.377,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1319.52,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-23",
+      "spot": 1.359,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1363.44,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-26",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1379.69,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-27",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1379.04,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-28",
+      "spot": 1.369,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1375.35,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-29",
+      "spot": 1.373,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1369.31,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-05-30",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1361.03,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-06-02",
+      "spot": 1.393,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1361.18,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-06-03",
+      "spot": 1.412,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1339.63,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-06-04",
+      "spot": 1.4,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1341.97,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 363.11
+    },
+    {
+      "date": "2025-06-05",
+      "spot": 1.406,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1329.28,
+      "challenger_storage_weather": 236.33,
+      "ensemble_vol_sized": 362.93
+    },
+    {
+      "date": "2025-06-06",
+      "spot": 1.399,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1331.8,
+      "challenger_storage_weather": 233.97,
+      "ensemble_vol_sized": 360.21
+    },
+    {
+      "date": "2025-06-09",
+      "spot": 1.414,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1338.08,
+      "challenger_storage_weather": 230.18,
+      "ensemble_vol_sized": 355.52
+    },
+    {
+      "date": "2025-06-10",
+      "spot": 1.428,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1345.79,
+      "challenger_storage_weather": 227.46,
+      "ensemble_vol_sized": 352.09
+    },
+    {
+      "date": "2025-06-11",
+      "spot": 1.464,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1323.27,
+      "challenger_storage_weather": 236.87,
+      "ensemble_vol_sized": 363.5
+    },
+    {
+      "date": "2025-06-12",
+      "spot": 1.469,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1304.63,
+      "challenger_storage_weather": 238.31,
+      "ensemble_vol_sized": 370.38
+    },
+    {
+      "date": "2025-06-13",
+      "spot": 1.465,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1276.72,
+      "challenger_storage_weather": 242.96,
+      "ensemble_vol_sized": 379.68
+    },
+    {
+      "date": "2025-06-16",
+      "spot": 1.434,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1304.59,
+      "challenger_storage_weather": 239.27,
+      "ensemble_vol_sized": 366.59
+    },
+    {
+      "date": "2025-06-17",
+      "spot": 1.402,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1341.76,
+      "challenger_storage_weather": 233.96,
+      "ensemble_vol_sized": 353.97
+    },
+    {
+      "date": "2025-06-18",
+      "spot": 1.366,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1410.17,
+      "challenger_storage_weather": 225.66,
+      "ensemble_vol_sized": 327.07
+    },
+    {
+      "date": "2025-06-19",
+      "spot": 1.351,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1436.62,
+      "challenger_storage_weather": 216.17,
+      "ensemble_vol_sized": 317.58
+    },
+    {
+      "date": "2025-06-20",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1439.45,
+      "challenger_storage_weather": 215.84,
+      "ensemble_vol_sized": 317.25
+    },
+    {
+      "date": "2025-06-23",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1441.45,
+      "challenger_storage_weather": 215.84,
+      "ensemble_vol_sized": 317.25
+    },
+    {
+      "date": "2025-06-24",
+      "spot": 1.365,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1438.35,
+      "challenger_storage_weather": 217.39,
+      "ensemble_vol_sized": 318.8
+    },
+    {
+      "date": "2025-06-25",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1434.34,
+      "challenger_storage_weather": 219.4,
+      "ensemble_vol_sized": 320.81
+    },
+    {
+      "date": "2025-06-26",
+      "spot": 1.381,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1428.57,
+      "challenger_storage_weather": 218.95,
+      "ensemble_vol_sized": 323.92
+    },
+    {
+      "date": "2025-06-27",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1420.43,
+      "challenger_storage_weather": 220.64,
+      "ensemble_vol_sized": 327.3
+    },
+    {
+      "date": "2025-06-30",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1413.98,
+      "challenger_storage_weather": 222.02,
+      "ensemble_vol_sized": 330.68
+    },
+    {
+      "date": "2025-07-01",
+      "spot": 1.368,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1438.66,
+      "challenger_storage_weather": 211.16,
+      "ensemble_vol_sized": 319.81
+    },
+    {
+      "date": "2025-07-02",
+      "spot": 1.364,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1444.95,
+      "challenger_storage_weather": 208.24,
+      "ensemble_vol_sized": 318.44
+    },
+    {
+      "date": "2025-07-03",
+      "spot": 1.353,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1462.66,
+      "challenger_storage_weather": 198.39,
+      "ensemble_vol_sized": 310.58
+    },
+    {
+      "date": "2025-07-04",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1468.06,
+      "challenger_storage_weather": 196.35,
+      "ensemble_vol_sized": 308.54
+    },
+    {
+      "date": "2025-07-07",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1468.06,
+      "challenger_storage_weather": 196.35,
+      "ensemble_vol_sized": 308.54
+    },
+    {
+      "date": "2025-07-08",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1470.06,
+      "challenger_storage_weather": 194.35,
+      "ensemble_vol_sized": 306.54
+    },
+    {
+      "date": "2025-07-09",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1472.06,
+      "challenger_storage_weather": 194.35,
+      "ensemble_vol_sized": 306.54
+    },
+    {
+      "date": "2025-07-10",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1472.06,
+      "challenger_storage_weather": 192.35,
+      "ensemble_vol_sized": 304.54
+    },
+    {
+      "date": "2025-07-11",
+      "spot": 1.36,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1469.45,
+      "challenger_storage_weather": 193.91,
+      "ensemble_vol_sized": 306.11
+    },
+    {
+      "date": "2025-07-14",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1466.2,
+      "challenger_storage_weather": 195.86,
+      "ensemble_vol_sized": 308.06
+    },
+    {
+      "date": "2025-07-15",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1462.95,
+      "challenger_storage_weather": 197.81,
+      "ensemble_vol_sized": 310.01
+    },
+    {
+      "date": "2025-07-16",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1459.7,
+      "challenger_storage_weather": 199.76,
+      "ensemble_vol_sized": 311.96
+    },
+    {
+      "date": "2025-07-17",
+      "spot": 1.372,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1454.1,
+      "challenger_storage_weather": 203.13,
+      "ensemble_vol_sized": 315.32
+    },
+    {
+      "date": "2025-07-18",
+      "spot": 1.362,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1468.16,
+      "challenger_storage_weather": 197.09,
+      "ensemble_vol_sized": 309.29
+    },
+    {
+      "date": "2025-07-21",
+      "spot": 1.359,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1471.01,
+      "challenger_storage_weather": 196.59,
+      "ensemble_vol_sized": 308.78
+    },
+    {
+      "date": "2025-07-22",
+      "spot": 1.359,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1468.65,
+      "challenger_storage_weather": 198.0,
+      "ensemble_vol_sized": 310.2
+    },
+    {
+      "date": "2025-07-23",
+      "spot": 1.359,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1466.3,
+      "challenger_storage_weather": 199.41,
+      "ensemble_vol_sized": 311.61
+    },
+    {
+      "date": "2025-07-24",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1482.43,
+      "challenger_storage_weather": 192.35,
+      "ensemble_vol_sized": 304.54
+    },
+    {
+      "date": "2025-07-25",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1484.43,
+      "challenger_storage_weather": 192.35,
+      "ensemble_vol_sized": 304.54
+    },
+    {
+      "date": "2025-07-28",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1484.43,
+      "challenger_storage_weather": 192.35,
+      "ensemble_vol_sized": 304.54
+    },
+    {
+      "date": "2025-07-29",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1472.6,
+      "challenger_storage_weather": 199.44,
+      "ensemble_vol_sized": 311.64
+    },
+    {
+      "date": "2025-07-30",
+      "spot": 1.436,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1451.0,
+      "challenger_storage_weather": 212.4,
+      "ensemble_vol_sized": 324.6
+    },
+    {
+      "date": "2025-07-31",
+      "spot": 1.464,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1422.61,
+      "challenger_storage_weather": 233.12,
+      "ensemble_vol_sized": 341.64
+    },
+    {
+      "date": "2025-08-01",
+      "spot": 1.504,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1384.0,
+      "challenger_storage_weather": 264.0,
+      "ensemble_vol_sized": 370.52
+    },
+    {
+      "date": "2025-08-04",
+      "spot": 1.54,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1328.97,
+      "challenger_storage_weather": 290.52,
+      "ensemble_vol_sized": 397.03
+    },
+    {
+      "date": "2025-08-05",
+      "spot": 1.533,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1354.37,
+      "challenger_storage_weather": 283.17,
+      "ensemble_vol_sized": 389.01
+    },
+    {
+      "date": "2025-08-06",
+      "spot": 1.519,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1365.83,
+      "challenger_storage_weather": 280.46,
+      "ensemble_vol_sized": 384.96
+    },
+    {
+      "date": "2025-08-07",
+      "spot": 1.542,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1350.84,
+      "challenger_storage_weather": 287.79,
+      "ensemble_vol_sized": 394.28
+    },
+    {
+      "date": "2025-08-08",
+      "spot": 1.539,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1358.05,
+      "challenger_storage_weather": 283.56,
+      "ensemble_vol_sized": 391.3
+    },
+    {
+      "date": "2025-08-11",
+      "spot": 1.544,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1352.54,
+      "challenger_storage_weather": 284.71,
+      "ensemble_vol_sized": 394.46
+    },
+    {
+      "date": "2025-08-12",
+      "spot": 1.56,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1356.81,
+      "challenger_storage_weather": 286.44,
+      "ensemble_vol_sized": 396.19
+    },
+    {
+      "date": "2025-08-13",
+      "spot": 1.581,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1335.34,
+      "challenger_storage_weather": 311.28,
+      "ensemble_vol_sized": 421.02
+    },
+    {
+      "date": "2025-08-14",
+      "spot": 1.571,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1349.3,
+      "challenger_storage_weather": 302.98,
+      "ensemble_vol_sized": 412.72
+    },
+    {
+      "date": "2025-08-15",
+      "spot": 1.58,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1345.21,
+      "challenger_storage_weather": 313.09,
+      "ensemble_vol_sized": 418.82
+    },
+    {
+      "date": "2025-08-18",
+      "spot": 1.594,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1336.69,
+      "challenger_storage_weather": 323.61,
+      "ensemble_vol_sized": 427.34
+    },
+    {
+      "date": "2025-08-19",
+      "spot": 1.57,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1356.31,
+      "challenger_storage_weather": 308.93,
+      "ensemble_vol_sized": 412.65
+    },
+    {
+      "date": "2025-08-20",
+      "spot": 1.554,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1364.03,
+      "challenger_storage_weather": 301.78,
+      "ensemble_vol_sized": 406.22
+    },
+    {
+      "date": "2025-08-21",
+      "spot": 1.521,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1375.15,
+      "challenger_storage_weather": 290.87,
+      "ensemble_vol_sized": 397.09
+    },
+    {
+      "date": "2025-08-22",
+      "spot": 1.475,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1411.82,
+      "challenger_storage_weather": 267.09,
+      "ensemble_vol_sized": 367.87
+    },
+    {
+      "date": "2025-08-25",
+      "spot": 1.42,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1472.86,
+      "challenger_storage_weather": 226.4,
+      "ensemble_vol_sized": 325.17
+    },
+    {
+      "date": "2025-08-26",
+      "spot": 1.405,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1500.07,
+      "challenger_storage_weather": 209.28,
+      "ensemble_vol_sized": 308.05
+    },
+    {
+      "date": "2025-08-27",
+      "spot": 1.414,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1521.39,
+      "challenger_storage_weather": 196.49,
+      "ensemble_vol_sized": 295.26
+    },
+    {
+      "date": "2025-08-28",
+      "spot": 1.481,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1499.76,
+      "challenger_storage_weather": 209.46,
+      "ensemble_vol_sized": 308.24
+    },
+    {
+      "date": "2025-08-29",
+      "spot": 1.548,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1462.16,
+      "challenger_storage_weather": 227.26,
+      "ensemble_vol_sized": 337.93
+    },
+    {
+      "date": "2025-09-01",
+      "spot": 1.593,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1413.6,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 346.08
+    },
+    {
+      "date": "2025-09-02",
+      "spot": 1.597,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1380.56,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 344.08
+    },
+    {
+      "date": "2025-09-03",
+      "spot": 1.601,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1367.71,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 344.08
+    },
+    {
+      "date": "2025-09-04",
+      "spot": 1.534,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1476.22,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 332.22
+    },
+    {
+      "date": "2025-09-05",
+      "spot": 1.467,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1576.54,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-08",
+      "spot": 1.422,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1639.43,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-09",
+      "spot": 1.43,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1650.6,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-10",
+      "spot": 1.398,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1699.25,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-11",
+      "spot": 1.415,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1705.27,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-12",
+      "spot": 1.46,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1690.72,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 330.22
+    },
+    {
+      "date": "2025-09-15",
+      "spot": 1.498,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1663.11,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 335.63
+    },
+    {
+      "date": "2025-09-16",
+      "spot": 1.51,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1662.88,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 336.33
+    },
+    {
+      "date": "2025-09-17",
+      "spot": 1.51,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1644.63,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 341.89
+    },
+    {
+      "date": "2025-09-18",
+      "spot": 1.488,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1647.81,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 340.7
+    },
+    {
+      "date": "2025-09-19",
+      "spot": 1.443,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1711.84,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 327.36
+    },
+    {
+      "date": "2025-09-22",
+      "spot": 1.405,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1767.11,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 314.04
+    },
+    {
+      "date": "2025-09-23",
+      "spot": 1.364,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1837.19,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 302.32
+    },
+    {
+      "date": "2025-09-24",
+      "spot": 1.354,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1852.76,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 300.09
+    },
+    {
+      "date": "2025-09-25",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1860.37,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 299.16
+    },
+    {
+      "date": "2025-09-26",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1862.25,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 297.16
+    },
+    {
+      "date": "2025-09-29",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1864.11,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 297.16
+    },
+    {
+      "date": "2025-09-30",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1865.99,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 297.16
+    },
+    {
+      "date": "2025-10-01",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1870.83,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 295.04
+    },
+    {
+      "date": "2025-10-02",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1872.83,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 295.04
+    },
+    {
+      "date": "2025-10-03",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1874.83,
+      "challenger_storage_weather": 223.26,
+      "ensemble_vol_sized": 295.04
+    },
+    {
+      "date": "2025-10-06",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1872.48,
+      "challenger_storage_weather": 221.6,
+      "ensemble_vol_sized": 292.04
+    },
+    {
+      "date": "2025-10-07",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1871.79,
+      "challenger_storage_weather": 220.27,
+      "ensemble_vol_sized": 291.39
+    },
+    {
+      "date": "2025-10-08",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1871.44,
+      "challenger_storage_weather": 219.28,
+      "ensemble_vol_sized": 292.73
+    },
+    {
+      "date": "2025-10-09",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1870.75,
+      "challenger_storage_weather": 217.95,
+      "ensemble_vol_sized": 294.08
+    },
+    {
+      "date": "2025-10-10",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1867.56,
+      "challenger_storage_weather": 218.75,
+      "ensemble_vol_sized": 293.27
+    },
+    {
+      "date": "2025-10-13",
+      "spot": 1.351,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1884.11,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 288.04
+    },
+    {
+      "date": "2025-10-14",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1883.47,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 286.37
+    },
+    {
+      "date": "2025-10-15",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1880.83,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-16",
+      "spot": 1.365,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1874.8,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-17",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1862.09,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-20",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1846.85,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-21",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1842.49,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-22",
+      "spot": 1.413,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1816.23,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-23",
+      "spot": 1.404,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1810.88,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-24",
+      "spot": 1.38,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1858.51,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-27",
+      "spot": 1.38,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1846.99,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-28",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1842.66,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-29",
+      "spot": 1.378,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1900.53,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-30",
+      "spot": 1.386,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1888.13,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-10-31",
+      "spot": 1.419,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1862.44,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 284.37
+    },
+    {
+      "date": "2025-11-03",
+      "spot": 1.437,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1822.9,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 289.08
+    },
+    {
+      "date": "2025-11-04",
+      "spot": 1.44,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1800.17,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 293.62
+    },
+    {
+      "date": "2025-11-05",
+      "spot": 1.442,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1803.36,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 293.36
+    },
+    {
+      "date": "2025-11-06",
+      "spot": 1.477,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1763.25,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 301.78
+    },
+    {
+      "date": "2025-11-07",
+      "spot": 1.464,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1792.78,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 292.27
+    },
+    {
+      "date": "2025-11-10",
+      "spot": 1.461,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1781.01,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 289.34
+    },
+    {
+      "date": "2025-11-11",
+      "spot": 1.449,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1762.28,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-12",
+      "spot": 1.428,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1777.5,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-13",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1879.87,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-14",
+      "spot": 1.365,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1921.12,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-17",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1959.92,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-18",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1961.92,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-19",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1961.92,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-20",
+      "spot": 1.369,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1956.46,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-21",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1940.45,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-24",
+      "spot": 1.448,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1893.69,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-25",
+      "spot": 1.492,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1822.78,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-26",
+      "spot": 1.541,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1727.16,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-27",
+      "spot": 1.574,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1657.41,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-11-28",
+      "spot": 1.625,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1565.2,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-12-01",
+      "spot": 1.628,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1577.91,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-12-02",
+      "spot": 1.663,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1527.15,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 287.34
+    },
+    {
+      "date": "2025-12-03",
+      "spot": 1.727,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1449.4,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 291.82
+    },
+    {
+      "date": "2025-12-04",
+      "spot": 1.783,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1342.69,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 307.61
+    },
+    {
+      "date": "2025-12-05",
+      "spot": 1.828,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1269.53,
+      "challenger_storage_weather": 214.75,
+      "ensemble_vol_sized": 322.95
+    },
+    {
+      "date": "2025-12-08",
+      "spot": 1.902,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1151.15,
+      "challenger_storage_weather": 287.81,
+      "ensemble_vol_sized": 412.45
+    },
+    {
+      "date": "2025-12-09",
+      "spot": 1.954,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1030.64,
+      "challenger_storage_weather": 385.57,
+      "ensemble_vol_sized": 520.59
+    },
+    {
+      "date": "2025-12-10",
+      "spot": 1.957,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1006.52,
+      "challenger_storage_weather": 405.67,
+      "ensemble_vol_sized": 542.7
+    },
+    {
+      "date": "2025-12-11",
+      "spot": 1.995,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -938.12,
+      "challenger_storage_weather": 478.9,
+      "ensemble_vol_sized": 617.92
+    },
+    {
+      "date": "2025-12-12",
+      "spot": 2.016,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -885.43,
+      "challenger_storage_weather": 539.69,
+      "ensemble_vol_sized": 680.77
+    },
+    {
+      "date": "2025-12-15",
+      "spot": 2.047,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -873.02,
+      "challenger_storage_weather": 556.96,
+      "ensemble_vol_sized": 699.19
+    },
+    {
+      "date": "2025-12-16",
+      "spot": 2.064,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -830.41,
+      "challenger_storage_weather": 586.65,
+      "ensemble_vol_sized": 736.82
+    },
+    {
+      "date": "2025-12-17",
+      "spot": 2.082,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -746.61,
+      "challenger_storage_weather": 657.48,
+      "ensemble_vol_sized": 813.14
+    },
+    {
+      "date": "2025-12-18",
+      "spot": 2.072,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -758.26,
+      "challenger_storage_weather": 653.71,
+      "ensemble_vol_sized": 806.61
+    },
+    {
+      "date": "2025-12-19",
+      "spot": 2.053,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -751.65,
+      "challenger_storage_weather": 658.47,
+      "ensemble_vol_sized": 813.99
+    },
+    {
+      "date": "2025-12-22",
+      "spot": 1.981,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -902.14,
+      "challenger_storage_weather": 596.98,
+      "ensemble_vol_sized": 734.7
+    },
+    {
+      "date": "2025-12-23",
+      "spot": 1.904,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1034.55,
+      "challenger_storage_weather": 572.35,
+      "ensemble_vol_sized": 684.12
+    },
+    {
+      "date": "2025-12-24",
+      "spot": 1.836,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1156.67,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 645.16
+    },
+    {
+      "date": "2025-12-25",
+      "spot": 1.745,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1329.32,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 600.5
+    },
+    {
+      "date": "2025-12-26",
+      "spot": 1.667,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1484.16,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 558.82
+    },
+    {
+      "date": "2025-12-29",
+      "spot": 1.576,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1587.76,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 552.82
+    },
+    {
+      "date": "2025-12-30",
+      "spot": 1.505,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1667.27,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 552.82
+    },
+    {
+      "date": "2025-12-31",
+      "spot": 1.439,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1764.16,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 552.82
+    },
+    {
+      "date": "2026-01-01",
+      "spot": 1.394,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1829.71,
+      "challenger_storage_weather": 568.35,
+      "ensemble_vol_sized": 530.66
+    },
+    {
+      "date": "2026-01-02",
+      "spot": 1.353,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1899.81,
+      "challenger_storage_weather": 544.32,
+      "ensemble_vol_sized": 486.61
+    },
+    {
+      "date": "2026-01-05",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1906.79,
+      "challenger_storage_weather": 534.17,
+      "ensemble_vol_sized": 480.46
+    },
+    {
+      "date": "2026-01-06",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1906.02,
+      "challenger_storage_weather": 528.96,
+      "ensemble_vol_sized": 480.04
+    },
+    {
+      "date": "2026-01-07",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1893.88,
+      "challenger_storage_weather": 533.67,
+      "ensemble_vol_sized": 485.11
+    },
+    {
+      "date": "2026-01-08",
+      "spot": 1.417,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1872.44,
+      "challenger_storage_weather": 541.72,
+      "ensemble_vol_sized": 496.5
+    },
+    {
+      "date": "2026-01-09",
+      "spot": 1.436,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1842.34,
+      "challenger_storage_weather": 559.22,
+      "ensemble_vol_sized": 518.3
+    },
+    {
+      "date": "2026-01-12",
+      "spot": 1.476,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1789.83,
+      "challenger_storage_weather": 599.17,
+      "ensemble_vol_sized": 564.53
+    },
+    {
+      "date": "2026-01-13",
+      "spot": 1.514,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1729.8,
+      "challenger_storage_weather": 642.59,
+      "ensemble_vol_sized": 605.95
+    },
+    {
+      "date": "2026-01-14",
+      "spot": 1.514,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1752.85,
+      "challenger_storage_weather": 631.07,
+      "ensemble_vol_sized": 591.26
+    },
+    {
+      "date": "2026-01-15",
+      "spot": 1.519,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1716.38,
+      "challenger_storage_weather": 652.05,
+      "ensemble_vol_sized": 613.74
+    },
+    {
+      "date": "2026-01-16",
+      "spot": 1.514,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1678.51,
+      "challenger_storage_weather": 674.15,
+      "ensemble_vol_sized": 639.28
+    },
+    {
+      "date": "2026-01-19",
+      "spot": 1.475,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1724.0,
+      "challenger_storage_weather": 652.03,
+      "ensemble_vol_sized": 611.91
+    },
+    {
+      "date": "2026-01-20",
+      "spot": 1.43,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1813.91,
+      "challenger_storage_weather": 636.54,
+      "ensemble_vol_sized": 575.94
+    },
+    {
+      "date": "2026-01-21",
+      "spot": 1.389,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1898.56,
+      "challenger_storage_weather": 634.54,
+      "ensemble_vol_sized": 561.88
+    },
+    {
+      "date": "2026-01-22",
+      "spot": 1.365,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1952.06,
+      "challenger_storage_weather": 634.54,
+      "ensemble_vol_sized": 556.53
+    },
+    {
+      "date": "2026-01-23",
+      "spot": 1.383,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1970.8,
+      "challenger_storage_weather": 634.54,
+      "ensemble_vol_sized": 554.67
+    },
+    {
+      "date": "2026-01-26",
+      "spot": 1.436,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1940.46,
+      "challenger_storage_weather": 636.58,
+      "ensemble_vol_sized": 562.79
+    },
+    {
+      "date": "2026-01-27",
+      "spot": 1.485,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1886.55,
+      "challenger_storage_weather": 657.53,
+      "ensemble_vol_sized": 592.48
+    },
+    {
+      "date": "2026-01-28",
+      "spot": 1.556,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1804.21,
+      "challenger_storage_weather": 723.58,
+      "ensemble_vol_sized": 660.54
+    },
+    {
+      "date": "2026-01-29",
+      "spot": 1.676,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1659.6,
+      "challenger_storage_weather": 837.61,
+      "ensemble_vol_sized": 788.86
+    },
+    {
+      "date": "2026-01-30",
+      "spot": 1.759,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1516.57,
+      "challenger_storage_weather": 910.13,
+      "ensemble_vol_sized": 888.21
+    },
+    {
+      "date": "2026-02-02",
+      "spot": 1.847,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1350.34,
+      "challenger_storage_weather": 1026.43,
+      "ensemble_vol_sized": 1027.47
+    },
+    {
+      "date": "2026-02-03",
+      "spot": 1.939,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1092.84,
+      "challenger_storage_weather": 1230.43,
+      "ensemble_vol_sized": 1250.64
+    },
+    {
+      "date": "2026-02-04",
+      "spot": 2.001,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -845.87,
+      "challenger_storage_weather": 1407.59,
+      "ensemble_vol_sized": 1455.33
+    },
+    {
+      "date": "2026-02-05",
+      "spot": 1.991,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -810.21,
+      "challenger_storage_weather": 1432.59,
+      "ensemble_vol_sized": 1484.49
+    },
+    {
+      "date": "2026-02-06",
+      "spot": 1.976,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -775.15,
+      "challenger_storage_weather": 1448.32,
+      "ensemble_vol_sized": 1505.05
+    },
+    {
+      "date": "2026-02-09",
+      "spot": 1.931,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -888.21,
+      "challenger_storage_weather": 1413.64,
+      "ensemble_vol_sized": 1449.69
+    },
+    {
+      "date": "2026-02-10",
+      "spot": 1.847,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1079.73,
+      "challenger_storage_weather": 1371.08,
+      "ensemble_vol_sized": 1364.57
+    },
+    {
+      "date": "2026-02-11",
+      "spot": 1.784,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1257.15,
+      "challenger_storage_weather": 1298.51,
+      "ensemble_vol_sized": 1273.15
+    },
+    {
+      "date": "2026-02-12",
+      "spot": 1.74,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1360.51,
+      "challenger_storage_weather": 1249.83,
+      "ensemble_vol_sized": 1214.36
+    },
+    {
+      "date": "2026-02-13",
+      "spot": 1.718,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1435.85,
+      "challenger_storage_weather": 1209.83,
+      "ensemble_vol_sized": 1167.68
+    },
+    {
+      "date": "2026-02-16",
+      "spot": 1.695,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1499.96,
+      "challenger_storage_weather": 1183.79,
+      "ensemble_vol_sized": 1130.29
+    },
+    {
+      "date": "2026-02-17",
+      "spot": 1.762,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1460.86,
+      "challenger_storage_weather": 1206.42,
+      "ensemble_vol_sized": 1165.23
+    },
+    {
+      "date": "2026-02-18",
+      "spot": 1.785,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1428.66,
+      "challenger_storage_weather": 1225.8,
+      "ensemble_vol_sized": 1190.88
+    },
+    {
+      "date": "2026-02-19",
+      "spot": 1.79,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1379.82,
+      "challenger_storage_weather": 1252.22,
+      "ensemble_vol_sized": 1225.87
+    },
+    {
+      "date": "2026-02-20",
+      "spot": 1.795,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1349.63,
+      "challenger_storage_weather": 1267.77,
+      "ensemble_vol_sized": 1246.35
+    },
+    {
+      "date": "2026-02-23",
+      "spot": 1.837,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1283.99,
+      "challenger_storage_weather": 1279.67,
+      "ensemble_vol_sized": 1272.19
+    },
+    {
+      "date": "2026-02-24",
+      "spot": 1.795,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1434.14,
+      "challenger_storage_weather": 1260.15,
+      "ensemble_vol_sized": 1217.64
+    },
+    {
+      "date": "2026-02-25",
+      "spot": 1.798,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1449.77,
+      "challenger_storage_weather": 1256.15,
+      "ensemble_vol_sized": 1211.48
+    },
+    {
+      "date": "2026-02-26",
+      "spot": 1.789,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1407.72,
+      "challenger_storage_weather": 1257.99,
+      "ensemble_vol_sized": 1230.67
+    },
+    {
+      "date": "2026-02-27",
+      "spot": 1.778,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1399.09,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1229.57
+    },
+    {
+      "date": "2026-03-02",
+      "spot": 1.722,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1535.78,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1198.95
+    },
+    {
+      "date": "2026-03-03",
+      "spot": 1.725,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1561.28,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1193.06
+    },
+    {
+      "date": "2026-03-04",
+      "spot": 1.738,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1609.71,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1183.77
+    },
+    {
+      "date": "2026-03-05",
+      "spot": 1.768,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1566.42,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1186.81
+    },
+    {
+      "date": "2026-03-06",
+      "spot": 1.838,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1506.49,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1193.46
+    },
+    {
+      "date": "2026-03-09",
+      "spot": 1.898,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1435.93,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1191.46
+    },
+    {
+      "date": "2026-03-10",
+      "spot": 1.919,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1379.43,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1196.41
+    },
+    {
+      "date": "2026-03-11",
+      "spot": 1.941,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1358.96,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1199.23
+    },
+    {
+      "date": "2026-03-12",
+      "spot": 1.958,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1289.22,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1220.75
+    },
+    {
+      "date": "2026-03-13",
+      "spot": 1.906,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1391.25,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1179.82
+    },
+    {
+      "date": "2026-03-16",
+      "spot": 1.864,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1441.15,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1163.85
+    },
+    {
+      "date": "2026-03-17",
+      "spot": 1.829,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1475.01,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1156.05
+    },
+    {
+      "date": "2026-03-18",
+      "spot": 1.768,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1606.91,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1132.07
+    },
+    {
+      "date": "2026-03-19",
+      "spot": 1.71,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1703.88,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1120.57
+    },
+    {
+      "date": "2026-03-20",
+      "spot": 1.67,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1753.1,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1114.4
+    },
+    {
+      "date": "2026-03-23",
+      "spot": 1.648,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1782.08,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1112.4
+    },
+    {
+      "date": "2026-03-24",
+      "spot": 1.644,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1806.12,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1112.4
+    },
+    {
+      "date": "2026-03-25",
+      "spot": 1.635,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1828.81,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1106.95
+    },
+    {
+      "date": "2026-03-26",
+      "spot": 1.611,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1828.37,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1107.02
+    },
+    {
+      "date": "2026-03-27",
+      "spot": 1.579,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1835.33,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1106.32
+    },
+    {
+      "date": "2026-03-30",
+      "spot": 1.525,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1868.45,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-03-31",
+      "spot": 1.464,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1960.99,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-01",
+      "spot": 1.402,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2064.93,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-02",
+      "spot": 1.373,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2112.15,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-03",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2140.73,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-06",
+      "spot": 1.366,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2137.91,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-07",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2144.17,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-08",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2139.83,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-09",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2136.63,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-10",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2131.42,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-13",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2150.46,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-14",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2166.81,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-15",
+      "spot": 1.362,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2162.64,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-16",
+      "spot": 1.376,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2153.54,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-17",
+      "spot": 1.376,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2144.44,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-20",
+      "spot": 1.376,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2135.34,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-21",
+      "spot": 1.398,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2118.37,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1104.32
+    },
+    {
+      "date": "2026-04-22",
+      "spot": 1.43,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2112.26,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1103.33
+    },
+    {
+      "date": "2026-04-23",
+      "spot": 1.453,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2099.85,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.33
+    },
+    {
+      "date": "2026-04-24",
+      "spot": 1.478,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2050.76,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.33
+    },
+    {
+      "date": "2026-04-27",
+      "spot": 1.487,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2004.96,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1106.16
+    },
+    {
+      "date": "2026-04-28",
+      "spot": 1.479,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2001.72,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1105.77
+    },
+    {
+      "date": "2026-04-29",
+      "spot": 1.457,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2050.81,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-04-30",
+      "spot": 1.421,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2101.96,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-01",
+      "spot": 1.403,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2140.68,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-04",
+      "spot": 1.417,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2132.61,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-05",
+      "spot": 1.402,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2142.87,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-06",
+      "spot": 1.381,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2171.56,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-07",
+      "spot": 1.383,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2164.47,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-08",
+      "spot": 1.389,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2165.48,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-11",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2205.08,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-12",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2199.98,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-13",
+      "spot": 1.37,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2195.89,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-14",
+      "spot": 1.379,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2194.49,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-15",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2204.52,
+      "challenger_storage_weather": 1255.99,
+      "ensemble_vol_sized": 1101.77
+    },
+    {
+      "date": "2026-05-18",
+      "spot": 1.412,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2196.36,
+      "challenger_storage_weather": 1256.07,
+      "ensemble_vol_sized": 1101.85
+    },
+    {
+      "date": "2026-05-19",
+      "spot": 1.413,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2176.45,
+      "challenger_storage_weather": 1266.59,
+      "ensemble_vol_sized": 1112.37
+    },
+    {
+      "date": "2026-05-20",
+      "spot": 1.413,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2154.55,
+      "challenger_storage_weather": 1280.23,
+      "ensemble_vol_sized": 1126.01
+    },
+    {
+      "date": "2026-05-21",
+      "spot": 1.408,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2155.1,
+      "challenger_storage_weather": 1279.84,
+      "ensemble_vol_sized": 1123.54
+    },
+    {
+      "date": "2026-05-22",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2190.32,
+      "challenger_storage_weather": 1252.93,
+      "ensemble_vol_sized": 1098.62
+    },
+    {
+      "date": "2026-05-25",
+      "spot": 1.358,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2239.76,
+      "challenger_storage_weather": 1228.39,
+      "ensemble_vol_sized": 1069.9
+    },
+    {
+      "date": "2026-05-26",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2242.84,
+      "challenger_storage_weather": 1226.69,
+      "ensemble_vol_sized": 1068.36
+    },
+    {
+      "date": "2026-05-27",
+      "spot": 1.357,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2240.66,
+      "challenger_storage_weather": 1227.42,
+      "ensemble_vol_sized": 1067.09
+    },
+    {
+      "date": "2026-05-28",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2251.55,
+      "challenger_storage_weather": 1223.6,
+      "ensemble_vol_sized": 1063.27
+    },
+    {
+      "date": "2026-05-29",
+      "spot": 1.375,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2247.28,
+      "challenger_storage_weather": 1224.86,
+      "ensemble_vol_sized": 1064.53
+    },
+    {
+      "date": "2026-06-01",
+      "spot": 1.4,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2234.71,
+      "challenger_storage_weather": 1222.86,
+      "ensemble_vol_sized": 1067.04
+    },
+    {
+      "date": "2026-06-02",
+      "spot": 1.416,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2216.8,
+      "challenger_storage_weather": 1222.86,
+      "ensemble_vol_sized": 1070.36
+    },
+    {
+      "date": "2026-06-03",
+      "spot": 1.416,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2196.89,
+      "challenger_storage_weather": 1222.86,
+      "ensemble_vol_sized": 1068.36
+    },
+    {
+      "date": "2026-06-04",
+      "spot": 1.422,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2175.29,
+      "challenger_storage_weather": 1224.46,
+      "ensemble_vol_sized": 1071.56
+    },
+    {
+      "date": "2026-06-05",
+      "spot": 1.419,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2202.07,
+      "challenger_storage_weather": 1221.61,
+      "ensemble_vol_sized": 1065.87
+    },
+    {
+      "date": "2026-06-08",
+      "spot": 1.422,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2223.05,
+      "challenger_storage_weather": 1214.19,
+      "ensemble_vol_sized": 1055.73
+    },
+    {
+      "date": "2026-06-09",
+      "spot": 1.45,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2216.33,
+      "challenger_storage_weather": 1213.15,
+      "ensemble_vol_sized": 1055.65
+    },
+    {
+      "date": "2026-06-10",
+      "spot": 1.497,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2174.21,
+      "challenger_storage_weather": 1211.15,
+      "ensemble_vol_sized": 1061.01
+    },
+    {
+      "date": "2026-06-11",
+      "spot": 1.512,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2134.08,
+      "challenger_storage_weather": 1211.15,
+      "ensemble_vol_sized": 1067.69
+    },
+    {
+      "date": "2026-06-12",
+      "spot": 1.506,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2124.12,
+      "challenger_storage_weather": 1211.93,
+      "ensemble_vol_sized": 1070.48
+    },
+    {
+      "date": "2026-06-15",
+      "spot": 1.498,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2124.01,
+      "challenger_storage_weather": 1210.99,
+      "ensemble_vol_sized": 1069.53
+    },
+    {
+      "date": "2026-06-16",
+      "spot": 1.483,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2156.56,
+      "challenger_storage_weather": 1197.89,
+      "ensemble_vol_sized": 1056.44
+    },
+    {
+      "date": "2026-06-17",
+      "spot": 1.451,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2213.29,
+      "challenger_storage_weather": 1177.37,
+      "ensemble_vol_sized": 1027.07
+    },
+    {
+      "date": "2026-06-18",
+      "spot": 1.44,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2221.09,
+      "challenger_storage_weather": 1174.1,
+      "ensemble_vol_sized": 1023.18
+    },
+    {
+      "date": "2026-06-19",
+      "spot": 1.436,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2221.38,
+      "challenger_storage_weather": 1174.79,
+      "ensemble_vol_sized": 1021.86
+    },
+    {
+      "date": "2026-06-22",
+      "spot": 1.444,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2225.12,
+      "challenger_storage_weather": 1173.92,
+      "ensemble_vol_sized": 1020.99
+    },
+    {
+      "date": "2026-06-23",
+      "spot": 1.456,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2232.25,
+      "challenger_storage_weather": 1170.35,
+      "ensemble_vol_sized": 1017.43
+    },
+    {
+      "date": "2026-06-24",
+      "spot": 1.486,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2220.21,
+      "challenger_storage_weather": 1176.37,
+      "ensemble_vol_sized": 1023.45
+    },
+    {
+      "date": "2026-06-25",
+      "spot": 1.523,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2191.36,
+      "challenger_storage_weather": 1188.71,
+      "ensemble_vol_sized": 1035.79
+    },
+    {
+      "date": "2026-06-26",
+      "spot": 1.534,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2160.41,
+      "challenger_storage_weather": 1201.09,
+      "ensemble_vol_sized": 1048.17
+    },
+    {
+      "date": "2026-06-29",
+      "spot": 1.505,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2157.67,
+      "challenger_storage_weather": 1202.19,
+      "ensemble_vol_sized": 1049.26
+    },
+    {
+      "date": "2026-06-30",
+      "spot": 1.464,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2179.59,
+      "challenger_storage_weather": 1193.42,
+      "ensemble_vol_sized": 1040.49
+    },
+    {
+      "date": "2026-07-01",
+      "spot": 1.432,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2225.3,
+      "challenger_storage_weather": 1178.85,
+      "ensemble_vol_sized": 1016.64
+    },
+    {
+      "date": "2026-07-02",
+      "spot": 1.4,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2290.46,
+      "challenger_storage_weather": 1160.81,
+      "ensemble_vol_sized": 989.57
+    },
+    {
+      "date": "2026-07-03",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2311.03,
+      "challenger_storage_weather": 1154.18,
+      "ensemble_vol_sized": 980.94
+    },
+    {
+      "date": "2026-07-06",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2303.65,
+      "challenger_storage_weather": 1158.87,
+      "ensemble_vol_sized": 985.63
+    },
+    {
+      "date": "2026-07-07",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2298.62,
+      "challenger_storage_weather": 1163.56,
+      "ensemble_vol_sized": 990.32
+    },
+    {
+      "date": "2026-07-08",
+      "spot": 1.399,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2303.96,
+      "challenger_storage_weather": 1161.88,
+      "ensemble_vol_sized": 988.65
+    },
+    {
+      "date": "2026-07-09",
+      "spot": 1.394,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2309.97,
+      "challenger_storage_weather": 1155.37,
+      "ensemble_vol_sized": 985.64
+    },
+    {
+      "date": "2026-07-10",
+      "spot": 1.374,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2329.74,
+      "challenger_storage_weather": 1144.72,
+      "ensemble_vol_sized": 972.98
+    },
+    {
+      "date": "2026-07-13",
+      "spot": 1.385,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2321.03,
+      "challenger_storage_weather": 1149.94,
+      "ensemble_vol_sized": 978.21
+    },
+    {
+      "date": "2026-07-14",
+      "spot": 1.395,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2309.86,
+      "challenger_storage_weather": 1156.64,
+      "ensemble_vol_sized": 984.91
+    },
+    {
+      "date": "2026-07-15",
+      "spot": 1.435,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2309.74,
+      "challenger_storage_weather": 1158.23,
+      "ensemble_vol_sized": 986.5
+    },
+    {
+      "date": "2026-07-16",
+      "spot": 1.495,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2287.43,
+      "challenger_storage_weather": 1165.96,
+      "ensemble_vol_sized": 1001.09
+    },
+    {
+      "date": "2026-07-17",
+      "spot": 1.564,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2246.66,
+      "challenger_storage_weather": 1187.34,
+      "ensemble_vol_sized": 1020.47
+    },
+    {
+      "date": "2026-07-20",
+      "spot": 1.612,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2187.73,
+      "challenger_storage_weather": 1208.32,
+      "ensemble_vol_sized": 1049.93
+    },
+    {
+      "date": "2026-07-21",
+      "spot": 1.657,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2125.35,
+      "challenger_storage_weather": 1234.07,
+      "ensemble_vol_sized": 1088.57
+    },
+    {
+      "date": "2026-07-22",
+      "spot": 1.647,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2121.63,
+      "challenger_storage_weather": 1236.28,
+      "ensemble_vol_sized": 1091.87
+    },
+    {
+      "date": "2026-07-23",
+      "spot": 1.592,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2173.84,
+      "challenger_storage_weather": 1225.56,
+      "ensemble_vol_sized": 1068.45
+    },
+    {
+      "date": "2026-07-24",
+      "spot": 1.548,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2239.51,
+      "challenger_storage_weather": 1210.97,
+      "ensemble_vol_sized": 1039.26
+    },
+    {
+      "date": "2026-07-27",
+      "spot": 1.512,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2288.89,
+      "challenger_storage_weather": 1198.0,
+      "ensemble_vol_sized": 1017.81
+    },
+    {
+      "date": "2026-07-28",
+      "spot": 1.457,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2347.34,
+      "challenger_storage_weather": 1181.31,
+      "ensemble_vol_sized": 992.76
+    },
+    {
+      "date": "2026-07-29",
+      "spot": 1.411,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2380.47,
+      "challenger_storage_weather": 1164.55,
+      "ensemble_vol_sized": 974.01
+    },
+    {
+      "date": "2026-07-30",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2384.95,
+      "challenger_storage_weather": 1158.83,
+      "ensemble_vol_sized": 968.28
+    },
+    {
+      "date": "2026-07-31",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2400.05,
+      "challenger_storage_weather": 1145.73,
+      "ensemble_vol_sized": 955.19
+    },
+    {
+      "date": "2026-08-03",
+      "spot": 1.366,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2421.63,
+      "challenger_storage_weather": 1131.04,
+      "ensemble_vol_sized": 940.5
+    },
+    {
+      "date": "2026-08-04",
+      "spot": 1.389,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2417.75,
+      "challenger_storage_weather": 1136.92,
+      "ensemble_vol_sized": 946.38
+    },
+    {
+      "date": "2026-08-05",
+      "spot": 1.389,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2411.87,
+      "challenger_storage_weather": 1142.8,
+      "ensemble_vol_sized": 952.26
+    },
+    {
+      "date": "2026-08-06",
+      "spot": 1.389,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2406.07,
+      "challenger_storage_weather": 1148.68,
+      "ensemble_vol_sized": 958.14
+    },
+    {
+      "date": "2026-08-07",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2410.21,
+      "challenger_storage_weather": 1146.2,
+      "ensemble_vol_sized": 955.66
+    },
+    {
+      "date": "2026-08-10",
+      "spot": 1.386,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2406.45,
+      "challenger_storage_weather": 1148.45,
+      "ensemble_vol_sized": 957.91
+    },
+    {
+      "date": "2026-08-11",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2447.37,
+      "challenger_storage_weather": 1132.63,
+      "ensemble_vol_sized": 934.81
+    },
+    {
+      "date": "2026-08-12",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2445.62,
+      "challenger_storage_weather": 1134.51,
+      "ensemble_vol_sized": 937.32
+    },
+    {
+      "date": "2026-08-13",
+      "spot": 1.363,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2441.86,
+      "challenger_storage_weather": 1136.39,
+      "ensemble_vol_sized": 939.82
+    },
+    {
+      "date": "2026-08-14",
+      "spot": 1.353,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2459.61,
+      "challenger_storage_weather": 1127.51,
+      "ensemble_vol_sized": 927.99
+    },
+    {
+      "date": "2026-08-17",
+      "spot": 1.372,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2453.04,
+      "challenger_storage_weather": 1130.8,
+      "ensemble_vol_sized": 932.37
+    },
+    {
+      "date": "2026-08-18",
+      "spot": 1.372,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2449.56,
+      "challenger_storage_weather": 1134.09,
+      "ensemble_vol_sized": 933.66
+    },
+    {
+      "date": "2026-08-19",
+      "spot": 1.372,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2444.08,
+      "challenger_storage_weather": 1137.37,
+      "ensemble_vol_sized": 936.95
+    },
+    {
+      "date": "2026-08-20",
+      "spot": 1.376,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2437.54,
+      "challenger_storage_weather": 1141.3,
+      "ensemble_vol_sized": 940.87
+    },
+    {
+      "date": "2026-08-21",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2436.16,
+      "challenger_storage_weather": 1142.68,
+      "ensemble_vol_sized": 942.25
+    },
+    {
+      "date": "2026-08-24",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2453.89,
+      "challenger_storage_weather": 1129.23,
+      "ensemble_vol_sized": 928.81
+    },
+    {
+      "date": "2026-08-25",
+      "spot": 1.425,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2437.19,
+      "challenger_storage_weather": 1151.42,
+      "ensemble_vol_sized": 949.25
+    },
+    {
+      "date": "2026-08-26",
+      "spot": 1.434,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2416.07,
+      "challenger_storage_weather": 1180.99,
+      "ensemble_vol_sized": 976.82
+    },
+    {
+      "date": "2026-08-27",
+      "spot": 1.43,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2400.36,
+      "challenger_storage_weather": 1204.51,
+      "ensemble_vol_sized": 999.39
+    },
+    {
+      "date": "2026-08-28",
+      "spot": 1.419,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2396.55,
+      "challenger_storage_weather": 1210.85,
+      "ensemble_vol_sized": 1005.09
+    },
+    {
+      "date": "2026-08-31",
+      "spot": 1.388,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2432.05,
+      "challenger_storage_weather": 1175.18,
+      "ensemble_vol_sized": 971.43
+    },
+    {
+      "date": "2026-09-01",
+      "spot": 1.36,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2488.39,
+      "challenger_storage_weather": 1158.1,
+      "ensemble_vol_sized": 949.8
+    },
+    {
+      "date": "2026-09-02",
+      "spot": 1.355,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2505.49,
+      "challenger_storage_weather": 1154.1,
+      "ensemble_vol_sized": 943.49
+    },
+    {
+      "date": "2026-09-03",
+      "spot": 1.355,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2503.68,
+      "challenger_storage_weather": 1152.35,
+      "ensemble_vol_sized": 944.0
+    },
+    {
+      "date": "2026-09-04",
+      "spot": 1.384,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2495.42,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 943.71
+    },
+    {
+      "date": "2026-09-07",
+      "spot": 1.404,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2483.8,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 941.71
+    },
+    {
+      "date": "2026-09-08",
+      "spot": 1.417,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2467.13,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 941.71
+    },
+    {
+      "date": "2026-09-09",
+      "spot": 1.429,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2452.39,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 941.71
+    },
+    {
+      "date": "2026-09-10",
+      "spot": 1.429,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2424.61,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 941.71
+    },
+    {
+      "date": "2026-09-11",
+      "spot": 1.4,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2464.56,
+      "challenger_storage_weather": 1150.35,
+      "ensemble_vol_sized": 941.71
+    },
+    {
+      "date": "2026-09-14",
+      "spot": 1.38,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2493.11,
+      "challenger_storage_weather": 1144.79,
+      "ensemble_vol_sized": 930.58
+    },
+    {
+      "date": "2026-09-15",
+      "spot": 1.373,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2508.35,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 926.67
+    },
+    {
+      "date": "2026-09-16",
+      "spot": 1.356,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2541.62,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-17",
+      "spot": 1.356,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2541.5,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-18",
+      "spot": 1.356,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2541.69,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-21",
+      "spot": 1.356,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2539.88,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-22",
+      "spot": 1.351,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2550.35,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-23",
+      "spot": 1.367,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2548.76,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-24",
+      "spot": 1.385,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2538.48,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-25",
+      "spot": 1.39,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2524.57,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-28",
+      "spot": 1.401,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2506.6,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-29",
+      "spot": 1.427,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2479.7,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-09-30",
+      "spot": 1.474,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2466.2,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-10-01",
+      "spot": 1.541,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2422.76,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 924.67
+    },
+    {
+      "date": "2026-10-02",
+      "spot": 1.634,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2320.56,
+      "challenger_storage_weather": 1142.79,
+      "ensemble_vol_sized": 935.69
+    },
+    {
+      "date": "2026-10-05",
+      "spot": 1.718,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2183.23,
+      "challenger_storage_weather": 1210.19,
+      "ensemble_vol_sized": 1018.58
+    },
+    {
+      "date": "2026-10-06",
+      "spot": 1.828,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2025.63,
+      "challenger_storage_weather": 1278.23,
+      "ensemble_vol_sized": 1104.14
+    },
+    {
+      "date": "2026-10-07",
+      "spot": 1.905,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1909.52,
+      "challenger_storage_weather": 1335.29,
+      "ensemble_vol_sized": 1173.0
+    },
+    {
+      "date": "2026-10-08",
+      "spot": 1.949,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1811.72,
+      "challenger_storage_weather": 1397.16,
+      "ensemble_vol_sized": 1243.36
+    },
+    {
+      "date": "2026-10-09",
+      "spot": 1.964,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1729.55,
+      "challenger_storage_weather": 1462.38,
+      "ensemble_vol_sized": 1319.52
+    },
+    {
+      "date": "2026-10-12",
+      "spot": 1.968,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1638.16,
+      "challenger_storage_weather": 1559.83,
+      "ensemble_vol_sized": 1426.0
+    },
+    {
+      "date": "2026-10-13",
+      "spot": 1.926,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1725.92,
+      "challenger_storage_weather": 1486.29,
+      "ensemble_vol_sized": 1347.35
+    },
+    {
+      "date": "2026-10-14",
+      "spot": 1.896,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1835.29,
+      "challenger_storage_weather": 1386.87,
+      "ensemble_vol_sized": 1239.99
+    },
+    {
+      "date": "2026-10-15",
+      "spot": 1.895,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1901.32,
+      "challenger_storage_weather": 1322.84,
+      "ensemble_vol_sized": 1173.95
+    },
+    {
+      "date": "2026-10-16",
+      "spot": 1.934,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1893.49,
+      "challenger_storage_weather": 1330.67,
+      "ensemble_vol_sized": 1181.78
+    },
+    {
+      "date": "2026-10-19",
+      "spot": 1.991,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1829.19,
+      "challenger_storage_weather": 1404.33,
+      "ensemble_vol_sized": 1255.44
+    },
+    {
+      "date": "2026-10-20",
+      "spot": 2.062,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1749.31,
+      "challenger_storage_weather": 1534.14,
+      "ensemble_vol_sized": 1375.27
+    },
+    {
+      "date": "2026-10-21",
+      "spot": 2.147,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1653.17,
+      "challenger_storage_weather": 1669.09,
+      "ensemble_vol_sized": 1497.95
+    },
+    {
+      "date": "2026-10-22",
+      "spot": 2.217,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1546.97,
+      "challenger_storage_weather": 1790.31,
+      "ensemble_vol_sized": 1617.17
+    },
+    {
+      "date": "2026-10-23",
+      "spot": 2.281,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1444.78,
+      "challenger_storage_weather": 1876.8,
+      "ensemble_vol_sized": 1714.51
+    },
+    {
+      "date": "2026-10-26",
+      "spot": 2.304,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1327.85,
+      "challenger_storage_weather": 1899.35,
+      "ensemble_vol_sized": 1766.98
+    },
+    {
+      "date": "2026-10-27",
+      "spot": 2.304,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1234.05,
+      "challenger_storage_weather": 1916.52,
+      "ensemble_vol_sized": 1803.3
+    },
+    {
+      "date": "2026-10-28",
+      "spot": 2.258,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1286.87,
+      "challenger_storage_weather": 1910.52,
+      "ensemble_vol_sized": 1785.21
+    },
+    {
+      "date": "2026-10-29",
+      "spot": 2.158,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1420.08,
+      "challenger_storage_weather": 1910.52,
+      "ensemble_vol_sized": 1747.73
+    },
+    {
+      "date": "2026-10-30",
+      "spot": 2.039,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1710.26,
+      "challenger_storage_weather": 1910.52,
+      "ensemble_vol_sized": 1670.88
+    },
+    {
+      "date": "2026-11-02",
+      "spot": 1.972,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -1880.63,
+      "challenger_storage_weather": 1879.12,
+      "ensemble_vol_sized": 1600.39
+    },
+    {
+      "date": "2026-11-03",
+      "spot": 1.903,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2032.22,
+      "challenger_storage_weather": 1863.52,
+      "ensemble_vol_sized": 1544.0
+    },
+    {
+      "date": "2026-11-04",
+      "spot": 1.846,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2139.6,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1514.65
+    },
+    {
+      "date": "2026-11-05",
+      "spot": 1.818,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2153.24,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1511.12
+    },
+    {
+      "date": "2026-11-06",
+      "spot": 1.779,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2164.81,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1509.12
+    },
+    {
+      "date": "2026-11-09",
+      "spot": 1.722,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2225.37,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1486.27
+    },
+    {
+      "date": "2026-11-10",
+      "spot": 1.665,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2268.3,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1476.08
+    },
+    {
+      "date": "2026-11-11",
+      "spot": 1.636,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2323.95,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1474.08
+    },
+    {
+      "date": "2026-11-12",
+      "spot": 1.603,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2362.45,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1474.08
+    },
+    {
+      "date": "2026-11-13",
+      "spot": 1.596,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2375.2,
+      "challenger_storage_weather": 1861.52,
+      "ensemble_vol_sized": 1474.08
+    },
+    {
+      "date": "2026-11-16",
+      "spot": 1.583,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2390.75,
+      "challenger_storage_weather": 1853.01,
+      "ensemble_vol_sized": 1457.05
+    },
+    {
+      "date": "2026-11-17",
+      "spot": 1.613,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2368.94,
+      "challenger_storage_weather": 1863.55,
+      "ensemble_vol_sized": 1473.23
+    },
+    {
+      "date": "2026-11-18",
+      "spot": 1.629,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2385.78,
+      "challenger_storage_weather": 1850.95,
+      "ensemble_vol_sized": 1458.51
+    },
+    {
+      "date": "2026-11-19",
+      "spot": 1.636,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2352.86,
+      "challenger_storage_weather": 1867.76,
+      "ensemble_vol_sized": 1480.02
+    },
+    {
+      "date": "2026-11-20",
+      "spot": 1.588,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2359.28,
+      "challenger_storage_weather": 1861.21,
+      "ensemble_vol_sized": 1475.81
+    },
+    {
+      "date": "2026-11-23",
+      "spot": 1.545,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2366.91,
+      "challenger_storage_weather": 1854.35,
+      "ensemble_vol_sized": 1469.05
+    },
+    {
+      "date": "2026-11-24",
+      "spot": 1.478,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2476.77,
+      "challenger_storage_weather": 1822.59,
+      "ensemble_vol_sized": 1403.53
+    },
+    {
+      "date": "2026-11-25",
+      "spot": 1.398,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2637.25,
+      "challenger_storage_weather": 1750.15,
+      "ensemble_vol_sized": 1297.88
+    },
+    {
+      "date": "2026-11-26",
+      "spot": 1.353,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2728.1,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1258.55
+    },
+    {
+      "date": "2026-11-27",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2737.43,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1255.22
+    },
+    {
+      "date": "2026-11-30",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2739.43,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1251.22
+    },
+    {
+      "date": "2026-12-01",
+      "spot": 1.35,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2741.43,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1251.22
+    },
+    {
+      "date": "2026-12-02",
+      "spot": 1.352,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2740.98,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1251.22
+    },
+    {
+      "date": "2026-12-03",
+      "spot": 1.352,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2744.36,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1251.22
+    },
+    {
+      "date": "2026-12-04",
+      "spot": 1.352,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2747.56,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1251.22
+    },
+    {
+      "date": "2026-12-07",
+      "spot": 1.352,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2746.76,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1249.31
+    },
+    {
+      "date": "2026-12-08",
+      "spot": 1.352,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2745.96,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1249.4
+    },
+    {
+      "date": "2026-12-09",
+      "spot": 1.378,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2738.32,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1249.33
+    },
+    {
+      "date": "2026-12-10",
+      "spot": 1.382,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2722.21,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1252.55
+    },
+    {
+      "date": "2026-12-11",
+      "spot": 1.382,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2706.1,
+      "challenger_storage_weather": 1742.15,
+      "ensemble_vol_sized": 1255.77
+    },
+    {
+      "date": "2026-12-14",
+      "spot": 1.4,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2681.24,
+      "challenger_storage_weather": 1743.12,
+      "ensemble_vol_sized": 1261.72
+    },
+    {
+      "date": "2026-12-15",
+      "spot": 1.446,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2630.47,
+      "challenger_storage_weather": 1755.52,
+      "ensemble_vol_sized": 1283.7
+    },
+    {
+      "date": "2026-12-16",
+      "spot": 1.458,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2652.16,
+      "challenger_storage_weather": 1746.95,
+      "ensemble_vol_sized": 1271.86
+    },
+    {
+      "date": "2026-12-17",
+      "spot": 1.468,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2600.26,
+      "challenger_storage_weather": 1766.55,
+      "ensemble_vol_sized": 1301.26
+    },
+    {
+      "date": "2026-12-18",
+      "spot": 1.468,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2543.16,
+      "challenger_storage_weather": 1798.01,
+      "ensemble_vol_sized": 1340.63
+    },
+    {
+      "date": "2026-12-21",
+      "spot": 1.452,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2538.2,
+      "challenger_storage_weather": 1797.0,
+      "ensemble_vol_sized": 1343.11
+    },
+    {
+      "date": "2026-12-22",
+      "spot": 1.406,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2664.62,
+      "challenger_storage_weather": 1775.51,
+      "ensemble_vol_sized": 1297.39
+    },
+    {
+      "date": "2026-12-23",
+      "spot": 1.397,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2755.71,
+      "challenger_storage_weather": 1765.78,
+      "ensemble_vol_sized": 1264.45
+    },
+    {
+      "date": "2026-12-24",
+      "spot": 1.442,
+      "spot_benchmark": 0.0,
+      "baseline_seasonal": -2744.04,
+      "challenger_storage_weather": 1765.9,
+      "ensemble_vol_sized": 1268.69
+    }
+  ],
+  "monthly_pnl": {
+    "spot_benchmark": {
+      "2024-03": 0.0,
+      "2024-04": 0.0,
+      "2024-05": 0.0,
+      "2024-06": 0.0,
+      "2024-07": 0.0,
+      "2024-08": 0.0,
+      "2024-09": 0.0,
+      "2024-10": 0.0,
+      "2024-11": 0.0,
+      "2024-12": 0.0,
+      "2025-01": 0.0,
+      "2025-02": 0.0,
+      "2025-03": 0.0,
+      "2025-04": 0.0,
+      "2025-05": 0.0,
+      "2025-06": 0.0,
+      "2025-07": 0.0,
+      "2025-08": 0.0,
+      "2025-09": 0.0,
+      "2025-10": 0.0,
+      "2025-11": 0.0,
+      "2025-12": 0.0,
+      "2026-01": 0.0,
+      "2026-02": 0.0,
+      "2026-03": 0.0,
+      "2026-04": 0.0,
+      "2026-05": 0.0,
+      "2026-06": 0.0,
+      "2026-07": 0.0,
+      "2026-08": 0.0,
+      "2026-09": 0.0,
+      "2026-10": 0.0,
+      "2026-11": 0.0,
+      "2026-12": 0.0
+    },
+    "baseline_seasonal": {
+      "2024-03": -147.53,
+      "2024-04": -544.93,
+      "2024-05": 271.3,
+      "2024-06": -433.12,
+      "2024-07": -152.11,
+      "2024-08": -252.51,
+      "2024-09": -318.23,
+      "2024-10": 61.01,
+      "2024-11": 1347.73,
+      "2024-12": -570.96,
+      "2025-01": 831.95,
+      "2025-02": 331.09,
+      "2025-03": -584.19,
+      "2025-04": -1121.95,
+      "2025-05": -78.56,
+      "2025-06": -52.93,
+      "2025-07": -8.65,
+      "2025-08": -39.53,
+      "2025-09": -403.85,
+      "2025-10": 3.55,
+      "2025-11": 297.25,
+      "2025-12": -198.93,
+      "2026-01": 247.58,
+      "2026-02": 117.5,
+      "2026-03": -561.91,
+      "2026-04": -140.96,
+      "2026-05": -145.31,
+      "2026-06": 67.67,
+      "2026-07": -220.44,
+      "2026-08": -31.99,
+      "2026-09": -34.14,
+      "2026-10": 755.93,
+      "2026-11": -1029.15,
+      "2026-12": -4.62
+    },
+    "challenger_storage_weather": {
+      "2024-03": -172.25,
+      "2024-04": -278.09,
+      "2024-05": 329.95,
+      "2024-06": -345.45,
+      "2024-07": -158.56,
+      "2024-08": -224.55,
+      "2024-09": 216.77,
+      "2024-10": 43.18,
+      "2024-11": 713.37,
+      "2024-12": -424.94,
+      "2025-01": 573.86,
+      "2025-02": 141.56,
+      "2025-03": -157.05,
+      "2025-04": -15.73,
+      "2025-05": -5.76,
+      "2025-06": -14.3,
+      "2025-07": 11.08,
+      "2025-08": -5.85,
+      "2025-09": -4.0,
+      "2025-10": -8.51,
+      "2025-11": 0.0,
+      "2025-12": 353.6,
+      "2026-01": 341.76,
+      "2026-02": 345.87,
+      "2026-03": 0.0,
+      "2026-04": 0.0,
+      "2026-05": -31.12,
+      "2026-06": -31.46,
+      "2026-07": -47.71,
+      "2026-08": 29.47,
+      "2026-09": -32.39,
+      "2026-10": 767.72,
+      "2026-11": -168.37,
+      "2026-12": 23.74
+    },
+    "ensemble_vol_sized": {
+      "2024-03": -170.12,
+      "2024-04": -304.47,
+      "2024-05": 366.97,
+      "2024-06": -361.12,
+      "2024-07": -134.61,
+      "2024-08": -211.23,
+      "2024-09": 192.57,
+      "2024-10": 56.97,
+      "2024-11": 893.76,
+      "2024-12": -409.94,
+      "2025-01": 626.52,
+      "2025-02": 221.34,
+      "2025-03": -282.8,
+      "2025-04": -112.28,
+      "2025-05": -8.37,
+      "2025-06": -32.44,
+      "2025-07": 10.95,
+      "2025-08": -3.69,
+      "2025-09": -40.77,
+      "2025-10": -12.79,
+      "2025-11": 2.98,
+      "2025-12": 265.5,
+      "2026-01": 335.37,
+      "2026-02": 341.36,
+      "2026-03": -125.26,
+      "2026-04": -2.55,
+      "2026-05": -37.23,
+      "2026-06": -24.06,
+      "2026-07": -85.31,
+      "2026-08": 16.24,
+      "2026-09": -46.76,
+      "2026-10": 746.22,
+      "2026-11": -419.66,
+      "2026-12": 17.45
+    }
+  }
+}

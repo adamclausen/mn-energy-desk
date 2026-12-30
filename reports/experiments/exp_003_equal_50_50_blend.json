@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_003_equal_50_50_blend",
+  "title": "Equal 50/50 Fundamental + Seasonal Blend",
+  "hypothesis": "Does giving seasonal/trend the same weight as storage/weather smooth drawdowns?",
+  "tested_at_utc": "2026-12-30T19:34:44+00:00",
+  "status": "REJECTED",
+  "verdict_reason": "Max drawdown worsened from $979 to $1,076 (exceeds 5% tolerance).",
+  "champion_name": "Champion: Blended + Vol-Sized",
+  "champion_sharpe": 0.8,
+  "candidate_sharpe": 0.22,
+  "champion_ex_outlier_sharpe": 0.25,
+  "candidate_ex_outlier_sharpe": -0.38,
+  "champion_max_dd_usd": 979.32,
+  "candidate_max_dd_usd": 1075.89,
+  "champion_calmar": 0.45,
+  "candidate_calmar": 0.13,
+  "candidate_savings_usd": 405.12,
+  "outlier_month": "2024-11"
+}

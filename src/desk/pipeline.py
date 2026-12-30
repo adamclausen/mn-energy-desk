@@ -1,0 +1,218 @@
+"""Daily pipeline orchestrator: fetch/seed -> snapshot -> score -> ledger -> rebuild dashboard."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from dataclasses import asdict
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from desk.backtest import BacktestResult, run_walk_forward_backtest, save_backtest
+from desk.config import (
+    DECISION_CUTOFF_CT,
+    FRICTION_USD_PER_MMBTU,
+    LEDGER_DIR,
+    REFERENCE_LOAD_MMBTU_PER_DAY,
+    SNAPSHOTS_DIR,
+)
+from desk.data.eia import StoragePoint, fetch_eia_storage
+from desk.data.fred import SpotPricePoint, fetch_henry_hub_spot
+from desk.data.nng import RiskBrief, fetch_nng_risk_brief
+from desk.data.seed import generate_seed_dataset
+from desk.data.weather import WeatherDay, fetch_midwest_forecast
+from desk.experiments import load_experiments, run_initial_experiments
+from desk.features import FeatureRow, build_feature_row
+from desk.models.baseline import predict_baseline_seasonal, predict_spot_benchmark
+from desk.models.ensemble import predict_ensemble_vol_sized
+from desk.models.fundamental import predict_storage_weather
+
+logger = logging.getLogger(__name__)
+
+
+def _load_or_fetch_feeds(
+    *, offline_seed: bool
+) -> tuple[list[SpotPricePoint], list[StoragePoint], list[WeatherDay], RiskBrief, dict[str, str]]:
+    """Fetch live public feeds where possible; fall back cleanly when offline or missing keys."""
+    seed_spot, seed_storage, seed_weather, seed_brief = generate_seed_dataset()
+    sources = {
+        "spot": "seeded",
+        "storage": "seeded",
+        "weather": "seeded",
+        "risk_brief": "seeded",
+    }
+    if offline_seed:
+        return seed_spot, seed_storage, seed_weather, seed_brief, sources
+
+    spot = seed_spot
+    try:
+        spot = fetch_henry_hub_spot()
+        sources["spot"] = "live (FRED DHHNGSP)"
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("FRED unavailable, using seeded spot history: %s", exc)
+
+    storage = seed_storage
+    try:
+        storage = fetch_eia_storage()
+        sources["storage"] = "live (EIA API v2)"
+    except Exception as exc:  # noqa: BLE001
+        logger.info("EIA storage unavailable (%s); using seeded/neutral fallback", exc)
+
+    weather = seed_weather
+    try:
+        live_w = fetch_midwest_forecast()
+        # Keep historical archive from seed if live past_days only covers 14 days
+        live_dates = {w.obs_date for w in live_w}
+        merged = [w for w in seed_weather if w.obs_date not in live_dates] + live_w
+        merged.sort(key=lambda w: w.obs_date)
+        weather = merged
+        sources["weather"] = "live (Open-Meteo)"
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Open-Meteo unavailable, using seeded weather: %s", exc)
+
+    brief = fetch_nng_risk_brief()
+    sources["risk_brief"] = "live (NNG public notices)" if brief.feed_ok else "fallback (NNG unreachable)"
+    return spot, storage, weather, brief, sources
+
+
+def _write_snapshot(
+    decision_date: date,
+    feat: FeatureRow,
+    brief: RiskBrief,
+    sources: dict[str, str],
+    out_dir: Path = SNAPSHOTS_DIR,
+) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    snap_path = out_dir / f"{decision_date.isoformat()}.json"
+    payload = {
+        "decision_date": decision_date.isoformat(),
+        "cutoff_ct": DECISION_CUTOFF_CT,
+        "captured_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sources": sources,
+        "features": feat.to_dict(),
+        "risk_brief": brief.to_dict(),
+    }
+    snap_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return snap_path
+
+
+def _update_ledger(
+    decision_date: date,
+    feat: FeatureRow,
+    calls: dict[str, dict[str, object]],
+    brief: RiskBrief,
+    sources: dict[str, str],
+    out_dir: Path = LEDGER_DIR,
+) -> list[dict[str, object]]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ledger_path = out_dir / "paper_ledger.json"
+    rows: list[dict[str, object]] = []
+    if ledger_path.exists():
+        try:
+            rows = json.loads(ledger_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            rows = []
+
+    champ = calls["ensemble_vol_sized"]
+    entry = {
+        "decision_date": decision_date.isoformat(),
+        "spot_t1": feat.spot_t1,
+        "champion_hedge_ratio": champ["hedge_ratio"],
+        "champion_p10": champ["p10_usd"],
+        "champion_p50": champ["p50_usd"],
+        "champion_p90": champ["p90_usd"],
+        "brake_engaged": champ["brake_engaged"],
+        "risk_status": brief.status,
+        "fwd_hdd_anom_5d": feat.fwd_hdd_anom_5d,
+        "storage_vs_5yr_pct": feat.storage_vs_5yr_pct,
+        "data_mode": "seeded" if all("seeded" in v for v in sources.values()) else "mixed/live",
+    }
+
+    rows = [r for r in rows if r.get("decision_date") != entry["decision_date"]]
+    rows.append(entry)
+    rows.sort(key=lambda r: str(r.get("decision_date", "")))
+    ledger_path.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    return rows
+
+
+def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) -> dict[str, object]:
+    """Run the full daily desk pipeline and rebuild live dashboard HTML pages."""
+    from desk.dashboard.render import build_all_pages
+
+    spot, storage, weather, brief, sources = _load_or_fetch_feeds(offline_seed=offline_seed)
+    decision_date = spot[-1].obs_date
+
+    # Walk-forward backtest across available history
+    bt: BacktestResult = run_walk_forward_backtest(spot, storage, weather)
+    save_backtest(bt)
+
+    # Ensure isolated Promotion Gate experiment log exists
+    experiments = load_experiments()
+    if not experiments:
+        run_initial_experiments(spot, storage, weather, bt)
+        experiments = load_experiments()
+
+    # Build strict point-in-time feature row for latest decision date
+    # (for latest row, allow using the most recent settled spot as spot_t1 by shifting +1 day if needed)
+    feat = build_feature_row(decision_date, spot, storage, weather)
+    if feat is None:
+        raise RuntimeError("Insufficient spot history to build latest decision features")
+
+    # Compute live calls across the model stack
+    recent_pnl = [0.0]
+    preds = {
+        "spot_benchmark": predict_spot_benchmark(feat),
+        "baseline_seasonal": predict_baseline_seasonal(feat),
+        "challenger_storage_weather": predict_storage_weather(feat),
+        "ensemble_vol_sized": predict_ensemble_vol_sized(feat, recent_pnl),
+    }
+    calls = {k: asdict(v) for k, v in preds.items()}
+
+    _write_snapshot(decision_date, feat, brief, sources)
+    ledger_rows = _update_ledger(decision_date, feat, calls, brief, sources)
+
+    state = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "decision_date": decision_date.isoformat(),
+        "cutoff_ct": DECISION_CUTOFF_CT,
+        "load_mmbtu_per_day": REFERENCE_LOAD_MMBTU_PER_DAY,
+        "friction_usd_mmbtu": FRICTION_USD_PER_MMBTU,
+        "sources": sources,
+        "features": feat.to_dict(),
+        "calls": calls,
+        "risk_brief": brief.to_dict(),
+        "backtest": bt.to_dict(),
+        "experiments": experiments,
+        "ledger": ledger_rows,
+    }
+
+    build_all_pages(state, write_overview=write_overview)
+    return state
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(description="Run the mn-energy-desk daily pipeline.")
+    parser.add_argument(
+        "--offline-seed",
+        action="store_true",
+        help="Use deterministic offline seed data (no network or API keys required).",
+    )
+    parser.add_argument(
+        "--write-overview",
+        action="store_true",
+        help="Also write static docs/overview.html (kept off during daily cron runs).",
+    )
+    args = parser.parse_args()
+    state = run_pipeline(offline_seed=args.offline_seed, write_overview=args.write_overview)
+    champ = state["calls"]["ensemble_vol_sized"]  # type: ignore[index]
+    print(
+        f"Desk updated for {state['decision_date']} | Champion Hedge: {champ['hedge_ratio']*100:.0f}% | "
+        f"P10/P50/P90: ${champ['p10_usd']:.2f} / ${champ['p50_usd']:.2f} / ${champ['p90_usd']:.2f} | "
+        f"Risk: {state['risk_brief']['status']}"  # type: ignore[index]
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,91 @@
+"""Northern Natural Gas (NNG) / FERC public notice & OFO Risk Brief checker."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+
+from desk.config import NNG_NOTICES_URL
+from desk.http import fetch_text
+
+CRITICAL_KEYWORDS = ("operational flow order", "ofo", "curtailment", "system overrun", "force majeure", "emergency")
+AMBER_KEYWORDS = ("maintenance", "constraint", "allocation", "sol", "imbalance", "high demand", "cold weather")
+
+
+@dataclass(frozen=True)
+class RiskBrief:
+    status: str  # GREEN | AMBER | RED | UNKNOWN
+    headline: str
+    detail: str
+    notices_found: list[str]
+    source_url: str
+    checked_at_utc: str
+    feed_ok: bool
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+def classify_notice_text(text: str) -> tuple[str, list[str]]:
+    """Classify plain text from pipeline notice postings into GREEN/AMBER/RED."""
+    lower = text.lower()
+    hits_red = [kw for kw in CRITICAL_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", lower)]
+    if hits_red:
+        return "RED", hits_red
+    hits_amber = [kw for kw in AMBER_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", lower)]
+    if hits_amber:
+        return "AMBER", hits_amber
+    return "GREEN", []
+
+
+def fetch_nng_risk_brief(url: str = NNG_NOTICES_URL) -> RiskBrief:
+    """Check NNG public critical notices page with graceful fallback.
+
+    Never fails the daily desk run if the upstream page blocks automated reads or times out.
+    """
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        html = fetch_text(url, max_retries=2)
+        stripped = re.sub(r"<[^>]+>", " ", html)
+        stripped = re.sub(r"\s+", " ", stripped)
+        status, hits = classify_notice_text(stripped)
+        if status == "RED":
+            return RiskBrief(
+                status="RED",
+                headline="Active pipeline alert keywords detected on NNG postings",
+                detail=f"Matched terms: {', '.join(hits[:5])}. Verify OFO/curtailment impact before executing.",
+                notices_found=hits[:6],
+                source_url=url,
+                checked_at_utc=now,
+                feed_ok=True,
+            )
+        if status == "AMBER":
+            return RiskBrief(
+                status="AMBER",
+                headline="Advisory / constraint keywords detected on NNG postings",
+                detail=f"Matched terms: {', '.join(hits[:5])}. Monitor basis spreads and imbalance rules.",
+                notices_found=hits[:6],
+                source_url=url,
+                checked_at_utc=now,
+                feed_ok=True,
+            )
+        return RiskBrief(
+            status="GREEN",
+            headline="No critical OFO or curtailment flags detected",
+            detail="Northern Natural Gas public notice scan returned normal conditions.",
+            notices_found=[],
+            source_url=url,
+            checked_at_utc=now,
+            feed_ok=True,
+        )
+    except Exception as exc:  # noqa: BLE001 — Risk brief must never break pipeline
+        return RiskBrief(
+            status="UNKNOWN",
+            headline="NNG feed unreachable — check postings manually",
+            detail=f"Fallback triggered ({type(exc).__name__}). Trading signals remain unaffected.",
+            notices_found=[],
+            source_url=url,
+            checked_at_utc=now,
+            feed_ok=False,
+        )

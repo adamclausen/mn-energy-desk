@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_002_aggressive_no_brake",
+  "title": "Aggressive 88/12 Tilt Without Drawdown Brake",
+  "hypothesis": "Does removing the drawdown brake and cranking leverage 1.25x improve risk-adjusted savings?",
+  "tested_at_utc": "2026-12-30T19:34:44+00:00",
+  "status": "REJECTED",
+  "verdict_reason": "Max drawdown worsened from $979 to $1,288 (exceeds 5% tolerance).",
+  "champion_name": "Champion: Blended + Vol-Sized",
+  "champion_sharpe": 0.8,
+  "candidate_sharpe": 1.14,
+  "champion_ex_outlier_sharpe": 0.25,
+  "candidate_ex_outlier_sharpe": 0.64,
+  "champion_max_dd_usd": 979.32,
+  "candidate_max_dd_usd": 1288.49,
+  "champion_calmar": 0.45,
+  "candidate_calmar": 0.57,
+  "candidate_savings_usd": 2086.25,
+  "outlier_month": "2024-11"
+}

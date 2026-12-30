@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Guide — MN Energy Procurement Desk</title>
+  <link rel="stylesheet" href="assets/desk.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> MN Energy Desk <span class="badge muted">PAPER</span></div>
+      <nav class="nav"><a href="index.html" class="">Live Cockpit</a>
+<a href="overview.html" class="">Overview</a>
+<a href="champion.html" class="">Champion</a>
+<a href="research.html" class="">Research Lab</a>
+<a href="models.html" class="active">Model Guide</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <section class="hero">
+      <h1>Model Guide &amp; Hedge Simulator</h1>
+      <p>Plain-English explanation of price-risk bands, risk controls, an interactive weekly bill simulator, and a quick glossary.</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>What Do P10 / P50 / P90 Mean?</h2>
+        <p>Think of them like a weekly weather-plus-price forecast instead of a single guess:</p>
+        <ul>
+          <li><strong>P10 (Low Case):</strong> Only about a 10% chance next week averages cheaper than this.</li>
+          <li><strong>P50 (Expected):</strong> The middle-of-the-road expected 5-day average price.</li>
+          <li><strong>P90 (High Case):</strong> Roughly a 10% chance a cold snap or supply squeeze pushes prices above this.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Vol-Sizing &amp; the Drawdown Brake</h2>
+        <ul>
+          <li><strong>Volatility Sizing:</strong> When daily gas swings get wild, the model trims aggressive bets back toward a calmer 35% center so one headline doesn't whip us around.</li>
+          <li><strong>Drawdown Brake:</strong> If rolling 20-day paper performance falls more than <code>$1,200</code> behind buying spot, the brake caps the hedge ratio at <code>20%</code> until conditions stabilize.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Interactive Weekly Gas Cost Simulator (5,000 MMBtu/week)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Drag the sliders to see how locking in a hedge changes a utility's weekly gas bill (includes <code>$0.04/MMBtu</code> friction on hedged volume).</p>
+      <div class="sim-grid">
+        <div class="sim-field">
+          <label for="sim-hedge">Hedge Ratio: <strong id="sim-hedge-val">50%</strong></label>
+          <input id="sim-hedge" type="range" min="0" max="100" step="5" value="50" />
+        </div>
+        <div class="sim-field">
+          <label for="sim-lock">Locked Hedge Price: <strong id="sim-lock-val">$3.20</strong>/MMBtu</label>
+          <input id="sim-lock" type="range" min="1.50" max="8.00" step="0.05" value="3.20" />
+        </div>
+        <div class="sim-field">
+          <label for="sim-spot">Realized Spot Average: <strong id="sim-spot-val">$3.60</strong>/MMBtu</label>
+          <input id="sim-spot" type="range" min="1.50" max="8.00" step="0.05" value="3.60" />
+        </div>
+      </div>
+      <div class="sim-out">
+        <div><div class="kpi-label">Unhedged Spot Bill</div><div class="kpi-value" id="out-spot-bill">$18,000</div></div>
+        <div><div class="kpi-label">Hedged Bill (incl. friction)</div><div class="kpi-value" id="out-hedged-bill">$17,100</div></div>
+        <div><div class="kpi-label">Net Weekly Savings</div><div class="kpi-value pos" id="out-savings">+$900</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Plain-English Glossary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Everyday Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MMBtu</strong></td><td>One million British thermal units — the standard wholesale unit for natural gas (~1,000 cubic feet).</td></tr>
+            <tr><td><strong>Henry Hub</strong></td><td>The benchmark U.S. pricing hub in Louisiana used to price most gas contracts and hedges.</td></tr>
+            <tr><td><strong>HDD / CDD</strong></td><td>Heating / Cooling Degree Days — how far daily average temperature sits below or above 65°F.</td></tr>
+            <tr><td><strong>OFO</strong></td><td>Operational Flow Order — a pipeline alert telling shippers to balance gas in vs. gas out during tight conditions.</td></tr>
+            <tr><td><strong>Sharpe / Calmar</strong></td><td>Scorecards asking: “How much steady benefit did we get relative to the bumps (volatility or worst drawdown)?”</td></tr>
+            <tr><td><strong>Walk-Forward Split</strong></td><td>Testing strictly forward in time using only data that actually existed on that date (zero hindsight peeking).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Optional: Exact P10 / P50 / P90 formula</summary>
+        <p class="kpi-sub"><code>weekly_sigma = max(0.06, vol_20d_usd * sqrt(5))</code><br/>
+        <code>P50 = spot_t1 + expected_shift_usd</code><br/>
+        <code>P10 = P50 - 1.2816 * weekly_sigma</code>, <code>P90 = P50 + 1.2816 * weekly_sigma</code></p>
+      </details>
+    </section>
+    
+    <footer class="footer">
+      <span>Midwest Natural Gas &amp; Energy Procurement Paper Desk — zero paid data, strict anti-leakage.</span>
+      <span>Educational paper-trading &amp; risk-management simulation. Not financial advice.</span>
+    </footer>
+  </main>
+<script src="assets/simulator.js"></script>
+</body>
+</html>

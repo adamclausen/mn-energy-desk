@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Cockpit — MN Energy Procurement Desk</title>
+  <link rel="stylesheet" href="assets/desk.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> MN Energy Desk <span class="badge muted">PAPER</span></div>
+      <nav class="nav"><a href="index.html" class="active">Live Cockpit</a>
+<a href="overview.html" class="">Overview</a>
+<a href="champion.html" class="">Champion</a>
+<a href="research.html" class="">Research Lab</a>
+<a href="models.html" class="">Model Guide</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <section class="hero">
+      <h1>Live Procurement Cockpit</h1>
+      <p>Decision date <code>2026-12-30</code> · Cutoff <code>11:00 AM CT</code> ·
+      Reference load <code>5,000 MMBtu/week</code> · Friction <code>$0.04/MMBtu</code></p>
+    </section>
+
+    <div class="seed-note"><strong>Initial Seed Mode:</strong> No API keys are configured yet, so feeds marked <code>seeded</code> use deterministic placeholder history to demonstrate the full pipeline. Add <code>EIA_API_KEY</code> and run live to switch to real public data.</div>
+
+    <div class="banner green">
+      <div>
+        <span class="badge green">RISK BRIEF: GREEN</span>
+        <strong style="margin-left:10px;">Seeded mode — normal pipeline assumptions</strong>
+        <div class="kpi-sub" style="margin-top:4px;">Initial build uses deterministic offline seed data (no API keys configured yet). Live NNG scan runs automatically when online.</div>
+      </div>
+      <div class="kpi-sub">Updated 2026-12-30T17:17:00+00:00</div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="kpi-label">Champion Hedge Call</div>
+        <div class="kpi-value">0%</div>
+        <div class="kpi-sub">Normal risk sizing</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Prior Spot (T-1 Close)</div>
+        <div class="kpi-value">$1.50</div>
+        <div class="kpi-sub">Henry Hub · as of 2026-12-29</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Backtest Savings vs. Spot</div>
+        <div class="kpi-value pos">+$1,269</div>
+        <div class="kpi-sub">Net of $1,012 friction</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Storage vs. 5-Yr Norm</div>
+        <div class="kpi-value">+8.6%</div>
+        <div class="kpi-sub">5d HDD anom: -11.7</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Next 5-Day Price-Risk Band (P10 / P50 / P90)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Blend (72% storage/weather, 28% seasonal/trend) + vol-sizing (20d vol $0.07/MMBtu).</p>
+      <div class="band-bar"><div class="band-fill"></div></div>
+      <div class="band-labels">
+        <span>P10 (low case): $1.27/MMBtu</span>
+        <span style="color:var(--text);"><strong>P50 (expected): $1.48/MMBtu</strong></span>
+        <span>P90 (high case): $1.69/MMBtu</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Model Race Table (Walk-Forward, Net of Friction)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">Today Call</th>
+              <th class="num">Total Savings</th>
+              <th class="num">Sharpe</th>
+              <th class="num">Ex-Outlier Sharpe</th>
+              <th class="num">Max DD</th>
+              <th class="num">Cost Vol Reduction</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong>Buy Spot (0%)</strong></td><td class='num'>0%</td><td class='num '>+$0</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>$0</td><td class='num'>0.0%</td></tr><tr><td><strong>Baseline: Seasonal + Trend</strong></td><td class='num'>60%</td><td class='num neg'>-$2,744</td><td class='num'>-1.05</td><td class='num'>-1.66</td><td class='num'>$3,337</td><td class='num'>0.0%</td></tr><tr><td><strong>Challenger: Storage + Weather</strong></td><td class='num'>0%</td><td class='num pos'>+$1,766</td><td class='num'>1.27</td><td class='num'>0.79</td><td class='num'>$1,027</td><td class='num'>0.4%</td></tr><tr><td><strong>Champion: Blended + Vol-Sized</strong></td><td class='num'>0%</td><td class='num pos'>+$1,269</td><td class='num'>0.80</td><td class='num'>0.25</td><td class='num'>$979</td><td class='num'>0.4%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Paper Ledger Entries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Decision Date</th>
+              <th class="num">Spot (T-1)</th>
+              <th class="num">Champion Hedge</th>
+              <th class="num">P10 / P50 / P90</th>
+              <th>Risk</th>
+              <th>Data Mode</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge green'>GREEN</span></td><td>seeded</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Feed Status</h2>
+      <div class="grid-4" style="margin-bottom:0;">
+        <div><div class="kpi-label">Spot Prices</div><code>seeded</code></div>
+        <div><div class="kpi-label">Gas Storage</div><code>seeded</code></div>
+        <div><div class="kpi-label">Midwest Weather</div><code>seeded</code></div>
+        <div><div class="kpi-label">Pipeline Notices</div><code>seeded</code></div>
+      </div>
+    </section>
+    
+    <footer class="footer">
+      <span>Midwest Natural Gas &amp; Energy Procurement Paper Desk — zero paid data, strict anti-leakage.</span>
+      <span>Educational paper-trading &amp; risk-management simulation. Not financial advice.</span>
+    </footer>
+  </main>
+</body>
+</html>

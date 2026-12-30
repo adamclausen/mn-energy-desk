@@ -1,0 +1,12 @@
+[project]
+name = "mn-energy-desk"
+version = "0.1.0"
+description = "Midwest Natural Gas & Energy Procurement Paper Desk — zero-paid-data, anti-leakage hedging desk modeled after Avant Energy."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+desk-run = "desk.pipeline:main"
+desk-backtest = "desk.backtest:main"
+desk-experiments = "desk.experiments:main"

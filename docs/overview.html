@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overview — MN Energy Procurement Desk</title>
+  <link rel="stylesheet" href="assets/desk.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> MN Energy Desk <span class="badge muted">PAPER</span></div>
+      <nav class="nav"><a href="index.html" class="">Live Cockpit</a>
+<a href="overview.html" class="active">Overview</a>
+<a href="champion.html" class="">Champion</a>
+<a href="research.html" class="">Research Lab</a>
+<a href="models.html" class="">Model Guide</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <section class="hero">
+      <h1>Overview — How This Energy Procurement Desk Works</h1>
+      <p>A plain-English walkthrough of what this project does, why it’s built like a real Midwest municipal energy desk, and the rules that keep it honest.</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>The Goal</h2>
+        <p>Municipal utilities and large energy users (like clients served by <strong>Avant Energy</strong> in Minneapolis) don’t buy natural gas to speculate — they buy it to keep lights on, heat buildings, and keep fuel budgets predictable.</p>
+        <p>This paper desk answers one everyday question every weekday at <strong>11:00 AM CT</strong>:</p>
+        <p><strong>“Should we lock in next week’s gas burn now, or wait and buy spot?”</strong></p>
+      </div>
+      <div class="card">
+        <h2>Why Zero Paid Data?</h2>
+        <p>Commercial gas terminals cost thousands per month. This desk proves how much disciplined risk management you can build with <strong>free public feeds only</strong>:</p>
+        <ul>
+          <li><strong>FRED <code>DHHNGSP</code>:</strong> Daily Henry Hub spot price.</li>
+          <li><strong>EIA Weekly Storage:</strong> Lower 48 working gas vs. trailing 5-year norm.</li>
+          <li><strong>Open-Meteo:</strong> Minneapolis, Chicago, and Des Moines HDD/CDD forecasts.</li>
+          <li><strong>Northern Natural Gas (NNG):</strong> Public notices &amp; OFOs for the daily Risk Brief.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Rough Input Weights (Champion Model)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Driver</th><th>Rough Weight</th><th>Plain-English Intuition</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Midwest Weather Forecast (HDD/CDD)</strong></td><td class="num">~40%</td><td>Cold snaps drive heating burn fast; warm forecasts ease pressure.</td></tr>
+            <tr><td><strong>EIA Gas Storage vs. 5-Yr Norm</strong></td><td class="num">~32%</td><td>Low storage acts like a thin cushion — prices jump more easily.</td></tr>
+            <tr><td><strong>Seasonality &amp; Recent Price Trend</strong></td><td class="num">~28%</td><td>Winter deserves higher baseline protection; momentum keeps us from fighting big moves.</td></tr>
+            <tr><td><strong>Volatility &amp; Drawdown Brake</strong></td><td><em>Overlay</em></td><td>Scales bets down when daily swings spike or recent paper savings sag.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Anti-Leakage First</h3>
+        <p class="kpi-sub">Every feature must be published strictly before the 11:00 AM CT decision cutoff. Backtests only move forward in time — never random shuffles.</p>
+      </div>
+      <div class="card">
+        <h3>2. Promotion Gate</h3>
+        <p class="kpi-sub">No live model changes on a hunch. New ideas live in <code>reports/experiments/*.json</code> and must beat the champion <em>even after removing the biggest outlier month</em>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Freeze &amp; Incubate</h3>
+        <p class="kpi-sub">Once live data feeds are wired up, freeze the models and collect 30–60 real daily runs before tuning. Paper discipline beats hindsight tweaking.</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Lessons Baked Into This Design</h2>
+      <ul>
+        <li><strong>Friction matters:</strong> Even a conservative <code>$0.04/MMBtu</code> hedge cost wipes out chatty, over-active rules.</li>
+        <li><strong>Outlier months lie:</strong> One wild January cold snap can make a lucky model look genius. Checking ex-outlier Sharpe keeps us grounded.</li>
+        <li><strong>Reliability beats cleverness:</strong> Off-peak <code>:17</code> GitHub Actions crons, 60-second HTTP timeouts, and graceful fallbacks keep daily logs unbroken.</li>
+      </ul>
+    </section>
+    
+    <footer class="footer">
+      <span>Midwest Natural Gas &amp; Energy Procurement Paper Desk — zero paid data, strict anti-leakage.</span>
+      <span>Educational paper-trading &amp; risk-management simulation. Not financial advice.</span>
+    </footer>
+  </main>
+</body>
+</html>
