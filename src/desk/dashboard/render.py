@@ -304,55 +304,55 @@ def _render_index(state: dict[str, object]) -> str:
 
     <section class="kpi-grid">
       <div class="kpi-cell">
-        <div class="kpi-label">Target Weekly Hedge (Next 5 Days)</div>
-        <div class="kpi-value">{champ_ratio * 100:.0f}% <span style="font-size:14px;color:var(--muted);font-weight:500;">locked in</span></div>
-        <div class="kpi-sub">Buy {locked_mmbtu:,} MMBtu now · Leave {float_mmbtu:,} on daily price · Today: <strong>{html.escape(latest_action)}</strong></div>
+        <div class="kpi-label">Target Weekly Hedge (Next 5d)</div>
+        <div class="kpi-value">{champ_ratio * 100:.0f}% <span style="font-size:14px;color:var(--muted);font-weight:500;">({locked_mmbtu:,} MMBtu)</span></div>
+        <div class="kpi-sub">Lock {locked_mmbtu:,} · Float {float_mmbtu:,} spot · Today: <strong>{html.escape(latest_action)}</strong></div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest P/L vs. Waiting (2024–2026)</div>
+        <div class="kpi-label">Backtest P/L vs. Spot (2024–2026)</div>
         <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
-        <div class="kpi-sub">After ${float(champ_m['friction_paid_usd']):,.0f} in fees · Sharpe {float(champ_m['sharpe']):.2f} ({float(champ_m['ex_outlier_sharpe']):.2f} w/o best month)</div>
+        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Ex-Outlier {float(champ_m['ex_outlier_sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Next 5 Days Expected Price</div>
+        <div class="kpi-label">5-Day Expected Gas (P50)</div>
         <div class="kpi-value">${float(champ['p50_usd']):.2f}/MMBtu</div>
-        <div class="kpi-sub">Likely range: ${float(champ['p10_usd']):.2f} (low) to ${float(champ['p90_usd']):.2f} (high)</div>
-        <a class="detail-link" href="models.html">What this means ▸</a>
+        <div class="kpi-sub">P10–P90 range: ${float(champ['p10_usd']):.2f}–${float(champ['p90_usd']):.2f} (low–high case)</div>
+        <a class="detail-link" href="models.html">Glossary &amp; Guide ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Current Gas Price (Henry Hub)</div>
+        <div class="kpi-label">Henry Hub Spot (Latest)</div>
         <div class="kpi-value">${float(feats['spot_t1']):.2f}/MMBtu</div>
-        <div class="kpi-sub">Yesterday's close ({html.escape(str(feats['spot_as_of_date']))}) · U.S. benchmark</div>
+        <div class="kpi-sub">U.S. benchmark · prior close ({html.escape(str(feats['spot_as_of_date']))})</div>
         <a class="detail-link" href="champion.html">All inputs ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">U.S. Gas Storage vs. Normal</div>
+        <div class="kpi-label">U.S. Storage vs. 5-Yr Norm</div>
         <div class="kpi-value">{stor_pct:+.1f}%</div>
-        <div class="kpi-sub">{stor_note} · {float(feats['storage_working_gas_bcf']):,.0f} billion cu ft</div>
+        <div class="kpi-sub">{float(feats['storage_working_gas_bcf']):,.0f} Bcf · {stor_note}</div>
         <a class="detail-link" href="champion.html">All inputs ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Next 5 Days Weather (Midwest)</div>
-        <div class="kpi-value">{wx_headline} <span style="font-size:15px;color:var(--muted);font-weight:500;">({hdd_anom:+.1f} HDD)</span></div>
+        <div class="kpi-label">Midwest 5d Weather ({wx_headline})</div>
+        <div class="kpi-value">{hdd_anom:+.1f} HDD</div>
         <div class="kpi-sub">{wx_note}</div>
-        <a class="detail-link" href="research.html">Research Lab ▸</a>
+        <a class="detail-link" href="models.html">What's an HDD? ▸</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Model Race: Baselines vs. Challenger vs. Champion (After Trading Fees)</h2>
+      <h2>Model Race: Baselines vs. Challenger vs. Champion (Net of Friction)</h2>
       <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Model</th>
-              <th class="num">Target %</th>
-              <th class="num">P/L</th>
-              <th class="num">Sharpe</th>
-              <th class="num">W/O Best Month</th>
-              <th class="num">Worst Drop</th>
-              <th class="num">Bill Stability</th>
+              <th class="num" title="Target % of next 5 days' gas locked in">Target %</th>
+              <th class="num" title="Cumulative profit/loss vs. waiting to buy spot, net of $0.04/MMBtu friction">P/L</th>
+              <th class="num" title="Reward per unit of volatility — higher is smoother (>1.0 is strong)">Sharpe</th>
+              <th class="num" title="Sharpe after removing the single best profit month">Ex-Outlier</th>
+              <th class="num" title="Worst peak-to-trough dollar drop during the backtest">Max DD</th>
+              <th class="num" title="How much steadier the weekly gas bill was vs. buying spot">Vol Red.</th>
             </tr>
           </thead>
           <tbody>{''.join(model_rows)}</tbody>
@@ -361,19 +361,19 @@ def _render_index(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Daily Trade Log (Rolling 5-Day Gas Budget · 5,000 MMBtu/week)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. We only trade the <em>change</em> from yesterday, paying <code>$0.04/MMBtu</code> fee on the amount changed.</p>
+      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5d Window · 5,000 MMBtu/wk)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Date</th>
-              <th>Action (vs. Yesterday)</th>
+              <th>Action (vs. Prior Day)</th>
               <th class="num">Target %</th>
               <th class="num">Locked (MMBtu)</th>
-              <th class="num">Gas Price</th>
-              <th class="num">Est. Fee</th>
-              <th class="num">5d Low / Mid / High</th>
+              <th class="num">Spot (T-1)</th>
+              <th class="num">Est. Friction</th>
+              <th class="num">P10 / P50 / P90</th>
               <th>Risk</th>
             </tr>
           </thead>
@@ -652,10 +652,14 @@ def _render_models() -> str:
           <thead><tr><th>Term</th><th>Everyday Meaning</th></tr></thead>
           <tbody>
             <tr><td><strong>MMBtu</strong></td><td>One million British thermal units — the standard wholesale unit for natural gas (~1,000 cubic feet).</td></tr>
+            <tr><td><strong>Bcf</strong></td><td>Billion cubic feet — how U.S. underground gas storage is measured. More Bcf = bigger supply cushion.</td></tr>
             <tr><td><strong>Henry Hub</strong></td><td>The benchmark U.S. pricing hub in Louisiana used to price most gas contracts and hedges.</td></tr>
-            <tr><td><strong>HDD / CDD</strong></td><td>Heating / Cooling Degree Days — how far daily average temperature sits below or above 65°F.</td></tr>
+            <tr><td><strong>HDD / CDD</strong></td><td>Heating / Cooling Degree Days — how far daily average temperature sits below or above 65°F. Negative HDD anomaly = warmer than normal (less heating demand).</td></tr>
             <tr><td><strong>OFO</strong></td><td>Operational Flow Order — a pipeline alert telling shippers to balance gas in vs. gas out during tight conditions.</td></tr>
-            <tr><td><strong>Sharpe / Calmar</strong></td><td>Scorecards asking: “How much steady benefit did we get relative to the bumps (volatility or worst drawdown)?”</td></tr>
+            <tr><td><strong>Friction</strong></td><td>Estimated trading/execution cost ($0.04/MMBtu) paid only on volume changed each day.</td></tr>
+            <tr><td><strong>Sharpe / Calmar</strong></td><td>Scorecards asking: “How much steady benefit did we get relative to the bumps (volatility or worst drawdown)?” Above 1.0 Sharpe is strong.</td></tr>
+            <tr><td><strong>Ex-Outlier</strong></td><td>Sharpe recalculated <em>after removing the single best profit month</em> — proves results aren't just one lucky cold snap.</td></tr>
+            <tr><td><strong>Max DD</strong></td><td>Maximum Drawdown — the worst peak-to-trough dollar drop during the backtest.</td></tr>
             <tr><td><strong>Walk-Forward Split</strong></td><td>Testing strictly forward in time using only data that actually existed on that date (zero hindsight peeking).</td></tr>
           </tbody>
         </table>
