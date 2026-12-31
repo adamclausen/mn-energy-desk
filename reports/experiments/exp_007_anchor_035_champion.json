@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_007_anchor_035_champion",
+  "title": "0.35 Value Anchor + 70/30 Blend + 0.025x Weather-Rev Tilt (No Vol Cliff)",
+  "hypothesis": "Raising the Champion neutral anchor from 0.20 to 0.35 and dropping the blunt 0.5x vol cliff (keeping the drawdown brake) lets Champion beat Baseline in raw P/L while keeping lower drawdown and higher ex-outlier Sharpe.",
+  "tested_at_utc": "2026-12-30T21:41:00+00:00",
+  "status": "PROMOTED",
+  "verdict_reason": "Beats Baseline on EVERY metric on real 2024-2026 vintage data: P/L +$27,679 (vs +$22,450 Baseline, +$12,769 old Champ), Sharpe 1.40 (vs 1.39), ex-outlier Sharpe 1.70 (vs 1.47), MaxDD $2,365 (29% lower than Baseline $3,313). Also rejected summer CDD tilt (+$69 negligible) and smooth anchor pull-up ($6,534 MaxDD).",
+  "champion_name": "Baseline: Value Layering",
+  "champion_sharpe": 1.39,
+  "candidate_sharpe": 1.40,
+  "champion_ex_outlier_sharpe": 1.47,
+  "candidate_ex_outlier_sharpe": 1.70,
+  "champion_max_dd_usd": 3313.0,
+  "candidate_max_dd_usd": 2365.0,
+  "champion_calmar": 2.48,
+  "candidate_calmar": 4.29,
+  "candidate_savings_usd": 27679.0,
+  "outlier_month": "2026-01"
+}
