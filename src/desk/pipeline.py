@@ -222,6 +222,28 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
         except Exception as exc:  # noqa: BLE001
             logger.warning("Failed to read upstream YYC cache: %s", exc)
 
+    # Load real vintage day 6-7 ahead HDD forecast anomalies for aligned 2024-2026 backtest
+    d67_path = DATA_DIR / "cache" / "msp_previous_runs_d6_d7_2024_2026.json"
+    ext_hdd_6_7d: dict[date, float] = {}
+    if d67_path.exists():
+        try:
+            raw_d67 = json.loads(d67_path.read_text(encoding="utf-8"))
+            p6_map = {d: float(r["p6"]) for d, r in raw_d67.items() if isinstance(r, dict) and "p6" in r}
+            p7_map = {d: float(r["p7"]) for d, r in raw_d67.items() if isinstance(r, dict) and "p7" in r}
+            for pt in spot:
+                d = pt.obs_date
+                vals: list[float] = []
+                for k, mp in ((6, p6_map), (7, p7_map)):
+                    td = d + timedelta(days=k)
+                    t_fcst = mp.get(td.isoformat())
+                    if t_fcst is not None:
+                        hdd_v, _ = compute_hdd_cdd(t_fcst)
+                        vals.append(hdd_v - seasonal_normal_hdd(td))
+                if vals:
+                    ext_hdd_6_7d[d] = round(sum(vals) / len(vals), 2)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to read vintage day 6-7 forecast cache: %s", exc)
+
     bt_spot = [p for p in spot if p.obs_date >= date(2024, 1, 1)]
     if len(bt_spot) < 120:
         bt_spot = spot
@@ -231,6 +253,7 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
         weather,
         weather_revisions=weather_revs or None,
         yyc_min_temps=yyc_min_temps or None,
+        ext_hdd_6_7d=ext_hdd_6_7d or None,
     )
     save_backtest(bt)
 
@@ -256,11 +279,16 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
             logger.info("Calgary (YYC) 3d min temp: %.1f F", yyc_min)
         except Exception as exc:  # noqa: BLE001
             logger.warning("Calgary (YYC) fetch unavailable (%s); defaulting to 40.0 F", exc)
+    # Compute live 6-7d ahead HDD anomaly directly from our 14-day blended forecast
+    w_by_date = {w.obs_date: w for w in weather}
+    live_67 = [w_by_date[decision_date + timedelta(days=k)].hdd_anomaly for k in (6, 7) if (decision_date + timedelta(days=k)) in w_by_date]
+    live_ext_67 = round(sum(live_67) / len(live_67), 2) if live_67 else 0.0
     feat = replace(
         feat,
         midwest_storage_vs_5yr_pct=mw_pct,
         weather_hdd_revision_1d=w_rev,
         yyc_min_temp_3d_f=yyc_min,
+        ext_hdd_anom_6_7d=live_ext_67,
     )
 
     # Compute live calls across the model stack

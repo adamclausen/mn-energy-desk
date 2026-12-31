@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_009_vintage_6_7d_hdd_promotion",
+  "title": "Real Vintage 6-7 Day Ahead HDD Forecast Tilt (0.010x)",
+  "hypothesis": "Adding Open-Meteo real vintage 6-7 day ahead HDD forecast anomalies captures upcoming cold/warm demand waves before they enter the 1-5 day cash window.",
+  "tested_at_utc": "2026-12-30T22:02:00+00:00",
+  "status": "PROMOTED",
+  "verdict_reason": "Unanimous 4-for-4 metric improvement on real 2024-2026 vintage data (override of +0.05 bar at +0.04 Sharpe delta): P/L +$28,640 -> +$32,538 (+$3,898, +13.6%), Sharpe 1.45 -> 1.49 (+0.04), Ex-Outlier Sharpe 1.84 -> 2.11 (+0.27), MaxDD $2,364 -> $1,926 (-18.5%).",
+  "champion_name": "Champion v5 (+ YYC Canada freeze)",
+  "champion_sharpe": 1.45,
+  "candidate_sharpe": 1.49,
+  "champion_ex_outlier_sharpe": 1.84,
+  "candidate_ex_outlier_sharpe": 2.11,
+  "champion_max_dd_usd": 2364.0,
+  "candidate_max_dd_usd": 1926.0,
+  "champion_calmar": 4.43,
+  "candidate_calmar": 6.18,
+  "candidate_savings_usd": 32538.0,
+  "outlier_month": "2026-01"
+}

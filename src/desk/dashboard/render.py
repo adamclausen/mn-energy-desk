@@ -12,7 +12,7 @@ from desk.features import FEATURE_CATALOG
 NAV_ITEMS = [
     ("overview.html", "Overview", "nav-overview"),
     ("index.html", "Cockpit", "nav-cockpit"),
-    ("champion.html", "Champion (17)", "nav-champion"),
+    ("champion.html", "Champion (18)", "nav-champion"),
     ("research.html", "Research Lab", ""),
     ("models.html", "Model Guide", ""),
 ]

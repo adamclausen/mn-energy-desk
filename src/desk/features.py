@@ -44,6 +44,7 @@ class FeatureRow:
     deep_freeze_days_14d: float = 0.0  # upcoming days with Midwest mean temp < 10F (freeze-off risk)
     storage_surprise_bcf: float = 0.0  # actual weekly draw minus HDD-implied expected draw
     yyc_min_temp_3d_f: float = 40.0  # Calgary/Alberta 3-day min temp (early-warning Canada supply freeze)
+    ext_hdd_anom_6_7d: float = 0.0  # Vintage day 6-7 forecast HDD anomaly (real Open-Meteo previous runs)
 
     def to_dict(self) -> dict[str, object]:
         out = asdict(self)
@@ -172,6 +173,13 @@ FEATURE_CATALOG: list[dict[str, str]] = [
         "meaning": "Calgary, AB (Western Canada/AECO) trailing 3-day min mean temp (°F).",
         "cutoff": "obs_date < decision_date (strictly past 3 days)",
         "direction": "Early-warning Canadian freeze-off signal (<10°F +0.06, <0°F +0.12 hedge tilt).",
+    },
+    {
+        "name": "ext_hdd_anom_6_7d",
+        "group": "Weather",
+        "meaning": "Vintage 6-7 day ahead Midwest HDD forecast anomaly (0.010x tilt in Champion).",
+        "cutoff": "Open-Meteo previous_day6 / previous_day7 issued on decision date",
+        "direction": "Colder upcoming 6-7d outlook raises hedge protection cleanly (Ex-Outlier Sharpe 2.11).",
     },
 ]
 

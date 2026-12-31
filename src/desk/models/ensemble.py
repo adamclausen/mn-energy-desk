@@ -39,7 +39,11 @@ def predict_ensemble_vol_sized(
         canada_tilt = 0.06
     else:
         canada_tilt = 0.0
-    blended_score = weight_baseline * value_core + weight_fundamental * fund.raw_score + rev_tilt + canada_tilt
+    # Vintage 6-7 day ahead forecast HDD tilt (exp_009: improved P/L, Sharpe, Ex-Outlier, AND MaxDD).
+    ext_6_7_tilt = 0.010 * max(-15.0, min(15.0, feat.ext_hdd_anom_6_7d))
+    blended_score = (
+        weight_baseline * value_core + weight_fundamental * fund.raw_score + rev_tilt + canada_tilt + ext_6_7_tilt
+    )
 
     brake = should_engage_drawdown_brake(recent_daily_pnl_usd or [])
     final_score = apply_drawdown_brake(blended_score, brake_engaged=brake)
