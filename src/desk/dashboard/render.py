@@ -10,36 +10,47 @@ from desk.dashboard.assets import DESK_CSS, SIMULATOR_JS
 from desk.features import FEATURE_CATALOG
 
 NAV_ITEMS = [
-    ("index.html", "Live Cockpit"),
-    ("overview.html", "Overview"),
-    ("champion.html", "Champion"),
-    ("research.html", "Research Lab"),
-    ("models.html", "Model Guide"),
+    ("overview.html", "Overview", "nav-overview"),
+    ("index.html", "Cockpit", "nav-cockpit"),
+    ("champion.html", "Champion (11)", "nav-champion"),
+    ("research.html", "Research Lab", ""),
+    ("models.html", "Model Guide", ""),
 ]
 
 
-def _page_shell(title: str, active: str, body: str, *, include_sim_js: bool = False) -> str:
+def _page_shell(
+    title: str,
+    active: str,
+    body: str,
+    *,
+    status_strip_html: str = "",
+    updated_meta: str = "",
+    include_sim_js: bool = False,
+) -> str:
     nav_html = "\n".join(
-        f'<a href="{href}" class="{"active" if href == active else ""}">{label}</a>'
-        for href, label in NAV_ITEMS
+        f'<a href="{href}" class="{cls}{" active" if href == active else ""}">{label} ▸</a>'
+        for href, label, cls in NAV_ITEMS
     )
+    meta_line = f'<div class="desk-meta">{html.escape(updated_meta)}</div>' if updated_meta else ""
+    strip = f'<div class="status-strip">{status_strip_html}</div>' if status_strip_html else ""
     js_tag = '\n<script src="assets/simulator.js"></script>' if include_sim_js else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{html.escape(title)} — MN Energy Procurement Desk</title>
+  <title>{html.escape(title)} — Minnesota Natural Gas Desk</title>
   <link rel="stylesheet" href="assets/desk.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand"><span class="brand-dot"></span> MN Energy Desk <span class="badge muted">PAPER</span></div>
-      <nav class="nav">{nav_html}</nav>
-    </div>
-  </header>
   <main class="container">
+    <header class="desk-header">
+      <h1 class="desk-title">Minnesota Natural Gas — Procurement &amp; Hedging Desk</h1>
+      <p class="desk-subtitle">Henry Hub · Twin Cities &amp; Upper Midwest (NNG) · Paper Hedging Desk</p>
+      {meta_line}
+    </header>
+    {strip}
+    <nav class="nav-row">{nav_html}</nav>
     {body}
     <footer class="footer">
       <span>Midwest Natural Gas &amp; Energy Procurement Paper Desk — zero paid data, strict anti-leakage.</span>
@@ -150,16 +161,23 @@ def _render_index(state: dict[str, object]) -> str:
     champ = calls["ensemble_vol_sized"]
     champ_m = metrics["ensemble_vol_sized"]
     status = str(brief["status"]).lower()
-    badge_cls = status if status in ("green", "amber", "red") else "muted"
+    dot_cls = status if status in ("green", "amber", "red") else "muted"
 
-    any_seeded = any("seeded" in v for v in sources.values())
-    seed_banner = (
-        '<div class="seed-note"><strong>Initial Seed Mode:</strong> '
-        'No API keys are configured yet, so feeds marked <code>seeded</code> use deterministic placeholder history '
-        'to demonstrate the full pipeline. Add <code>EIA_API_KEY</code> and run live to switch to real public data.</div>'
-        if any_seeded
+    # Only show a notice if a feed is actually seeded or fell back (no noisy Feed Status card).
+    degraded = [k for k, v in sources.items() if "seeded" in v or "fallback" in v]
+    warn_banner = (
+        f'<div class="seed-note"><strong>Feed fallback active:</strong> '
+        f'{html.escape(", ".join(degraded))} used a fallback on this run.</div>'
+        if degraded
         else ""
     )
+
+    color_cls = {
+        "spot_benchmark": "m-spot",
+        "baseline_seasonal": "m-base",
+        "challenger_storage_weather": "m-chal",
+        "ensemble_vol_sized": "m-champ",
+    }
 
     model_rows = []
     for key in ("spot_benchmark", "baseline_seasonal", "challenger_storage_weather", "ensemble_vol_sized"):
@@ -169,7 +187,7 @@ def _render_index(state: dict[str, object]) -> str:
         sav_cls = "pos" if sav > 0 else ("neg" if sav < 0 else "")
         model_rows.append(
             f"<tr>"
-            f"<td><strong>{html.escape(str(m['display_name']))}</strong></td>"
+            f"<td><strong class='{color_cls.get(key, '')}'>{html.escape(str(m['display_name']))}</strong></td>"
             f"<td class='num'>{float(c['hedge_ratio']) * 100:.0f}%</td>"  # type: ignore[arg-type]
             f"<td class='num {sav_cls}'>{_fmt_usd(sav, signed=True)}</td>"
             f"<td class='num'>{float(m['sharpe']):.2f}</td>"  # type: ignore[arg-type]
@@ -181,71 +199,81 @@ def _render_index(state: dict[str, object]) -> str:
 
     ledger_rows = []
     for row in reversed(ledger[-10:]):
+        rs = str(row["risk_status"]).lower()
+        r_cls = rs if rs in ("green", "amber", "red") else "muted"
         ledger_rows.append(
             f"<tr>"
             f"<td>{html.escape(str(row['decision_date']))}</td>"
             f"<td class='num'>${float(row['spot_t1']):.2f}</td>"  # type: ignore[arg-type]
             f"<td class='num'>{float(row['champion_hedge_ratio']) * 100:.0f}%</td>"  # type: ignore[arg-type]
             f"<td class='num'>${float(row['champion_p10']):.2f} / ${float(row['champion_p50']):.2f} / ${float(row['champion_p90']):.2f}</td>"  # type: ignore[arg-type]
-            f"<td><span class='badge {str(row['risk_status']).lower() if str(row['risk_status']).lower() in ('green','amber','red') else 'muted'}'>{html.escape(str(row['risk_status']))}</span></td>"
-            f"<td>{html.escape(str(row['data_mode']))}</td>"
+            f"<td><span class='badge {r_cls}'>{html.escape(str(row['risk_status']))}</span></td>"
             f"</tr>"
         )
 
-    body = f"""
-    <section class="hero">
-      <h1>Live Procurement Cockpit</h1>
-      <p>Decision date <code>{state['decision_date']}</code> · Cutoff <code>{state['cutoff_ct']} AM CT</code> ·
-      Reference load <code>5,000 MMBtu/week</code> · Friction <code>${state['friction_usd_mmbtu']:.2f}/MMBtu</code></p>
-    </section>
+    updated_utc = str(state.get("generated_at_utc", ""))[:16].replace("T", " ")
+    updated_meta = f"UPD {updated_utc} UTC · DECISION {state['decision_date']}"
+    status_strip = (
+        f'<span><span class="dot {dot_cls}"></span>'
+        f'{"All feeds live." if not degraded else f"Fallback: {len(degraded)} feed(s)"}</span>'
+        f'<span>·</span>'
+        f'<span><span class="dot {dot_cls}"></span>RISK: <strong class="{"pos" if dot_cls == "green" else ("neg" if dot_cls == "red" else "")}">{html.escape(str(brief["status"]))}</strong></span>'
+        f'<span>·</span>'
+        f'<span>HUB: HENRY HUB</span>'
+        f'<span>·</span>'
+        f'<span>HH GAS: <strong>${float(feats["spot_t1"]):.2f}/MMBtu</strong></span>'  # type: ignore[arg-type]
+        f'<span>·</span>'
+        f'<span>CUTOFF: {html.escape(str(state["cutoff_ct"]))} CT</span>'
+    )
 
-    {seed_banner}
+    body = f"""
+    {warn_banner}
 
     <div class="banner {status if status in ('green','amber','red','unknown') else 'unknown'}">
-      <div>
-        <span class="badge {badge_cls}">RISK BRIEF: {html.escape(str(brief['status']))}</span>
-        <strong style="margin-left:10px;">{html.escape(str(brief['headline']))}</strong>
-        <div class="kpi-sub" style="margin-top:4px;">{html.escape(str(brief['detail']))}</div>
-      </div>
-      <div class="kpi-sub">Updated {html.escape(str(brief['checked_at_utc']))}</div>
+      <span class="banner-tag">RISK {html.escape(str(brief['status']))}</span>
+      <span>{html.escape(str(brief['headline']))} — {html.escape(str(brief['detail']))}</span>
     </div>
 
-    <div class="grid-4">
-      <div class="card">
+    <section class="kpi-grid">
+      <div class="kpi-cell">
         <div class="kpi-label">Champion Hedge Call</div>
         <div class="kpi-value">{float(champ['hedge_ratio']) * 100:.0f}%</div>
-        <div class="kpi-sub">{'Drawdown brake ON' if champ['brake_engaged'] else 'Normal risk sizing'}</div>
+        <div class="kpi-sub">5,000 MMBtu/wk · {'Brake ON' if champ['brake_engaged'] else 'Normal vol-sizing'}</div>
       </div>
-      <div class="card">
-        <div class="kpi-label">Prior Spot (T-1 Close)</div>
-        <div class="kpi-value">${float(feats['spot_t1']):.2f}</div>
-        <div class="kpi-sub">Henry Hub · as of {html.escape(str(feats['spot_as_of_date']))}</div>
-      </div>
-      <div class="card">
+      <div class="kpi-cell">
         <div class="kpi-label">Backtest Savings vs. Spot</div>
         <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
-        <div class="kpi-sub">Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
+        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
       </div>
-      <div class="card">
+      <div class="kpi-cell">
+        <div class="kpi-label">5-Day Expected Gas (P50)</div>
+        <div class="kpi-value">${float(champ['p50_usd']):.2f}/MMBtu</div>
+        <div class="kpi-sub">Range ${float(champ['p10_usd']):.2f}–${float(champ['p90_usd']):.2f} (P10–P90)</div>
+        <a class="detail-link" href="models.html">Details ▸</a>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Henry Hub Gas (Latest)</div>
+        <div class="kpi-value">${float(feats['spot_t1']):.2f}/MMBtu</div>
+        <div class="kpi-sub">Prior close (FRED DHHNGSP · {html.escape(str(feats['spot_as_of_date']))})</div>
+        <a class="detail-link" href="champion.html">Details ▸</a>
+      </div>
+      <div class="kpi-cell">
         <div class="kpi-label">Storage vs. 5-Yr Norm</div>
         <div class="kpi-value">{float(feats['storage_vs_5yr_pct']) * 100:+.1f}%</div>
-        <div class="kpi-sub">5d HDD anom: {float(feats['fwd_hdd_anom_5d']):+.1f}</div>
+        <div class="kpi-sub">{float(feats['storage_working_gas_bcf']):,.0f} Bcf working gas</div>
+        <a class="detail-link" href="champion.html">Details ▸</a>
       </div>
-    </div>
-
-    <section class="card">
-      <h2>Next 5-Day Price-Risk Band (P10 / P50 / P90)</h2>
-      <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
-      <div class="band-bar"><div class="band-fill"></div></div>
-      <div class="band-labels">
-        <span>P10 (low case): ${float(champ['p10_usd']):.2f}/MMBtu</span>
-        <span style="color:var(--text);"><strong>P50 (expected): ${float(champ['p50_usd']):.2f}/MMBtu</strong></span>
-        <span>P90 (high case): ${float(champ['p90_usd']):.2f}/MMBtu</span>
+      <div class="kpi-cell">
+        <div class="kpi-label">Midwest 5d Weather</div>
+        <div class="kpi-value">{float(feats['fwd_hdd_anom_5d']):+.1f} HDD</div>
+        <div class="kpi-sub">MSP/ORD/DSM anomaly vs. normal</div>
+        <a class="detail-link" href="research.html">Inspect ▸</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Model Race Table (Walk-Forward, Net of Friction)</h2>
+      <h2>Model Race: Baselines vs. Challenger vs. Champion (Walk-Forward, Net of Friction)</h2>
+      <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -254,9 +282,9 @@ def _render_index(state: dict[str, object]) -> str:
               <th class="num">Today Call</th>
               <th class="num">Total Savings</th>
               <th class="num">Sharpe</th>
-              <th class="num">Ex-Outlier Sharpe</th>
+              <th class="num">Ex-Outlier</th>
               <th class="num">Max DD</th>
-              <th class="num">Cost Vol Reduction</th>
+              <th class="num">Cost Vol Red.</th>
             </tr>
           </thead>
           <tbody>{''.join(model_rows)}</tbody>
@@ -275,25 +303,14 @@ def _render_index(state: dict[str, object]) -> str:
               <th class="num">Champion Hedge</th>
               <th class="num">P10 / P50 / P90</th>
               <th>Risk</th>
-              <th>Data Mode</th>
             </tr>
           </thead>
           <tbody>{''.join(ledger_rows)}</tbody>
         </table>
       </div>
     </section>
-
-    <section class="card">
-      <h2>Feed Status</h2>
-      <div class="grid-4" style="margin-bottom:0;">
-        <div><div class="kpi-label">Spot Prices</div><code>{html.escape(sources['spot'])}</code></div>
-        <div><div class="kpi-label">Gas Storage</div><code>{html.escape(sources['storage'])}</code></div>
-        <div><div class="kpi-label">Midwest Weather</div><code>{html.escape(sources['weather'])}</code></div>
-        <div><div class="kpi-label">Pipeline Notices</div><code>{html.escape(sources['risk_brief'])}</code></div>
-      </div>
-    </section>
     """
-    return _page_shell("Live Cockpit", "index.html", body)
+    return _page_shell("Live Cockpit", "index.html", body, status_strip_html=status_strip, updated_meta=updated_meta)
 
 
 def _render_overview() -> str:

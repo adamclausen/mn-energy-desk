@@ -3,75 +3,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Cockpit — MN Energy Procurement Desk</title>
+  <title>Live Cockpit — Minnesota Natural Gas Desk</title>
   <link rel="stylesheet" href="assets/desk.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand"><span class="brand-dot"></span> MN Energy Desk <span class="badge muted">PAPER</span></div>
-      <nav class="nav"><a href="index.html" class="active">Live Cockpit</a>
-<a href="overview.html" class="">Overview</a>
-<a href="champion.html" class="">Champion</a>
-<a href="research.html" class="">Research Lab</a>
-<a href="models.html" class="">Model Guide</a></nav>
-    </div>
-  </header>
   <main class="container">
+    <header class="desk-header">
+      <h1 class="desk-title">Minnesota Natural Gas — Procurement &amp; Hedging Desk</h1>
+      <p class="desk-subtitle">Henry Hub · Twin Cities &amp; Upper Midwest (NNG) · Paper Hedging Desk</p>
+      <div class="desk-meta">UPD 2026-12-30 20:01 UTC · DECISION 2026-12-29</div>
+    </header>
+    <div class="status-strip"><span><span class="dot red"></span>All feeds live.</span><span>·</span><span><span class="dot red"></span>RISK: <strong class="neg">RED</strong></span><span>·</span><span>HUB: HENRY HUB</span><span>·</span><span>HH GAS: <strong>$2.70/MMBtu</strong></span><span>·</span><span>CUTOFF: 11:00 CT</span></div>
+    <nav class="nav-row"><a href="overview.html" class="nav-overview">Overview ▸</a>
+<a href="index.html" class="nav-cockpit active">Cockpit ▸</a>
+<a href="champion.html" class="nav-champion">Champion (11) ▸</a>
+<a href="research.html" class="">Research Lab ▸</a>
+<a href="models.html" class="">Model Guide ▸</a></nav>
     
-    <section class="hero">
-      <h1>Live Procurement Cockpit</h1>
-      <p>Decision date <code>2026-12-29</code> · Cutoff <code>11:00 AM CT</code> ·
-      Reference load <code>5,000 MMBtu/week</code> · Friction <code>$0.04/MMBtu</code></p>
-    </section>
-
     
 
     <div class="banner red">
-      <div>
-        <span class="badge red">RISK BRIEF: RED</span>
-        <strong style="margin-left:10px;">Active pipeline alert keywords detected on NNG postings</strong>
-        <div class="kpi-sub" style="margin-top:4px;">Matched terms: emergency. Verify OFO/curtailment impact before executing.</div>
-      </div>
-      <div class="kpi-sub">Updated 2026-12-30T20:01:42+00:00</div>
+      <span class="banner-tag">RISK RED</span>
+      <span>Active pipeline alert keywords detected on NNG postings — Matched terms: emergency. Verify OFO/curtailment impact before executing.</span>
     </div>
 
-    <div class="grid-4">
-      <div class="card">
+    <section class="kpi-grid">
+      <div class="kpi-cell">
         <div class="kpi-label">Champion Hedge Call</div>
         <div class="kpi-value">20%</div>
-        <div class="kpi-sub">Normal risk sizing</div>
+        <div class="kpi-sub">5,000 MMBtu/wk · Normal vol-sizing</div>
       </div>
-      <div class="card">
-        <div class="kpi-label">Prior Spot (T-1 Close)</div>
-        <div class="kpi-value">$2.70</div>
-        <div class="kpi-sub">Henry Hub · as of 2026-12-28</div>
-      </div>
-      <div class="card">
+      <div class="kpi-cell">
         <div class="kpi-label">Backtest Savings vs. Spot</div>
         <div class="kpi-value neg">-$40,310</div>
-        <div class="kpi-sub">Net of $3,116 friction</div>
+        <div class="kpi-sub">Sharpe -0.23 · Net of $3,116 friction</div>
       </div>
-      <div class="card">
+      <div class="kpi-cell">
+        <div class="kpi-label">5-Day Expected Gas (P50)</div>
+        <div class="kpi-value">$2.61/MMBtu</div>
+        <div class="kpi-sub">Range $1.94–$3.28 (P10–P90)</div>
+        <a class="detail-link" href="models.html">Details ▸</a>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Henry Hub Gas (Latest)</div>
+        <div class="kpi-value">$2.70/MMBtu</div>
+        <div class="kpi-sub">Prior close (FRED DHHNGSP · 2026-12-28)</div>
+        <a class="detail-link" href="champion.html">Details ▸</a>
+      </div>
+      <div class="kpi-cell">
         <div class="kpi-label">Storage vs. 5-Yr Norm</div>
         <div class="kpi-value">+6.5%</div>
-        <div class="kpi-sub">5d HDD anom: -18.1</div>
+        <div class="kpi-sub">3,655 Bcf working gas</div>
+        <a class="detail-link" href="champion.html">Details ▸</a>
       </div>
-    </div>
-
-    <section class="card">
-      <h2>Next 5-Day Price-Risk Band (P10 / P50 / P90)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Blend (72% storage/weather, 28% seasonal/trend) + vol-sizing (20d vol $0.23/MMBtu).</p>
-      <div class="band-bar"><div class="band-fill"></div></div>
-      <div class="band-labels">
-        <span>P10 (low case): $1.94/MMBtu</span>
-        <span style="color:var(--text);"><strong>P50 (expected): $2.61/MMBtu</strong></span>
-        <span>P90 (high case): $3.28/MMBtu</span>
+      <div class="kpi-cell">
+        <div class="kpi-label">Midwest 5d Weather</div>
+        <div class="kpi-value">-18.1 HDD</div>
+        <div class="kpi-sub">MSP/ORD/DSM anomaly vs. normal</div>
+        <a class="detail-link" href="research.html">Inspect ▸</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Model Race Table (Walk-Forward, Net of Friction)</h2>
+      <h2>Model Race: Baselines vs. Challenger vs. Champion (Walk-Forward, Net of Friction)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Blend (72% storage/weather, 28% seasonal/trend) + vol-sizing (20d vol $0.23/MMBtu).</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -80,12 +75,12 @@
               <th class="num">Today Call</th>
               <th class="num">Total Savings</th>
               <th class="num">Sharpe</th>
-              <th class="num">Ex-Outlier Sharpe</th>
+              <th class="num">Ex-Outlier</th>
               <th class="num">Max DD</th>
-              <th class="num">Cost Vol Reduction</th>
+              <th class="num">Cost Vol Red.</th>
             </tr>
           </thead>
-          <tbody><tr><td><strong>Buy Spot (0%)</strong></td><td class='num'>0%</td><td class='num '>+$0</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>$0</td><td class='num'>0.0%</td></tr><tr><td><strong>Baseline: Seasonal + Trend</strong></td><td class='num'>40%</td><td class='num neg'>-$74,652</td><td class='num'>-0.33</td><td class='num'>-0.36</td><td class='num'>$94,634</td><td class='num'>-2.8%</td></tr><tr><td><strong>Challenger: Storage + Weather</strong></td><td class='num'>0%</td><td class='num neg'>-$15,780</td><td class='num'>-0.16</td><td class='num'>-0.21</td><td class='num'>$32,224</td><td class='num'>-0.0%</td></tr><tr><td><strong>Champion: Blended + Vol-Sized</strong></td><td class='num'>20%</td><td class='num neg'>-$40,310</td><td class='num'>-0.23</td><td class='num'>-0.25</td><td class='num'>$54,391</td><td class='num'>-2.2%</td></tr></tbody>
+          <tbody><tr><td><strong class='m-spot'>Buy Spot (0%)</strong></td><td class='num'>0%</td><td class='num '>+$0</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>$0</td><td class='num'>0.0%</td></tr><tr><td><strong class='m-base'>Baseline: Seasonal + Trend</strong></td><td class='num'>40%</td><td class='num neg'>-$74,652</td><td class='num'>-0.33</td><td class='num'>-0.36</td><td class='num'>$94,634</td><td class='num'>-2.8%</td></tr><tr><td><strong class='m-chal'>Challenger: Storage + Weather</strong></td><td class='num'>0%</td><td class='num neg'>-$15,780</td><td class='num'>-0.16</td><td class='num'>-0.21</td><td class='num'>$32,224</td><td class='num'>-0.0%</td></tr><tr><td><strong class='m-champ'>Champion: Blended + Vol-Sized</strong></td><td class='num'>20%</td><td class='num neg'>-$40,310</td><td class='num'>-0.23</td><td class='num'>-0.25</td><td class='num'>$54,391</td><td class='num'>-2.2%</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -101,21 +96,10 @@
               <th class="num">Champion Hedge</th>
               <th class="num">P10 / P50 / P90</th>
               <th>Risk</th>
-              <th>Data Mode</th>
             </tr>
           </thead>
-          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge muted'>UNKNOWN</span></td><td>mixed/live</td></tr><tr><td>2026-12-29</td><td class='num'>$2.70</td><td class='num'>20%</td><td class='num'>$1.94 / $2.61 / $3.28</td><td><span class='badge red'>RED</span></td><td>mixed/live</td></tr></tbody>
+          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge muted'>UNKNOWN</span></td></tr><tr><td>2026-12-29</td><td class='num'>$2.70</td><td class='num'>20%</td><td class='num'>$1.94 / $2.61 / $3.28</td><td><span class='badge red'>RED</span></td></tr></tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Feed Status</h2>
-      <div class="grid-4" style="margin-bottom:0;">
-        <div><div class="kpi-label">Spot Prices</div><code>live (FRED DHHNGSP)</code></div>
-        <div><div class="kpi-label">Gas Storage</div><code>live (EIA API v2)</code></div>
-        <div><div class="kpi-label">Midwest Weather</div><code>live (Open-Meteo)</code></div>
-        <div><div class="kpi-label">Pipeline Notices</div><code>live (NNG public notices)</code></div>
       </div>
     </section>
     
