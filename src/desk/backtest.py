@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date
 from typing import Callable
 
@@ -188,6 +188,7 @@ def run_walk_forward_backtest(
     friction_usd_mmbtu: float = FRICTION_USD_PER_MMBTU,
     load_mmbtu_per_day: float = REFERENCE_LOAD_MMBTU_PER_DAY,
     horizon_days: int = HORIZON_TRADING_DAYS,
+    weather_revisions: dict[date, float] | None = None,
     extra_models: dict[str, tuple[str, Callable[[FeatureRow, list[float]], ModelPrediction]]] | None = None,
 ) -> BacktestResult:
     """Execute a strictly forward-only walk-forward backtest across the model stack."""
@@ -196,6 +197,11 @@ def run_walk_forward_backtest(
     date_to_idx = {d: i for i, d in enumerate(spot_dates)}
 
     features = build_feature_table(spot_history, storage_history, weather_history)
+    if weather_revisions:
+        features = [
+            replace(row, weather_hdd_revision_1d=round(weather_revisions.get(row.decision_date, 0.0), 2))
+            for row in features
+        ]
     # Only start scoring after MIN_TRAIN_DAYS warmup and when full forward horizon exists
     eval_rows: list[tuple[FeatureRow, float]] = []
     for row in features:

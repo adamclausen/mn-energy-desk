@@ -195,11 +195,24 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     spot, storage, weather, brief, sources = _load_or_fetch_feeds(offline_seed=offline_seed)
     decision_date = spot[-1].obs_date
 
-    # Walk-forward backtest aligned to modern real-data regime (2021-01-01+)
-    bt_spot = [p for p in spot if p.obs_date >= date(2021, 1, 1)]
+    # Walk-forward backtest aligned across ALL models to 2024-03-01+ (real FRED + archive + vintage forecasts)
+    prev_runs_path = DATA_DIR / "cache" / "msp_previous_runs_2024_2026.json"
+    weather_revs: dict[date, float] = {}
+    if prev_runs_path.exists():
+        try:
+            raw_prev = json.loads(prev_runs_path.read_text(encoding="utf-8"))
+            for d_str, rec in raw_prev.items():
+                if isinstance(rec, dict) and "p3" in rec and "p1" in rec:
+                    weather_revs[date.fromisoformat(d_str)] = round(float(rec["p3"]) - float(rec["p1"]), 2)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to read vintage forecast cache: %s", exc)
+
+    bt_spot = [p for p in spot if p.obs_date >= date(2024, 1, 1)]
     if len(bt_spot) < 120:
         bt_spot = spot
-    bt: BacktestResult = run_walk_forward_backtest(bt_spot, storage, weather)
+    bt: BacktestResult = run_walk_forward_backtest(
+        bt_spot, storage, weather, weather_revisions=weather_revs or None
+    )
     save_backtest(bt)
 
     # Ensure isolated Promotion Gate experiment log exists
