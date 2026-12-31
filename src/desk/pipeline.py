@@ -149,6 +149,61 @@ def _write_snapshot(
     return snap_path
 
 
+def _build_cockpit_charts(
+    spot: list[SpotPricePoint],
+    storage: list[StoragePoint],
+    weather: list[WeatherDay],
+    decision_date: date,
+) -> dict[str, list[dict[str, object]]]:
+    """Build lightweight chart series for the 4 Cockpit input panels."""
+    import statistics
+
+    # 1. Henry Hub last 90 trading days + 60d mean & +/- 1 sigma value band
+    prices = [p.price_usd_mmbtu for p in spot]
+    spot_band: list[dict[str, object]] = []
+    start_i = max(0, len(spot) - 90)
+    for i in range(start_i, len(spot)):
+        w60 = prices[max(0, i - 59) : i + 1]
+        m60 = sum(w60) / len(w60)
+        sd60 = statistics.pstdev(w60) if len(w60) >= 2 else 0.0
+        spot_band.append(
+            {
+                "date": spot[i].obs_date.isoformat(),
+                "price": round(prices[i], 3),
+                "mean60": round(m60, 3),
+                "upper": round(m60 + sd60, 3),
+                "lower": round(max(0.5, m60 - sd60), 3),
+            }
+        )
+
+    # 2. EIA storage last 52 weeks vs 5-yr norm
+    stor_band = [
+        {"date": s.week_ending.isoformat(), "level": s.working_gas_bcf, "avg5": s.five_yr_avg_bcf}
+        for s in storage[-52:]
+    ]
+
+    # 3. Next 14-day Midwest HDD outlook vs seasonal normal
+    hdd_14d = [
+        {"date": w.obs_date.isoformat(), "hdd": w.hdd, "normal": w.hdd_normal}
+        for w in weather
+        if decision_date <= w.obs_date <= decision_date + timedelta(days=14)
+    ]
+
+    # 4. Calgary (YYC) trailing 21 days from upstream cache
+    yyc_series: list[dict[str, object]] = []
+    up_path = DATA_DIR / "cache" / "upstream_weather_2024_2026.json"
+    if up_path.exists():
+        try:
+            raw_up = json.loads(up_path.read_text(encoding="utf-8"))
+            for ds in sorted(raw_up)[-21:]:
+                if isinstance(raw_up.get(ds), dict) and "YYC" in raw_up[ds]:
+                    yyc_series.append({"date": ds, "temp_f": round(float(raw_up[ds]["YYC"]), 1)})
+        except Exception:  # noqa: BLE001
+            pass
+
+    return {"spot_band": spot_band, "storage": stor_band, "hdd_14d": hdd_14d, "yyc": yyc_series}
+
+
 def _update_ledger(
     decision_date: date,
     feat: FeatureRow,
@@ -304,6 +359,11 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     _write_snapshot(decision_date, feat, brief, sources)
     ledger_rows = _update_ledger(decision_date, feat, calls, brief, sources)
 
+    charts = _build_cockpit_charts(spot, storage, weather, decision_date)
+    charts_path = DATA_DIR / "cache" / "cockpit_charts.json"
+    charts_path.parent.mkdir(parents=True, exist_ok=True)
+    charts_path.write_text(json.dumps(charts, indent=2), encoding="utf-8")
+
     state = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "decision_date": decision_date.isoformat(),
@@ -317,6 +377,7 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
         "backtest": bt.to_dict(),
         "experiments": experiments,
         "ledger": ledger_rows,
+        "charts": charts,
     }
 
     build_all_pages(state, write_overview=write_overview)

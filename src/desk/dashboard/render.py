@@ -149,6 +149,159 @@ def _build_equity_svg(equity_curve: list[dict[str, object]]) -> str:
     """
 
 
+def _build_spot_band_svg(spot_series: list[dict[str, object]]) -> str:
+    if len(spot_series) < 5:
+        return "<p class='kpi-sub'>Not enough spot history for chart.</p>"
+    w, h, pl, pr, pt, pb = 480, 185, 44, 14, 14, 24
+    pw, ph = w - pl - pr, h - pt - pb
+    vals = []
+    for r in spot_series:
+        vals.append(float(r["price"]))  # type: ignore[arg-type]
+        if r.get("upper") is not None:
+            vals.append(float(r["upper"]))  # type: ignore[arg-type]
+        if r.get("lower") is not None:
+            vals.append(float(r["lower"]))  # type: ignore[arg-type]
+    ymin, ymax = min(vals), max(vals)
+    span = max(ymax - ymin, 0.25)
+    ymin -= span * 0.1
+    ymax += span * 0.1
+    n = max(1, len(spot_series) - 1)
+    sx = lambda i: pl + (i / n) * pw
+    sy = lambda v: pt + ph - ((v - ymin) / (ymax - ymin)) * ph
+
+    band_pts = []
+    for i, r in enumerate(spot_series):
+        if r.get("upper") is not None:
+            band_pts.append(f"{sx(i):.1f},{sy(float(r['upper'])):.1f}")  # type: ignore[arg-type]
+    for i in range(len(spot_series) - 1, -1, -1):
+        r = spot_series[i]
+        if r.get("lower") is not None:
+            band_pts.append(f"{sx(i):.1f},{sy(float(r['lower'])):.1f}")  # type: ignore[arg-type]
+    band_poly = f'<polygon points="{" ".join(band_pts)}" fill="rgba(56,189,248,0.12)" />' if band_pts else ""
+    mean_pts = " ".join(f"{sx(i):.1f},{sy(float(r['mean60'])):.1f}" for i, r in enumerate(spot_series) if r.get("mean60") is not None)
+    spot_pts = " ".join(f"{sx(i):.1f},{sy(float(r['price'])):.1f}" for i, r in enumerate(spot_series))
+    last_x, last_y = sx(n), sy(float(spot_series[-1]["price"]))  # type: ignore[arg-type]
+    grid = "".join(
+        f'<line x1="{pl}" y1="{sy(v):.1f}" x2="{w-pr}" y2="{sy(v):.1f}" stroke="#1c2734" />'
+        f'<text x="{pl-6}" y="{sy(v)+3:.1f}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">${v:.2f}</text>'
+        for v in [ymin + (ymax - ymin) * (k / 3.0) for k in range(4)]
+    )
+    return f"""<svg viewBox="0 0 {w} {h}" width="100%" height="auto">
+      {grid}{band_poly}
+      <polyline fill="none" stroke="#8295a8" stroke-dasharray="3 3" stroke-width="1.2" points="{mean_pts}" />
+      <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="{spot_pts}" />
+      <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.5" fill="#f59e0b" />
+      <text x="{pl}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace">{spot_series[0]['date']}</text>
+      <text x="{w-pr}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{spot_series[-1]['date']}</text>
+    </svg>"""
+
+
+def _build_storage_svg(stor_series: list[dict[str, object]]) -> str:
+    if len(stor_series) < 4:
+        return "<p class='kpi-sub'>Storage chart populates after EIA weekly history is cached.</p>"
+    w, h, pl, pr, pt, pb = 480, 185, 46, 14, 14, 24
+    pw, ph = w - pl - pr, h - pt - pb
+    vals = []
+    for r in stor_series:
+        vals.extend([float(r["level"]), float(r["avg5"])])  # type: ignore[arg-type]
+    ymin, ymax = min(vals), max(vals)
+    span = max(ymax - ymin, 200.0)
+    ymin -= span * 0.12
+    ymax += span * 0.12
+    n = max(1, len(stor_series) - 1)
+    sx = lambda i: pl + (i / n) * pw
+    sy = lambda v: pt + ph - ((v - ymin) / (ymax - ymin)) * ph
+    avg_pts = " ".join(f"{sx(i):.1f},{sy(float(r['avg5'])):.1f}" for i, r in enumerate(stor_series))
+    lvl_pts = " ".join(f"{sx(i):.1f},{sy(float(r['level'])):.1f}" for i, r in enumerate(stor_series))
+    band_pts = (
+        [f"{sx(i):.1f},{sy(float(r['avg5'])*1.08):.1f}" for i, r in enumerate(stor_series)]
+        + [f"{sx(i):.1f},{sy(float(r['avg5'])*0.92):.1f}" for i in range(len(stor_series) - 1, -1, -1)]
+    )
+    band_pts_list = " ".join(
+        [f"{sx(i):.1f},{sy(min(ymax, float(stor_series[i]['avg5'])*1.08)):.1f}" for i in range(len(stor_series))]
+        + [f"{sx(i):.1f},{sy(max(ymin, float(stor_series[i]['avg5'])*0.92)):.1f}" for i in range(len(stor_series) - 1, -1, -1)]
+    )
+    _ = band_pts
+    grid = "".join(
+        f'<line x1="{pl}" y1="{sy(v):.1f}" x2="{w-pr}" y2="{sy(v):.1f}" stroke="#1c2734" />'
+        f'<text x="{pl-6}" y="{sy(v)+3:.1f}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{v:,.0f}</text>'
+        for v in [ymin + (ymax - ymin) * (k / 3.0) for k in range(4)]
+    )
+    lx, ly = sx(n), sy(float(stor_series[-1]["level"]))  # type: ignore[arg-type]
+    return f"""<svg viewBox="0 0 {w} {h}" width="100%" height="auto">
+      {grid}
+      <polygon points="{band_pts_list}" fill="rgba(52,211,153,0.10)" />
+      <polyline fill="none" stroke="#8295a8" stroke-dasharray="3 3" stroke-width="1.3" points="{avg_pts}" />
+      <polyline fill="none" stroke="#34d399" stroke-width="2" points="{lvl_pts}" />
+      <circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.5" fill="#f59e0b" />
+      <text x="{pl}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace">{stor_series[0]['date']}</text>
+      <text x="{w-pr}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{stor_series[-1]['date']}</text>
+    </svg>"""
+
+
+def _build_hdd_bars_svg(hdd_series: list[dict[str, object]]) -> str:
+    if not hdd_series:
+        return "<p class='kpi-sub'>14-day HDD forecast unavailable.</p>"
+    w, h, pl, pr, pt, pb = 480, 185, 36, 12, 14, 24
+    pw, ph = w - pl - pr, h - pt - pb
+    max_v = max(max(float(r["hdd"]), float(r["normal"])) for r in hdd_series)  # type: ignore[arg-type]
+    max_v = max(max_v * 1.15, 10.0)
+    n = len(hdd_series)
+    bw = max(8.0, (pw / n) * 0.68)
+    sy = lambda v: pt + ph - (v / max_v) * ph
+    bars = []
+    norm_pts = []
+    for i, r in enumerate(hdd_series):
+        cx = pl + (i + 0.5) * (pw / n)
+        hdd = float(r["hdd"])  # type: ignore[arg-type]
+        norm = float(r["normal"])  # type: ignore[arg-type]
+        color = "#38bdf8" if hdd > norm + 1.0 else ("#f59e0b" if hdd < norm - 1.0 else "#64748b")
+        y_top = sy(hdd)
+        bars.append(f'<rect x="{cx - bw/2:.1f}" y="{y_top:.1f}" width="{bw:.1f}" height="{max(1.0, pt+ph-y_top):.1f}" rx="2" fill="{color}" opacity="0.85" />')
+        norm_pts.append(f"{cx:.1f},{sy(norm):.1f}")
+    grid = "".join(
+        f'<line x1="{pl}" y1="{sy(v):.1f}" x2="{w-pr}" y2="{sy(v):.1f}" stroke="#1c2734" />'
+        f'<text x="{pl-5}" y="{sy(v)+3:.1f}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{v:.0f}</text>'
+        for v in [0, max_v / 3, 2 * max_v / 3, max_v]
+    )
+    return f"""<svg viewBox="0 0 {w} {h}" width="100%" height="auto">
+      {grid}{''.join(bars)}
+      <polyline fill="none" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1.3" points="{' '.join(norm_pts)}" />
+      <text x="{pl}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace">{str(hdd_series[0]['date'])[5:]}</text>
+      <text x="{w-pr}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{str(hdd_series[-1]['date'])[5:]}</text>
+    </svg>"""
+
+
+def _build_yyc_svg(yyc_series: list[dict[str, object]]) -> str:
+    if len(yyc_series) < 3:
+        return "<p class='kpi-sub'>Calgary (YYC) history unavailable.</p>"
+    w, h, pl, pr, pt, pb = 480, 185, 40, 14, 14, 24
+    pw, ph = w - pl - pr, h - pt - pb
+    vals = [float(r["temp_f"]) for r in yyc_series] + [0.0, 10.0]  # type: ignore[arg-type]
+    ymin, ymax = min(vals) - 5.0, max(vals) + 5.0
+    n = max(1, len(yyc_series) - 1)
+    sx = lambda i: pl + (i / n) * pw
+    sy = lambda v: pt + ph - ((v - ymin) / (ymax - ymin)) * ph
+    pts = " ".join(f"{sx(i):.1f},{sy(float(r['temp_f'])):.1f}" for i, r in enumerate(yyc_series))
+    grid = "".join(
+        f'<line x1="{pl}" y1="{sy(v):.1f}" x2="{w-pr}" y2="{sy(v):.1f}" stroke="#1c2734" />'
+        f'<text x="{pl-6}" y="{sy(v)+3:.1f}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{v:.0f}°F</text>'
+        for v in [ymin + (ymax - ymin) * (k / 3.0) for k in range(4)]
+    )
+    line10 = f'<line x1="{pl}" y1="{sy(10.0):.1f}" x2="{w-pr}" y2="{sy(10.0):.1f}" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2" />'
+    line0 = f'<line x1="{pl}" y1="{sy(0.0):.1f}" x2="{w-pr}" y2="{sy(0.0):.1f}" stroke="#f87171" stroke-dasharray="4 3" stroke-width="1.2" />'
+    lx, ly = sx(n), sy(float(yyc_series[-1]["temp_f"]))  # type: ignore[arg-type]
+    return f"""<svg viewBox="0 0 {w} {h}" width="100%" height="auto">
+      {grid}{line10}{line0}
+      <polyline fill="none" stroke="#a78bfa" stroke-width="2" points="{pts}" />
+      <circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.5" fill="#f59e0b" />
+      <text x="{w-pr-2}" y="{sy(10.0)-3:.1f}" fill="#f59e0b" font-size="9.5" font-family="monospace" text-anchor="end">10°F freeze (+6%)</text>
+      <text x="{w-pr-2}" y="{sy(0.0)-3:.1f}" fill="#f87171" font-size="9.5" font-family="monospace" text-anchor="end">0°F deep freeze (+12%)</text>
+      <text x="{pl}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace">{str(yyc_series[0]['date'])[5:]}</text>
+      <text x="{w-pr}" y="{h-6}" fill="#8295a8" font-size="10" font-family="monospace" text-anchor="end">{str(yyc_series[-1]['date'])[5:]}</text>
+    </svg>"""
+
+
 def _render_index(state: dict[str, object]) -> str:
     sources: dict[str, str] = state["sources"]  # type: ignore[assignment]
     feats: dict[str, object] = state["features"]  # type: ignore[assignment]
@@ -294,8 +447,57 @@ def _render_index(state: dict[str, object]) -> str:
         wx_headline = "Normal"
         wx_note = f"Right near typical temps ({hdd_anom:+.1f} HDD)"
 
+    # Build crisp, human-readable 3-4 sentence morning Desk Brief directly from live numbers
+    z60 = float(feats.get("zscore_60d", 0.0))  # type: ignore[arg-type]
+    if z60 <= -0.5:
+        price_read = f"sitting well below its 60-day average (z={z60:+.2f}), so gas looks relatively cheap"
+    elif z60 >= 0.5:
+        price_read = f"trading above its 60-day average (z={z60:+.2f}), so gas looks relatively elevated"
+    else:
+        price_read = f"right near its 60-day average (z={z60:+.2f})"
+
+    yyc_t = float(feats.get("yyc_min_temp_3d_f", 40.0))  # type: ignore[arg-type]
+    if yyc_t < 0.0:
+        yyc_read = f"Calgary hit {yyc_t:.0f}°F (deep-freeze alert — +12% supply-freeze hedge tilt active)."
+    elif yyc_t < 10.0:
+        yyc_read = f"Calgary dipped to {yyc_t:.0f}°F (freeze watch — +6% supply-freeze hedge tilt active)."
+    else:
+        yyc_read = f"Upstream Canada (Calgary {yyc_t:.0f}°F) is well above the 10°F freeze-off line."
+
+    stor_read = (
+        f"U.S. storage is {abs(stor_pct):.1f}% fuller than normal ({float(feats['storage_working_gas_bcf']):,.0f} Bcf), giving a solid cushion."
+        if stor_pct >= 0
+        else f"U.S. storage is {abs(stor_pct):.1f}% tighter than normal ({float(feats['storage_working_gas_bcf']):,.0f} Bcf), leaving less room for cold snaps."
+    )
+    wx_read = (
+        f"The next 5 days in the Midwest are tracking ~{abs(hdd_anom):.0f}°F warmer than normal ({hdd_anom:+.1f} HDD), keeping heating demand light."
+        if hdd_anom <= -2.0
+        else (
+            f"The next 5 days in the Midwest are tracking ~{abs(hdd_anom):.0f}°F colder than normal ({hdd_anom:+.1f} HDD), boosting heating burn."
+            if hdd_anom >= 2.0
+            else f"Midwest weather is tracking near normal ({hdd_anom:+.1f} HDD) over the next 5 days."
+        )
+    )
+    desk_brief_html = (
+        f"Henry Hub closed at <strong>${float(feats['spot_t1']):.2f}/MMBtu</strong>, {price_read}. "  # type: ignore[arg-type]
+        f"{stor_read} {wx_read} {yyc_read} "
+        f"Bottom line: locking <strong>{champ_ratio * 100:.0f}% ({locked_mmbtu:,} MMBtu)</strong> of next week's gas budget and leaving {float_mmbtu:,} MMBtu floating on spot."
+    )
+
+    charts: dict[str, list[dict[str, object]]] = state.get("charts", {})  # type: ignore[assignment]
+    spot_svg = _build_spot_band_svg(charts.get("spot_band", []))
+    stor_svg = _build_storage_svg(charts.get("storage", []))
+    hdd_svg = _build_hdd_bars_svg(charts.get("hdd_14d", []))
+    yyc_svg = _build_yyc_svg(charts.get("yyc", []))
+    pnl_svg = _build_equity_svg(bt.get("equity_curve", []))  # type: ignore[arg-type]
+
     body = f"""
     {warn_banner}
+
+    <div class="brief-box">
+      <div class="brief-label">Today's Desk Brief · {html.escape(str(state['decision_date']))}</div>
+      <div>{desk_brief_html}</div>
+    </div>
 
     <div class="banner {status if status in ('green','amber','red','unknown') else 'unknown'}">
       <span class="banner-tag">RISK {html.escape(str(brief['status']))}</span>
@@ -339,6 +541,29 @@ def _render_index(state: dict[str, object]) -> str:
       </div>
     </section>
 
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Henry Hub Spot vs. 60d Value Band</h3>
+        <p class="chart-sub">Daily spot (blue) · 60d avg (dashed) · ±1σ value band (shaded). Below band = hedge more.</p>
+        {spot_svg}
+      </div>
+      <div class="chart-card">
+        <h3>U.S. EIA Storage vs. 5-Year Norm (Bcf)</h3>
+        <p class="chart-sub">Working gas (green) · 5-yr norm (dashed) · ±8% normal cushion (shaded).</p>
+        {stor_svg}
+      </div>
+      <div class="chart-card">
+        <h3>14-Day Midwest HDD Outlook vs. Normal</h3>
+        <p class="chart-sub">Colder than normal (blue) · warmer (amber) · seasonal normal (dashed line). Open-Meteo + weather.gov.</p>
+        {hdd_svg}
+      </div>
+      <div class="chart-card">
+        <h3>Calgary (YYC) Upstream Freeze-Off Watch</h3>
+        <p class="chart-sub">Alberta/AECO cold hits 24–48h before MN. Below 10°F triggers +6% tilt; below 0°F triggers +12%.</p>
+        {yyc_svg}
+      </div>
+    </section>
+
     <section class="card">
       <h2>Model Race: Baselines vs. Challenger vs. Champion (Net of Friction)</h2>
       <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
@@ -358,6 +583,11 @@ def _render_index(state: dict[str, object]) -> str:
           <tbody>{''.join(model_rows)}</tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Cumulative P/L vs. Buying Spot (2024–2026, Net of Friction)</h2>
+      {pnl_svg}
     </section>
 
     <section class="card">
