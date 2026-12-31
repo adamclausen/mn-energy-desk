@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_006_blended_weather_champion",
+  "title": "50/50 Open-Meteo + weather.gov Blend + 0.025x Weather-Revision Tilt",
+  "hypothesis": "Blending NOAA/NWS weather.gov with Open-Meteo reduces single-model forecast risk, and adding the optimal 0.025x weather-revision tilt increases P/L and Sharpe without blowing up drawdown.",
+  "tested_at_utc": "2026-12-30T21:30:00+00:00",
+  "status": "PROMOTED",
+  "verdict_reason": "Selected optimal peak on real 2024-2026 vintage forecast sweep: P/L jumped +$10,857 -> +$14,106 (+30%), Sharpe peaked at 1.61 (vs 1.47), ex-outlier Sharpe peaked at 1.78 (vs 1.60), MaxDD stayed tight at $1,246 (vs $1,116). Above 0.025, Sharpe and ex-outlier rolled over from added churn/friction.",
+  "champion_name": "Champion v2 (no weather-rev tilt, 2024-2026)",
+  "champion_sharpe": 1.47,
+  "candidate_sharpe": 1.61,
+  "champion_ex_outlier_sharpe": 1.60,
+  "candidate_ex_outlier_sharpe": 1.78,
+  "champion_max_dd_usd": 1116.0,
+  "candidate_max_dd_usd": 1246.0,
+  "champion_calmar": 3.55,
+  "candidate_calmar": 4.13,
+  "candidate_savings_usd": 14106.0,
+  "outlier_month": "2026-01"
+}

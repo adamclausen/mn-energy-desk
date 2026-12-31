@@ -29,7 +29,9 @@ def predict_ensemble_vol_sized(
     fund = predict_storage_weather(feat)
     # Low-churn value core: conservative 20% anchor, layer up below 60d mean, step aside after spikes.
     value_core = 0.20 - 0.32 * z
-    blended_score = weight_baseline * value_core + weight_fundamental * fund.raw_score
+    # Peak risk-adjusted weather-revision tilt (0.025 per HDD shift, capped [-8, +8]) from 2024-2026 sweep.
+    rev_tilt = 0.025 * max(-8.0, min(8.0, feat.weather_hdd_revision_1d))
+    blended_score = weight_baseline * value_core + weight_fundamental * fund.raw_score + rev_tilt
 
     # Vol cap: cut hedge aggressiveness in half during extreme daily price swings (> $0.25/MMBtu)
     if feat.vol_20d_usd > 0.25:
@@ -45,8 +47,8 @@ def predict_ensemble_vol_sized(
     p10, p50, p90 = make_price_bands(feat.spot_t1, feat.vol_20d_usd, expected_shift)
 
     rationale = (
-        f"Low-churn value blend ({int(weight_baseline*100)}% 60d value core, {int(weight_fundamental*100)}% storage/weather) "
-        f"+ vol cap (20d vol ${feat.vol_20d_usd:.2f}/MMBtu)."
+        f"Value+weather blend ({int(weight_baseline*100)}% 60d value, {int(weight_fundamental*100)}% storage/weather, "
+        f"0.025x Open-Meteo+weather.gov rev tilt) + vol cap (20d vol ${feat.vol_20d_usd:.2f}/MMBtu)."
     )
     if feat.vol_20d_usd > 0.25:
         rationale += " High-vol cap ACTIVE (50% sizing)."

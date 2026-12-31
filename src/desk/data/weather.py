@@ -41,12 +41,47 @@ def seasonal_normal_hdd(obs_date: date) -> float:
     return round(max(0.0, raw), 2)
 
 
-def fetch_midwest_forecast(*, forecast_days: int = 7) -> list[WeatherDay]:
-    """Fetch weighted Midwest daily mean temperatures and HDD/CDD from Open-Meteo."""
-    weighted_temps: dict[date, float] = {}
+NWS_GRID_URLS: dict[str, str] = {
+    "MSP": "https://api.weather.gov/gridpoints/MPX/110,68/forecast",
+    "ORD": "https://api.weather.gov/gridpoints/LOT/66,77/forecast",
+    "DSM": "https://api.weather.gov/gridpoints/DMX/71,44/forecast",
+}
+
+
+def _fetch_nws_hub_temps(hub_code: str) -> dict[date, float]:
+    """Fetch daily mean temperature (°F) from NOAA/NWS weather.gov for a Midwest hub."""
+    url = NWS_GRID_URLS.get(hub_code)
+    if not url:
+        return {}
+    raw = fetch_text(url, max_retries=2, headers={"User-Agent": "mn-energy-desk/0.1 (paper-research)", "Accept": "application/geo+json"})
+    payload = json.loads(raw)
+    periods = payload.get("properties", {}).get("periods", [])
+    by_day: dict[date, list[float]] = {}
+    for p in periods:
+        start = str(p.get("startTime", ""))[:10]
+        temp = p.get("temperature")
+        if not start or temp is None:
+            continue
+        try:
+            d = date.fromisoformat(start)
+            by_day.setdefault(d, []).append(float(temp))
+        except (TypeError, ValueError):
+            continue
+    return {d: sum(vs) / len(vs) for d, vs in by_day.items() if vs}
+
+
+def fetch_midwest_forecast(*, forecast_days: int = 7, nws_weight: float = 0.50) -> list[WeatherDay]:
+    """Fetch weighted Midwest daily mean temps blending Open-Meteo + weather.gov (NOAA/NWS).
+
+    Falls back cleanly to Open-Meteo alone for any date/hub where weather.gov is unavailable.
+    """
+    weighted_om: dict[date, float] = {}
+    weighted_nws: dict[date, float] = {}
+    nws_weight_used: dict[date, float] = {}
     total_weight = sum(h.weight for h in MIDWEST_HUBS)
 
     for hub in MIDWEST_HUBS:
+        w = hub.weight / total_weight
         params = urllib.parse.urlencode(
             {
                 "latitude": f"{hub.latitude:.4f}",
@@ -61,20 +96,31 @@ def fetch_midwest_forecast(*, forecast_days: int = 7) -> list[WeatherDay]:
         raw = fetch_text(f"{OPEN_METEO_FORECAST_URL}?{params}")
         payload = json.loads(raw)
         daily = payload.get("daily", {})
-        dates = daily.get("time", [])
-        tmax = daily.get("temperature_2m_max", [])
-        tmin = daily.get("temperature_2m_min", [])
-        for d_str, hi, lo in zip(dates, tmax, tmin):
+        for d_str, hi, lo in zip(daily.get("time", []), daily.get("temperature_2m_max", []), daily.get("temperature_2m_min", [])):
             if hi is None or lo is None:
                 continue
             d = date.fromisoformat(d_str)
-            tmean = 0.5 * (float(hi) + float(lo))
-            weighted_temps[d] = weighted_temps.get(d, 0.0) + tmean * (hub.weight / total_weight)
+            weighted_om[d] = weighted_om.get(d, 0.0) + (0.5 * (float(hi) + float(lo))) * w
+
+        try:
+            nws_temps = _fetch_nws_hub_temps(hub.code)
+            for d, tmean in nws_temps.items():
+                weighted_nws[d] = weighted_nws.get(d, 0.0) + tmean * w
+                nws_weight_used[d] = nws_weight_used.get(d, 0.0) + w
+        except Exception:  # noqa: BLE001 — graceful fallback to Open-Meteo alone
+            continue
 
     today = date.today()
     out: list[WeatherDay] = []
-    for d in sorted(weighted_temps):
-        tmean = round(weighted_temps[d], 2)
+    for d in sorted(weighted_om):
+        t_om = weighted_om[d]
+        if d in weighted_nws and nws_weight_used.get(d, 0.0) > 0.5:
+            t_nws = weighted_nws[d] / nws_weight_used[d]
+            tmean = round((1.0 - nws_weight) * t_om + nws_weight * t_nws, 2)
+            src = "open-meteo+weather.gov"
+        else:
+            tmean = round(t_om, 2)
+            src = "open-meteo"
         hdd, cdd = compute_hdd_cdd(tmean)
         norm = seasonal_normal_hdd(d)
         out.append(
@@ -86,7 +132,7 @@ def fetch_midwest_forecast(*, forecast_days: int = 7) -> list[WeatherDay]:
                 hdd_normal=norm,
                 hdd_anomaly=round(hdd - norm, 2),
                 is_forecast=(d >= today),
-                source="open-meteo",
+                source=src,
             )
         )
     return out
