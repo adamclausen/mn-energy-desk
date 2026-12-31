@@ -1,12 +1,12 @@
 {
   "decision_date": "2026-12-30",
   "cutoff_ct": "11:00",
-  "captured_at_utc": "2026-12-30T19:39:00+00:00",
+  "captured_at_utc": "2026-12-30T19:56:57+00:00",
   "sources": {
     "spot": "seeded",
     "storage": "seeded",
     "weather": "seeded",
-    "risk_brief": "seeded"
+    "risk_brief": "fallback (NNG unreachable)"
   },
   "features": {
     "decision_date": "2026-12-30",
@@ -28,12 +28,12 @@
     "fwd_cdd_5d": 0.0
   },
   "risk_brief": {
-    "status": "GREEN",
-    "headline": "Seeded mode \u2014 normal pipeline assumptions",
-    "detail": "Initial build uses deterministic offline seed data (no API keys configured yet). Live NNG scan runs automatically when online.",
+    "status": "UNKNOWN",
+    "headline": "NNG feed unreachable \u2014 check postings manually",
+    "detail": "Fallback triggered (RuntimeError). Trading signals remain unaffected.",
     "notices_found": [],
     "source_url": "https://www.northernnaturalgas.com/infopostings/Pages/CriticalNotices.aspx",
-    "checked_at_utc": "2026-12-30T17:17:00+00:00",
-    "feed_ok": true
+    "checked_at_utc": "2026-12-30T19:56:54+00:00",
+    "feed_ok": false
   }
 }

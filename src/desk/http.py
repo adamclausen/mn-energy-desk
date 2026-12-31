@@ -3,16 +3,30 @@
 from __future__ import annotations
 
 import logging
+import ssl
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Callable
 
 from desk.config import HTTP_BACKOFF_SECONDS, HTTP_MAX_RETRIES, HTTP_TIMEOUT_SECONDS
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_USER_AGENT = "mn-energy-desk/0.1 (paper-procurement-research; +https://github.com)"
+# Use a standard HTTP client User-Agent; some public feeds (e.g. FRED) stall on unknown custom strings.
+DEFAULT_USER_AGENT = "curl/8.7.1"
+
+
+def _build_ssl_context() -> ssl.SSLContext | None:
+    """Auto-detect system CA bundle on macOS python.org builds when default certs are unlinked."""
+    ctx = ssl.create_default_context()
+    if ctx.get_ca_certs():
+        return ctx
+    for candidate in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
+        if Path(candidate).exists():
+            return ssl.create_default_context(cafile=candidate)
+    return ctx
 
 
 def fetch_text(
@@ -34,13 +48,18 @@ def fetch_text(
     if headers:
         req_headers.update(headers)
 
+    ssl_ctx = None if opener is not None else _build_ssl_context()
     open_fn = opener or urllib.request.urlopen
     last_error: Exception | None = None
 
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(url, headers=req_headers)
+        logger.info("Fetching %s (attempt %d/%d)...", url.split("?", 1)[0], attempt, max_retries)
         try:
-            with open_fn(req, timeout=timeout) as resp:  # type: ignore[attr-defined]
+            kwargs: dict[str, object] = {"timeout": timeout}
+            if ssl_ctx is not None:
+                kwargs["context"] = ssl_ctx
+            with open_fn(req, **kwargs) as resp:  # type: ignore[attr-defined]
                 raw = resp.read()
                 if isinstance(raw, bytes):
                     return raw.decode("utf-8", errors="replace")

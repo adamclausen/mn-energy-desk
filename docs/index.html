@@ -21,52 +21,52 @@
     
     <section class="hero">
       <h1>Live Procurement Cockpit</h1>
-      <p>Decision date <code>2026-12-30</code> · Cutoff <code>11:00 AM CT</code> ·
+      <p>Decision date <code>2026-12-29</code> · Cutoff <code>11:00 AM CT</code> ·
       Reference load <code>5,000 MMBtu/week</code> · Friction <code>$0.04/MMBtu</code></p>
     </section>
 
-    <div class="seed-note"><strong>Initial Seed Mode:</strong> No API keys are configured yet, so feeds marked <code>seeded</code> use deterministic placeholder history to demonstrate the full pipeline. Add <code>EIA_API_KEY</code> and run live to switch to real public data.</div>
+    
 
-    <div class="banner green">
+    <div class="banner red">
       <div>
-        <span class="badge green">RISK BRIEF: GREEN</span>
-        <strong style="margin-left:10px;">Seeded mode — normal pipeline assumptions</strong>
-        <div class="kpi-sub" style="margin-top:4px;">Initial build uses deterministic offline seed data (no API keys configured yet). Live NNG scan runs automatically when online.</div>
+        <span class="badge red">RISK BRIEF: RED</span>
+        <strong style="margin-left:10px;">Active pipeline alert keywords detected on NNG postings</strong>
+        <div class="kpi-sub" style="margin-top:4px;">Matched terms: emergency. Verify OFO/curtailment impact before executing.</div>
       </div>
-      <div class="kpi-sub">Updated 2026-12-30T17:17:00+00:00</div>
+      <div class="kpi-sub">Updated 2026-12-30T20:01:42+00:00</div>
     </div>
 
     <div class="grid-4">
       <div class="card">
         <div class="kpi-label">Champion Hedge Call</div>
-        <div class="kpi-value">0%</div>
+        <div class="kpi-value">20%</div>
         <div class="kpi-sub">Normal risk sizing</div>
       </div>
       <div class="card">
         <div class="kpi-label">Prior Spot (T-1 Close)</div>
-        <div class="kpi-value">$1.50</div>
-        <div class="kpi-sub">Henry Hub · as of 2026-12-29</div>
+        <div class="kpi-value">$2.70</div>
+        <div class="kpi-sub">Henry Hub · as of 2026-12-28</div>
       </div>
       <div class="card">
         <div class="kpi-label">Backtest Savings vs. Spot</div>
-        <div class="kpi-value pos">+$1,269</div>
-        <div class="kpi-sub">Net of $1,012 friction</div>
+        <div class="kpi-value neg">-$40,310</div>
+        <div class="kpi-sub">Net of $3,116 friction</div>
       </div>
       <div class="card">
         <div class="kpi-label">Storage vs. 5-Yr Norm</div>
-        <div class="kpi-value">+8.6%</div>
-        <div class="kpi-sub">5d HDD anom: -11.7</div>
+        <div class="kpi-value">+6.5%</div>
+        <div class="kpi-sub">5d HDD anom: -18.1</div>
       </div>
     </div>
 
     <section class="card">
       <h2>Next 5-Day Price-Risk Band (P10 / P50 / P90)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Blend (72% storage/weather, 28% seasonal/trend) + vol-sizing (20d vol $0.07/MMBtu).</p>
+      <p class="kpi-sub" style="margin-top:0;">Blend (72% storage/weather, 28% seasonal/trend) + vol-sizing (20d vol $0.23/MMBtu).</p>
       <div class="band-bar"><div class="band-fill"></div></div>
       <div class="band-labels">
-        <span>P10 (low case): $1.27/MMBtu</span>
-        <span style="color:var(--text);"><strong>P50 (expected): $1.48/MMBtu</strong></span>
-        <span>P90 (high case): $1.69/MMBtu</span>
+        <span>P10 (low case): $1.94/MMBtu</span>
+        <span style="color:var(--text);"><strong>P50 (expected): $2.61/MMBtu</strong></span>
+        <span>P90 (high case): $3.28/MMBtu</span>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
               <th class="num">Cost Vol Reduction</th>
             </tr>
           </thead>
-          <tbody><tr><td><strong>Buy Spot (0%)</strong></td><td class='num'>0%</td><td class='num '>+$0</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>$0</td><td class='num'>0.0%</td></tr><tr><td><strong>Baseline: Seasonal + Trend</strong></td><td class='num'>60%</td><td class='num neg'>-$2,744</td><td class='num'>-1.05</td><td class='num'>-1.66</td><td class='num'>$3,337</td><td class='num'>0.0%</td></tr><tr><td><strong>Challenger: Storage + Weather</strong></td><td class='num'>0%</td><td class='num pos'>+$1,766</td><td class='num'>1.27</td><td class='num'>0.79</td><td class='num'>$1,027</td><td class='num'>0.4%</td></tr><tr><td><strong>Champion: Blended + Vol-Sized</strong></td><td class='num'>0%</td><td class='num pos'>+$1,269</td><td class='num'>0.80</td><td class='num'>0.25</td><td class='num'>$979</td><td class='num'>0.4%</td></tr></tbody>
+          <tbody><tr><td><strong>Buy Spot (0%)</strong></td><td class='num'>0%</td><td class='num '>+$0</td><td class='num'>0.00</td><td class='num'>0.00</td><td class='num'>$0</td><td class='num'>0.0%</td></tr><tr><td><strong>Baseline: Seasonal + Trend</strong></td><td class='num'>40%</td><td class='num neg'>-$74,652</td><td class='num'>-0.33</td><td class='num'>-0.36</td><td class='num'>$94,634</td><td class='num'>-2.8%</td></tr><tr><td><strong>Challenger: Storage + Weather</strong></td><td class='num'>0%</td><td class='num neg'>-$15,780</td><td class='num'>-0.16</td><td class='num'>-0.21</td><td class='num'>$32,224</td><td class='num'>-0.0%</td></tr><tr><td><strong>Champion: Blended + Vol-Sized</strong></td><td class='num'>20%</td><td class='num neg'>-$40,310</td><td class='num'>-0.23</td><td class='num'>-0.25</td><td class='num'>$54,391</td><td class='num'>-2.2%</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -104,7 +104,7 @@
               <th>Data Mode</th>
             </tr>
           </thead>
-          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge green'>GREEN</span></td><td>seeded</td></tr></tbody>
+          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge muted'>UNKNOWN</span></td><td>mixed/live</td></tr><tr><td>2026-12-29</td><td class='num'>$2.70</td><td class='num'>20%</td><td class='num'>$1.94 / $2.61 / $3.28</td><td><span class='badge red'>RED</span></td><td>mixed/live</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -112,10 +112,10 @@
     <section class="card">
       <h2>Feed Status</h2>
       <div class="grid-4" style="margin-bottom:0;">
-        <div><div class="kpi-label">Spot Prices</div><code>seeded</code></div>
-        <div><div class="kpi-label">Gas Storage</div><code>seeded</code></div>
-        <div><div class="kpi-label">Midwest Weather</div><code>seeded</code></div>
-        <div><div class="kpi-label">Pipeline Notices</div><code>seeded</code></div>
+        <div><div class="kpi-label">Spot Prices</div><code>live (FRED DHHNGSP)</code></div>
+        <div><div class="kpi-label">Gas Storage</div><code>live (EIA API v2)</code></div>
+        <div><div class="kpi-label">Midwest Weather</div><code>live (Open-Meteo)</code></div>
+        <div><div class="kpi-label">Pipeline Notices</div><code>live (NNG public notices)</code></div>
       </div>
     </section>
     

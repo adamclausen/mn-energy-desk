@@ -49,6 +49,7 @@ def _load_or_fetch_feeds(
     try:
         spot = fetch_henry_hub_spot()
         sources["spot"] = "live (FRED DHHNGSP)"
+        logger.info("FRED DHHNGSP loaded: %d rows (latest %s @ $%.2f)", len(spot), spot[-1].obs_date, spot[-1].price_usd_mmbtu)
     except Exception as exc:  # noqa: BLE001
         logger.warning("FRED unavailable, using seeded spot history: %s", exc)
 
@@ -56,6 +57,7 @@ def _load_or_fetch_feeds(
     try:
         storage = fetch_eia_storage()
         sources["storage"] = "live (EIA API v2)"
+        logger.info("EIA storage loaded: %d weeks (latest %s @ %.0f Bcf)", len(storage), storage[-1].week_ending, storage[-1].working_gas_bcf)
     except Exception as exc:  # noqa: BLE001
         logger.info("EIA storage unavailable (%s); using seeded/neutral fallback", exc)
 
@@ -68,11 +70,13 @@ def _load_or_fetch_feeds(
         merged.sort(key=lambda w: w.obs_date)
         weather = merged
         sources["weather"] = "live (Open-Meteo)"
+        logger.info("Open-Meteo weather loaded: %d live days", len(live_w))
     except Exception as exc:  # noqa: BLE001
         logger.warning("Open-Meteo unavailable, using seeded weather: %s", exc)
 
     brief = fetch_nng_risk_brief()
     sources["risk_brief"] = "live (NNG public notices)" if brief.feed_ok else "fallback (NNG unreachable)"
+    logger.info("NNG risk brief: %s (%s)", brief.status, sources["risk_brief"])
     return spot, storage, weather, brief, sources
 
 

@@ -1,5 +1,18 @@
 [
   {
+    "decision_date": "2026-12-29",
+    "spot_t1": 2.7,
+    "champion_hedge_ratio": 0.2,
+    "champion_p10": 1.937,
+    "champion_p50": 2.606,
+    "champion_p90": 3.276,
+    "brake_engaged": false,
+    "risk_status": "RED",
+    "fwd_hdd_anom_5d": -18.13,
+    "storage_vs_5yr_pct": 0.06491,
+    "data_mode": "mixed/live"
+  },
+  {
     "decision_date": "2026-12-30",
     "spot_t1": 1.5049,
     "champion_hedge_ratio": 0.0,
@@ -7,9 +20,9 @@
     "champion_p50": 1.478,
     "champion_p90": 1.69,
     "brake_engaged": false,
-    "risk_status": "GREEN",
+    "risk_status": "UNKNOWN",
     "fwd_hdd_anom_5d": -11.69,
     "storage_vs_5yr_pct": 0.08627,
-    "data_mode": "seeded"
+    "data_mode": "mixed/live"
   }
 ]

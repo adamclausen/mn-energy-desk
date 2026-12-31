@@ -1,0 +1,41 @@
+{
+  "decision_date": "2026-12-29",
+  "cutoff_ct": "11:00",
+  "captured_at_utc": "2026-12-30T20:01:44+00:00",
+  "sources": {
+    "spot": "live (FRED DHHNGSP)",
+    "storage": "live (EIA API v2)",
+    "weather": "live (Open-Meteo)",
+    "risk_brief": "live (NNG public notices)"
+  },
+  "features": {
+    "decision_date": "2026-12-29",
+    "spot_as_of_date": "2026-12-28",
+    "spot_t1": 2.7,
+    "mom_5d_pct": -0.16149,
+    "mom_20d_pct": -0.17933,
+    "vol_20d_usd": 0.23372,
+    "zscore_60d": -1.178,
+    "month": 12,
+    "winter_factor": 0.9563,
+    "storage_release_date": "2026-12-24",
+    "storage_working_gas_bcf": 3655.0,
+    "storage_vs_5yr_bcf": 222.8,
+    "storage_vs_5yr_pct": 0.06491,
+    "storage_weekly_change_bcf": -101.0,
+    "recent_hdd_anom_5d": -9.79,
+    "fwd_hdd_anom_5d": -18.13,
+    "fwd_cdd_5d": 0.0
+  },
+  "risk_brief": {
+    "status": "RED",
+    "headline": "Active pipeline alert keywords detected on NNG postings",
+    "detail": "Matched terms: emergency. Verify OFO/curtailment impact before executing.",
+    "notices_found": [
+      "emergency"
+    ],
+    "source_url": "https://www.northernnaturalgas.com/",
+    "checked_at_utc": "2026-12-30T20:01:42+00:00",
+    "feed_ok": true
+  }
+}

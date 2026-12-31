@@ -60,7 +60,7 @@ HTTP_BACKOFF_SECONDS = 2.0
 FRED_DHHNGSP_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP"
 EIA_STORAGE_URL = "https://api.eia.gov/v2/natural-gas/stor/wkly/data/"
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
-NNG_NOTICES_URL = "https://www.northernnaturalgas.com/infopostings/Pages/CriticalNotices.aspx"
+NNG_NOTICES_URL = "https://www.northernnaturalgas.com/"
 
 # Promotion Gate thresholds (relative to current champion)
 PROMOTION_MIN_SHARPE_DELTA = 0.05
