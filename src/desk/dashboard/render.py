@@ -197,17 +197,68 @@ def _render_index(state: dict[str, object]) -> str:
             f"</tr>"
         )
 
+    weekly_load = float(state.get("load_mmbtu_per_day", 1000.0)) * 5.0
+    friction_rate = float(state.get("friction_usd_mmbtu", 0.04))
+    champ_ratio = float(champ["hedge_ratio"])  # type: ignore[arg-type]
+    locked_mmbtu = int(round(champ_ratio * weekly_load))
+    float_mmbtu = int(round(weekly_load - locked_mmbtu))
+
+    # Build explicit daily Trade Log rows with action deltas vs. prior ledger entry
+    trade_entries: list[dict[str, object]] = []
+    prev_ratio: float | None = None
+    for row in ledger:
+        cur_ratio = float(row["champion_hedge_ratio"])  # type: ignore[arg-type]
+        cur_mmbtu = int(round(cur_ratio * weekly_load))
+        if prev_ratio is None:
+            delta_ratio = cur_ratio
+            action = f"OPEN +{cur_mmbtu:,} MMBtu" if cur_mmbtu > 0 else "HOLD 0%"
+            action_cls = "blue" if cur_mmbtu > 0 else "muted"
+        else:
+            delta_ratio = cur_ratio - prev_ratio
+            delta_mmbtu = int(round(abs(delta_ratio) * weekly_load))
+            if delta_ratio > 1e-6:
+                action = f"BUY +{delta_mmbtu:,} MMBtu"
+                action_cls = "green"
+            elif delta_ratio < -1e-6:
+                action = f"TRIM -{delta_mmbtu:,} MMBtu"
+                action_cls = "amber"
+            else:
+                action = "HOLD (no trade)"
+                action_cls = "muted"
+        est_fric = abs(delta_ratio) * (weekly_load / 5.0) * friction_rate
+        trade_entries.append(
+            {
+                "decision_date": row["decision_date"],
+                "action": action,
+                "action_cls": action_cls,
+                "ratio_pct": cur_ratio * 100.0,
+                "locked_mmbtu": cur_mmbtu,
+                "spot_t1": float(row["spot_t1"]),  # type: ignore[arg-type]
+                "est_fric": est_fric,
+                "p10": float(row["champion_p10"]),  # type: ignore[arg-type]
+                "p50": float(row["champion_p50"]),  # type: ignore[arg-type]
+                "p90": float(row["champion_p90"]),  # type: ignore[arg-type]
+                "risk_status": str(row["risk_status"]),
+            }
+        )
+        prev_ratio = cur_ratio
+
+    latest_action = str(trade_entries[-1]["action"]) if trade_entries else f"TARGET {champ_ratio * 100:.0f}%"
+
     ledger_rows = []
-    for row in reversed(ledger[-10:]):
-        rs = str(row["risk_status"]).lower()
+    for te in reversed(trade_entries[-15:]):
+        rs = str(te["risk_status"]).lower()
         r_cls = rs if rs in ("green", "amber", "red") else "muted"
         ledger_rows.append(
             f"<tr>"
-            f"<td>{html.escape(str(row['decision_date']))}</td>"
-            f"<td class='num'>${float(row['spot_t1']):.2f}</td>"  # type: ignore[arg-type]
-            f"<td class='num'>{float(row['champion_hedge_ratio']) * 100:.0f}%</td>"  # type: ignore[arg-type]
-            f"<td class='num'>${float(row['champion_p10']):.2f} / ${float(row['champion_p50']):.2f} / ${float(row['champion_p90']):.2f}</td>"  # type: ignore[arg-type]
-            f"<td><span class='badge {r_cls}'>{html.escape(str(row['risk_status']))}</span></td>"
+            f"<td>{html.escape(str(te['decision_date']))}</td>"
+            f"<td><span class='badge {te['action_cls']}'>{html.escape(str(te['action']))}</span></td>"
+            f"<td class='num'>{float(te['ratio_pct']):.0f}%</td>"  # type: ignore[arg-type]
+            f"<td class='num'>{int(te['locked_mmbtu']):,}</td>"  # type: ignore[arg-type]
+            f"<td class='num'>${float(te['spot_t1']):.2f}</td>"  # type: ignore[arg-type]
+            f"<td class='num'>${float(te['est_fric']):.2f}</td>"  # type: ignore[arg-type]
+            f"<td class='num'>${float(te['p10']):.2f} / ${float(te['p50']):.2f} / ${float(te['p90']):.2f}</td>"  # type: ignore[arg-type]
+            f"<td><span class='badge {r_cls}'>{html.escape(str(te['risk_status']))}</span></td>"
             f"</tr>"
         )
 
@@ -236,9 +287,9 @@ def _render_index(state: dict[str, object]) -> str:
 
     <section class="kpi-grid">
       <div class="kpi-cell">
-        <div class="kpi-label">Champion Hedge Call</div>
-        <div class="kpi-value">{float(champ['hedge_ratio']) * 100:.0f}%</div>
-        <div class="kpi-sub">5,000 MMBtu/wk · {'Brake ON' if champ['brake_engaged'] else 'Normal vol-sizing'}</div>
+        <div class="kpi-label">Target Weekly Hedge (Next 5d)</div>
+        <div class="kpi-value">{champ_ratio * 100:.0f}% <span style="font-size:14px;color:var(--muted);font-weight:500;">({locked_mmbtu:,} MMBtu)</span></div>
+        <div class="kpi-sub">Lock {locked_mmbtu:,} · Float {float_mmbtu:,} on spot · Today: <strong>{html.escape(latest_action)}</strong></div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Backtest P/L vs. Spot ({str(bt['start_date'])[:4]}–{str(bt['end_date'])[:4]})</div>
@@ -293,15 +344,19 @@ def _render_index(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Recent Paper Ledger Entries</h2>
+      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5-Day Window · 5,000 MMBtu/wk)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Target position is re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Decision Date</th>
-              <th class="num">Spot (T-1)</th>
-              <th class="num">Champion Hedge</th>
-              <th class="num">P10 / P50 / P90</th>
+              <th>Action (vs. Prior Day)</th>
+              <th class="num">Target %</th>
+              <th class="num">Locked (MMBtu)</th>
+              <th class="num">Ref. Spot</th>
+              <th class="num">Est. Friction</th>
+              <th class="num">5d P10 / P50 / P90</th>
               <th>Risk</th>
             </tr>
           </thead>

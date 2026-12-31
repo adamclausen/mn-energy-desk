@@ -24,14 +24,14 @@
 
     <div class="banner green">
       <span class="banner-tag">RISK GREEN</span>
-      <span>No critical OFO or curtailment flags detected — Northern Natural Gas public notice scan returned normal conditions (nav/footer boilerplate filtered).</span>
+      <span>No critical OFO or curtailment flags detected — Northern Natural Gas public notice scan returned normal operating conditions.</span>
     </div>
 
     <section class="kpi-grid">
       <div class="kpi-cell">
-        <div class="kpi-label">Champion Hedge Call</div>
-        <div class="kpi-value">65%</div>
-        <div class="kpi-sub">5,000 MMBtu/wk · Normal vol-sizing</div>
+        <div class="kpi-label">Target Weekly Hedge (Next 5d)</div>
+        <div class="kpi-value">65% <span style="font-size:14px;color:var(--muted);font-weight:500;">(3,250 MMBtu)</span></div>
+        <div class="kpi-sub">Lock 3,250 · Float 1,750 on spot · Today: <strong>TRIM -1,000 MMBtu</strong></div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Backtest P/L vs. Spot (2024–2026)</div>
@@ -86,19 +86,23 @@
     </section>
 
     <section class="card">
-      <h2>Recent Paper Ledger Entries</h2>
+      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5-Day Window · 5,000 MMBtu/wk)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Target position is re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Decision Date</th>
-              <th class="num">Spot (T-1)</th>
-              <th class="num">Champion Hedge</th>
-              <th class="num">P10 / P50 / P90</th>
+              <th>Action (vs. Prior Day)</th>
+              <th class="num">Target %</th>
+              <th class="num">Locked (MMBtu)</th>
+              <th class="num">Ref. Spot</th>
+              <th class="num">Est. Friction</th>
+              <th class="num">5d P10 / P50 / P90</th>
               <th>Risk</th>
             </tr>
           </thead>
-          <tbody><tr><td>2026-12-30</td><td class='num'>$1.50</td><td class='num'>0%</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge green'>GREEN</span></td></tr><tr><td>2026-12-29</td><td class='num'>$2.70</td><td class='num'>20%</td><td class='num'>$1.94 / $2.61 / $3.28</td><td><span class='badge red'>RED</span></td></tr></tbody>
+          <tbody><tr><td>2026-12-30</td><td><span class='badge amber'>TRIM -1,000 MMBtu</span></td><td class='num'>0%</td><td class='num'>0</td><td class='num'>$1.50</td><td class='num'>$8.00</td><td class='num'>$1.27 / $1.48 / $1.69</td><td><span class='badge green'>GREEN</span></td></tr><tr><td>2026-12-29</td><td><span class='badge blue'>OPEN +1,000 MMBtu</span></td><td class='num'>20%</td><td class='num'>1,000</td><td class='num'>$2.70</td><td class='num'>$8.00</td><td class='num'>$1.94 / $2.61 / $3.28</td><td><span class='badge red'>RED</span></td></tr></tbody>
         </table>
       </div>
     </section>

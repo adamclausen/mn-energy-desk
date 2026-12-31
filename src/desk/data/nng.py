@@ -101,7 +101,7 @@ def fetch_nng_risk_brief(url: str = NNG_NOTICES_URL) -> RiskBrief:
         return RiskBrief(
             status="GREEN",
             headline="No critical OFO or curtailment flags detected",
-            detail="Northern Natural Gas public notice scan returned normal conditions.",
+            detail="Northern Natural Gas public notice scan returned normal operating conditions.",
             notices_found=[],
             source_url=url,
             checked_at_utc=now,
