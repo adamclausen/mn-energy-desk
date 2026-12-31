@@ -277,6 +277,23 @@ def _render_index(state: dict[str, object]) -> str:
         f'<span>CUTOFF: {html.escape(str(state["cutoff_ct"]))} CT</span>'
     )
 
+    stor_pct = float(feats["storage_vs_5yr_pct"]) * 100.0  # type: ignore[arg-type]
+    stor_note = (
+        f"{abs(stor_pct):.1f}% more gas than usual (extra cushion)"
+        if stor_pct >= 0
+        else f"{abs(stor_pct):.1f}% less gas than usual (tighter supply)"
+    )
+    hdd_anom = float(feats["fwd_hdd_anom_5d"])  # type: ignore[arg-type]
+    if hdd_anom <= -2.0:
+        wx_headline = "Warmer"
+        wx_note = f"~{abs(hdd_anom):.0f}°F milder than normal (less heating needed)"
+    elif hdd_anom >= 2.0:
+        wx_headline = "Colder"
+        wx_note = f"~{abs(hdd_anom):.0f}°F colder than normal (more heating needed)"
+    else:
+        wx_headline = "Normal"
+        wx_note = f"Right near typical temps ({hdd_anom:+.1f} HDD)"
+
     body = f"""
     {warn_banner}
 
@@ -287,55 +304,55 @@ def _render_index(state: dict[str, object]) -> str:
 
     <section class="kpi-grid">
       <div class="kpi-cell">
-        <div class="kpi-label">Target Weekly Hedge (Next 5d)</div>
-        <div class="kpi-value">{champ_ratio * 100:.0f}% <span style="font-size:14px;color:var(--muted);font-weight:500;">({locked_mmbtu:,} MMBtu)</span></div>
-        <div class="kpi-sub">Lock {locked_mmbtu:,} · Float {float_mmbtu:,} on spot · Today: <strong>{html.escape(latest_action)}</strong></div>
+        <div class="kpi-label">Target Weekly Hedge (Next 5 Days)</div>
+        <div class="kpi-value">{champ_ratio * 100:.0f}% <span style="font-size:14px;color:var(--muted);font-weight:500;">locked in</span></div>
+        <div class="kpi-sub">Buy {locked_mmbtu:,} MMBtu now · Leave {float_mmbtu:,} on daily price · Today: <strong>{html.escape(latest_action)}</strong></div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest P/L vs. Spot ({str(bt['start_date'])[:4]}–{str(bt['end_date'])[:4]})</div>
+        <div class="kpi-label">Backtest P/L vs. Waiting (2024–2026)</div>
         <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
-        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Ex-Out {float(champ_m['ex_outlier_sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
+        <div class="kpi-sub">After ${float(champ_m['friction_paid_usd']):,.0f} in fees · Sharpe {float(champ_m['sharpe']):.2f} ({float(champ_m['ex_outlier_sharpe']):.2f} w/o best month)</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">5-Day Expected Gas (P50)</div>
+        <div class="kpi-label">Next 5 Days Expected Price</div>
         <div class="kpi-value">${float(champ['p50_usd']):.2f}/MMBtu</div>
-        <div class="kpi-sub">Range ${float(champ['p10_usd']):.2f}–${float(champ['p90_usd']):.2f} (P10–P90)</div>
-        <a class="detail-link" href="models.html">Details ▸</a>
+        <div class="kpi-sub">Likely range: ${float(champ['p10_usd']):.2f} (low) to ${float(champ['p90_usd']):.2f} (high)</div>
+        <a class="detail-link" href="models.html">What this means ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Henry Hub Gas (Latest)</div>
+        <div class="kpi-label">Current Gas Price (Henry Hub)</div>
         <div class="kpi-value">${float(feats['spot_t1']):.2f}/MMBtu</div>
-        <div class="kpi-sub">Prior close (FRED DHHNGSP · {html.escape(str(feats['spot_as_of_date']))})</div>
-        <a class="detail-link" href="champion.html">Details ▸</a>
+        <div class="kpi-sub">Yesterday's close ({html.escape(str(feats['spot_as_of_date']))}) · U.S. benchmark</div>
+        <a class="detail-link" href="champion.html">All inputs ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Storage vs. 5-Yr Norm</div>
-        <div class="kpi-value">{float(feats['storage_vs_5yr_pct']) * 100:+.1f}%</div>
-        <div class="kpi-sub">{float(feats['storage_working_gas_bcf']):,.0f} Bcf working gas</div>
-        <a class="detail-link" href="champion.html">Details ▸</a>
+        <div class="kpi-label">U.S. Gas Storage vs. Normal</div>
+        <div class="kpi-value">{stor_pct:+.1f}%</div>
+        <div class="kpi-sub">{stor_note} · {float(feats['storage_working_gas_bcf']):,.0f} billion cu ft</div>
+        <a class="detail-link" href="champion.html">All inputs ▸</a>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Midwest 5d Weather</div>
-        <div class="kpi-value">{float(feats['fwd_hdd_anom_5d']):+.1f} HDD</div>
-        <div class="kpi-sub">MSP/ORD/DSM anomaly vs. normal</div>
-        <a class="detail-link" href="research.html">Inspect ▸</a>
+        <div class="kpi-label">Next 5 Days Weather (Midwest)</div>
+        <div class="kpi-value">{wx_headline} <span style="font-size:15px;color:var(--muted);font-weight:500;">({hdd_anom:+.1f} HDD)</span></div>
+        <div class="kpi-sub">{wx_note}</div>
+        <a class="detail-link" href="research.html">Research Lab ▸</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Model Race: Baselines vs. Challenger vs. Champion (Walk-Forward, Net of Friction)</h2>
+      <h2>Model Race: Baselines vs. Challenger vs. Champion (After Trading Fees)</h2>
       <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Model</th>
-              <th class="num">Today Call</th>
+              <th class="num">Target %</th>
               <th class="num">P/L</th>
               <th class="num">Sharpe</th>
-              <th class="num">Ex-Outlier</th>
-              <th class="num">Max DD</th>
-              <th class="num">Cost Vol Red.</th>
+              <th class="num">W/O Best Month</th>
+              <th class="num">Worst Drop</th>
+              <th class="num">Bill Stability</th>
             </tr>
           </thead>
           <tbody>{''.join(model_rows)}</tbody>
@@ -344,19 +361,19 @@ def _render_index(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5-Day Window · 5,000 MMBtu/wk)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Target position is re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
+      <h2>Daily Trade Log (Rolling 5-Day Gas Budget · 5,000 MMBtu/week)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. We only trade the <em>change</em> from yesterday, paying <code>$0.04/MMBtu</code> fee on the amount changed.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Decision Date</th>
-              <th>Action (vs. Prior Day)</th>
+              <th>Date</th>
+              <th>Action (vs. Yesterday)</th>
               <th class="num">Target %</th>
               <th class="num">Locked (MMBtu)</th>
-              <th class="num">Ref. Spot</th>
-              <th class="num">Est. Friction</th>
-              <th class="num">5d P10 / P50 / P90</th>
+              <th class="num">Gas Price</th>
+              <th class="num">Est. Fee</th>
+              <th class="num">5d Low / Mid / High</th>
               <th>Risk</th>
             </tr>
           </thead>
