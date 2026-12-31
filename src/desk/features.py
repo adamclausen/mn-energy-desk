@@ -43,6 +43,7 @@ class FeatureRow:
     fwd_hdd_anom_14d: float = 0.0  # extended 6-14d Midwest weather anomaly
     deep_freeze_days_14d: float = 0.0  # upcoming days with Midwest mean temp < 10F (freeze-off risk)
     storage_surprise_bcf: float = 0.0  # actual weekly draw minus HDD-implied expected draw
+    yyc_min_temp_3d_f: float = 40.0  # Calgary/Alberta 3-day min temp (early-warning Canada supply freeze)
 
     def to_dict(self) -> dict[str, object]:
         out = asdict(self)
@@ -164,6 +165,13 @@ FEATURE_CATALOG: list[dict[str, str]] = [
         "meaning": "Actual EIA weekly storage change minus HDD-implied expected change (Bcf).",
         "cutoff": "release_date <= decision_date (Thu 9:30 AM CT)",
         "direction": "Negative = tighter draw than weather predicted (bullish surprise).",
+    },
+    {
+        "name": "yyc_min_temp_3d_f",
+        "group": "Supply / Upstream",
+        "meaning": "Calgary, AB (Western Canada/AECO) trailing 3-day min mean temp (°F).",
+        "cutoff": "obs_date < decision_date (strictly past 3 days)",
+        "direction": "Early-warning Canadian freeze-off signal (<10°F +0.06, <0°F +0.12 hedge tilt).",
     },
 ]
 

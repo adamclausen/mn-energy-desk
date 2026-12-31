@@ -32,7 +32,14 @@ def predict_ensemble_vol_sized(
     value_core = neutral_anchor - 0.32 * z
     # Peak risk-adjusted weather-revision tilt (0.025 per HDD shift, capped [-8, +8]).
     rev_tilt = 0.025 * max(-8.0, min(8.0, feat.weather_hdd_revision_1d))
-    blended_score = weight_baseline * value_core + weight_fundamental * fund.raw_score + rev_tilt
+    # Early-warning Western Canada (Calgary/AECO) freeze-off tilt (cleared strict Promotion Gate in exp_008).
+    if feat.yyc_min_temp_3d_f < 0.0:
+        canada_tilt = 0.12
+    elif feat.yyc_min_temp_3d_f < 10.0:
+        canada_tilt = 0.06
+    else:
+        canada_tilt = 0.0
+    blended_score = weight_baseline * value_core + weight_fundamental * fund.raw_score + rev_tilt + canada_tilt
 
     brake = should_engage_drawdown_brake(recent_daily_pnl_usd or [])
     final_score = apply_drawdown_brake(blended_score, brake_engaged=brake)
@@ -45,6 +52,8 @@ def predict_ensemble_vol_sized(
         f"Value+weather blend ({int(weight_baseline*100)}% 60d value [0.35 anchor], "
         f"{int(weight_fundamental*100)}% storage/weather, 0.025x Open-Meteo+weather.gov rev tilt) + drawdown brake."
     )
+    if canada_tilt > 0:
+        rationale += f" Canada/AECO freeze-off tilt ACTIVE ({feat.yyc_min_temp_3d_f:.1f}°F YYC 3d min, +{canada_tilt*100:.0f}%)."
     if brake:
         rationale += " Drawdown brake ENGAGED — capped near conservative floor."
 

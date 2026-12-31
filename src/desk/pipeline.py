@@ -6,7 +6,7 @@ import argparse
 import json
 import logging
 from dataclasses import asdict, replace
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from desk.backtest import BacktestResult, run_walk_forward_backtest, save_backtest
@@ -22,7 +22,7 @@ from desk.data.eia import StoragePoint, fetch_eia_storage
 from desk.data.fred import SpotPricePoint, fetch_henry_hub_spot
 from desk.data.nng import RiskBrief, fetch_nng_risk_brief
 from desk.data.seed import generate_seed_dataset
-from desk.data.weather import WeatherDay, compute_hdd_cdd, fetch_midwest_forecast, seasonal_normal_hdd
+from desk.data.weather import WeatherDay, compute_hdd_cdd, fetch_midwest_forecast, fetch_yyc_recent_min_temp_3d, seasonal_normal_hdd
 from desk.experiments import load_experiments, run_initial_experiments
 from desk.features import FeatureRow, build_feature_row
 from desk.models.baseline import predict_baseline_seasonal, predict_spot_benchmark
@@ -207,11 +207,30 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
         except Exception as exc:  # noqa: BLE001
             logger.warning("Failed to read vintage forecast cache: %s", exc)
 
+    # Load Calgary (YYC) upstream supply-freeze history for aligned 2024-2026 backtest
+    upstream_path = DATA_DIR / "cache" / "upstream_weather_2024_2026.json"
+    yyc_min_temps: dict[date, float] = {}
+    if upstream_path.exists():
+        try:
+            raw_up = json.loads(upstream_path.read_text(encoding="utf-8"))
+            sorted_ds = sorted(d for d in raw_up if isinstance(raw_up.get(d), dict) and "YYC" in raw_up[d])
+            yyc_by_d = {date.fromisoformat(d): float(raw_up[d]["YYC"]) for d in sorted_ds}
+            for d in yyc_by_d:
+                past_3 = [yyc_by_d[d - timedelta(days=k)] for k in range(1, 4) if (d - timedelta(days=k)) in yyc_by_d]
+                if past_3:
+                    yyc_min_temps[d] = round(min(past_3), 2)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to read upstream YYC cache: %s", exc)
+
     bt_spot = [p for p in spot if p.obs_date >= date(2024, 1, 1)]
     if len(bt_spot) < 120:
         bt_spot = spot
     bt: BacktestResult = run_walk_forward_backtest(
-        bt_spot, storage, weather, weather_revisions=weather_revs or None
+        bt_spot,
+        storage,
+        weather,
+        weather_revisions=weather_revs or None,
+        yyc_min_temps=yyc_min_temps or None,
     )
     save_backtest(bt)
 
@@ -227,10 +246,22 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     if feat is None:
         raise RuntimeError("Insufficient spot history to build latest decision features")
 
-    # Populate nuanced live trader features (incubating; zero fake backtest history)
+    # Populate nuanced live trader features
     mw_pct = 0.0 if offline_seed else _compute_midwest_storage_pct(decision_date)
     w_rev = _compute_weather_revision(decision_date, feat.fwd_hdd_anom_5d)
-    feat = replace(feat, midwest_storage_vs_5yr_pct=mw_pct, weather_hdd_revision_1d=w_rev)
+    yyc_min = 40.0
+    if not offline_seed:
+        try:
+            yyc_min = fetch_yyc_recent_min_temp_3d()
+            logger.info("Calgary (YYC) 3d min temp: %.1f F", yyc_min)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Calgary (YYC) fetch unavailable (%s); defaulting to 40.0 F", exc)
+    feat = replace(
+        feat,
+        midwest_storage_vs_5yr_pct=mw_pct,
+        weather_hdd_revision_1d=w_rev,
+        yyc_min_temp_3d_f=yyc_min,
+    )
 
     # Compute live calls across the model stack
     recent_pnl = [0.0]

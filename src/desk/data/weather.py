@@ -70,6 +70,33 @@ def _fetch_nws_hub_temps(hub_code: str) -> dict[date, float]:
     return {d: sum(vs) / len(vs) for d, vs in by_day.items() if vs}
 
 
+def fetch_yyc_recent_min_temp_3d() -> float:
+    """Fetch Calgary, AB (Western Canada/AECO) trailing 3-day min daily mean temp (°F)."""
+    params = urllib.parse.urlencode(
+        {
+            "latitude": "51.1215",
+            "longitude": "-114.0076",
+            "daily": "temperature_2m_max,temperature_2m_min",
+            "temperature_unit": "fahrenheit",
+            "timezone": "America/Chicago",
+            "past_days": "4",
+            "forecast_days": "1",
+        }
+    )
+    raw = fetch_text(f"{OPEN_METEO_FORECAST_URL}?{params}", max_retries=2)
+    daily = json.loads(raw).get("daily", {})
+    today = date.today()
+    past_means: list[float] = []
+    for ds, hi, lo in zip(daily.get("time", []), daily.get("temperature_2m_max", []), daily.get("temperature_2m_min", [])):
+        if hi is None or lo is None:
+            continue
+        if date.fromisoformat(ds) < today:
+            past_means.append(0.5 * (float(hi) + float(lo)))
+    if not past_means:
+        return 40.0
+    return round(min(past_means[-3:]), 2)
+
+
 def fetch_midwest_forecast(*, forecast_days: int = 14, nws_weight: float = 0.50) -> list[WeatherDay]:
     """Fetch weighted Midwest daily mean temps blending Open-Meteo + weather.gov (NOAA/NWS).
 
