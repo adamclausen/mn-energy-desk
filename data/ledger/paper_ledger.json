@@ -2,14 +2,14 @@
   {
     "decision_date": "2026-12-29",
     "spot_t1": 2.7,
-    "champion_hedge_ratio": 0.65,
+    "champion_hedge_ratio": 0.5,
     "champion_p10": 2.129,
     "champion_p50": 2.799,
     "champion_p90": 3.469,
     "brake_engaged": false,
     "risk_status": "GREEN",
-    "fwd_hdd_anom_5d": -18.13,
+    "fwd_hdd_anom_5d": -18.88,
     "storage_vs_5yr_pct": 0.06491,
-    "data_mode": "live"
+    "data_mode": "mixed/live"
   }
 ]
