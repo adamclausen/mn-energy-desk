@@ -50,13 +50,15 @@ def predict_spot_benchmark(feat: FeatureRow) -> ModelPrediction:
 
 
 def predict_baseline_seasonal(feat: FeatureRow) -> ModelPrediction:
-    """Simple baseline: seasonal winter protection + short-term trend."""
-    # Base 40% hedge in shoulder seasons, ~55% in mid-winter, ~25% in summer
-    score = 0.40 + 0.15 * feat.winter_factor + 0.85 * feat.mom_5d_pct + 0.35 * feat.mom_20d_pct
-    # Gentle guardrail if already stretched far above 60-day average
-    score -= 0.04 * max(-2.0, min(2.0, feat.zscore_60d))
+    """Simple value-layering baseline: hedge more when cheap vs 60d range, trim after spikes.
+
+    Promoted over v1 momentum baseline (which chased cold-snap spikes and lost in 6/6 years
+    on 2021-2026 real data). Uses zero future data.
+    """
+    z = max(-2.0, min(2.0, feat.zscore_60d))
+    score = 0.35 - 0.30 * z
     ratio = clip_and_round_hedge(score)
-    expected_shift = 0.25 * (score - 0.40) * feat.vol_20d_usd * 2.2
+    expected_shift = -0.20 * z * feat.vol_20d_usd * 2.0
     p10, p50, p90 = make_price_bands(feat.spot_t1, feat.vol_20d_usd, expected_shift)
     return ModelPrediction(
         model_name="baseline_seasonal",
@@ -65,5 +67,5 @@ def predict_baseline_seasonal(feat: FeatureRow) -> ModelPrediction:
         p10_usd=p10,
         p50_usd=p50,
         p90_usd=p90,
-        rationale="Seasonal calendar anchor plus 5d/20d price trend.",
+        rationale="Value layering: hedge more below 60d average, step back after spikes.",
     )

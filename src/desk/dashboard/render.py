@@ -241,9 +241,9 @@ def _render_index(state: dict[str, object]) -> str:
         <div class="kpi-sub">5,000 MMBtu/wk · {'Brake ON' if champ['brake_engaged'] else 'Normal vol-sizing'}</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest Savings vs. Spot</div>
+        <div class="kpi-label">Backtest Savings vs. Spot ({str(bt['start_date'])[:4]}–{str(bt['end_date'])[:4]})</div>
         <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
-        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
+        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Ex-Out {float(champ_m['ex_outlier_sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">5-Day Expected Gas (P50)</div>

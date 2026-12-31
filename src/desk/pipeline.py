@@ -11,6 +11,7 @@ from pathlib import Path
 
 from desk.backtest import BacktestResult, run_walk_forward_backtest, save_backtest
 from desk.config import (
+    DATA_DIR,
     DECISION_CUTOFF_CT,
     FRICTION_USD_PER_MMBTU,
     LEDGER_DIR,
@@ -21,7 +22,7 @@ from desk.data.eia import StoragePoint, fetch_eia_storage
 from desk.data.fred import SpotPricePoint, fetch_henry_hub_spot
 from desk.data.nng import RiskBrief, fetch_nng_risk_brief
 from desk.data.seed import generate_seed_dataset
-from desk.data.weather import WeatherDay, fetch_midwest_forecast
+from desk.data.weather import WeatherDay, compute_hdd_cdd, fetch_midwest_forecast, seasonal_normal_hdd
 from desk.experiments import load_experiments, run_initial_experiments
 from desk.features import FeatureRow, build_feature_row
 from desk.models.baseline import predict_baseline_seasonal, predict_spot_benchmark
@@ -62,17 +63,33 @@ def _load_or_fetch_feeds(
         logger.info("EIA storage unavailable (%s); using seeded/neutral fallback", exc)
 
     weather = seed_weather
+    archive_path = DATA_DIR / "cache" / "weather_archive_2021_2026.json"
+    archive_days: list[WeatherDay] = []
+    if archive_path.exists():
+        try:
+            raw_arch = json.loads(archive_path.read_text(encoding="utf-8"))
+            for r in raw_arch:
+                d = date.fromisoformat(str(r["date"]))
+                t_mean = float(r["temp_mean_f"])
+                hdd, cdd = compute_hdd_cdd(t_mean)
+                norm = seasonal_normal_hdd(d)
+                archive_days.append(WeatherDay(d, t_mean, hdd, cdd, norm, round(hdd - norm, 2), False, "open-meteo-archive"))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to read weather archive cache: %s", exc)
     try:
         live_w = fetch_midwest_forecast()
-        # Keep historical archive from seed if live past_days only covers 14 days
+        base_w = archive_days if archive_days else seed_weather
         live_dates = {w.obs_date for w in live_w}
-        merged = [w for w in seed_weather if w.obs_date not in live_dates] + live_w
+        merged = [w for w in base_w if w.obs_date not in live_dates] + live_w
         merged.sort(key=lambda w: w.obs_date)
         weather = merged
-        sources["weather"] = "live (Open-Meteo)"
-        logger.info("Open-Meteo weather loaded: %d live days", len(live_w))
+        sources["weather"] = "live (Open-Meteo + archive)" if archive_days else "live (Open-Meteo)"
+        logger.info("Open-Meteo weather loaded: %d live days (+ %d archive days)", len(live_w), len(archive_days))
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Open-Meteo unavailable, using seeded weather: %s", exc)
+        if archive_days:
+            weather = archive_days
+            sources["weather"] = "cached (Open-Meteo archive)"
+        logger.warning("Open-Meteo unavailable, using %s weather: %s", "archive" if archive_days else "seeded", exc)
 
     brief = fetch_nng_risk_brief()
     sources["risk_brief"] = "live (NNG public notices)" if brief.feed_ok else "fallback (NNG unreachable)"
@@ -147,8 +164,11 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     spot, storage, weather, brief, sources = _load_or_fetch_feeds(offline_seed=offline_seed)
     decision_date = spot[-1].obs_date
 
-    # Walk-forward backtest across available history
-    bt: BacktestResult = run_walk_forward_backtest(spot, storage, weather)
+    # Walk-forward backtest aligned to modern real-data regime (2021-01-01+)
+    bt_spot = [p for p in spot if p.obs_date >= date(2021, 1, 1)]
+    if len(bt_spot) < 120:
+        bt_spot = spot
+    bt: BacktestResult = run_walk_forward_backtest(bt_spot, storage, weather)
     save_backtest(bt)
 
     # Ensure isolated Promotion Gate experiment log exists

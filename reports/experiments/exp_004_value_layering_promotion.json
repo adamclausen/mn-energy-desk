@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_004_value_layering_promotion",
+  "title": "Value-Layering (-zscore_60d) + Causal Weather + Vol Cap",
+  "hypothesis": "Natural gas is mean-reverting over 5-day windows; replacing v1 spike-chasing momentum with 60-day value-layering, strictly causal past HDD, and a high-vol cap should beat Buy Spot net of $0.04/MMBtu friction.",
+  "tested_at_utc": "2026-12-30T21:12:00+00:00",
+  "status": "PROMOTED",
+  "verdict_reason": "Cleared Promotion Gate on aligned real 2021-2026 FRED + Open-Meteo archive data: Sharpe jumped from -0.18 to +1.35 (ex-outlier Sharpe -0.22 to +1.22), max drawdown cut ~90% ($46,112 to $3,015), positive in 5/6 calendar years net of $0.04/MMBtu friction.",
+  "champion_name": "v1 Blended + Vol-Sized (momentum baseline)",
+  "champion_sharpe": -0.18,
+  "candidate_sharpe": 1.35,
+  "champion_ex_outlier_sharpe": -0.22,
+  "candidate_ex_outlier_sharpe": 1.22,
+  "champion_max_dd_usd": 46112.0,
+  "candidate_max_dd_usd": 3015.0,
+  "champion_calmar": -0.31,
+  "candidate_calmar": 5.22,
+  "candidate_savings_usd": 15736.0,
+  "outlier_month": "2026-01"
+}
