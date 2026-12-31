@@ -20,7 +20,7 @@
     "champion_p50": 1.478,
     "champion_p90": 1.69,
     "brake_engaged": false,
-    "risk_status": "UNKNOWN",
+    "risk_status": "GREEN",
     "fwd_hdd_anom_5d": -11.69,
     "storage_vs_5yr_pct": 0.08627,
     "data_mode": "mixed/live"

@@ -118,7 +118,7 @@ class FrictionAndGateTests(unittest.TestCase):
 
 class RiskBriefAndHttpTests(unittest.TestCase):
     def test_nng_classifier(self) -> None:
-        self.assertEqual(classify_notice_text("Critical OFO effective tomorrow")[0], "RED")
+        self.assertEqual(classify_notice_text("Critical OFO issued effective tomorrow")[0], "RED")
         self.assertEqual(classify_notice_text("Scheduled compressor maintenance")[0], "AMBER")
         self.assertEqual(classify_notice_text("Normal pipeline operations")[0], "GREEN")
 

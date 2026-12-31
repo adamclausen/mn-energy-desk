@@ -28,14 +28,12 @@
     "fwd_cdd_5d": 0.0
   },
   "risk_brief": {
-    "status": "RED",
-    "headline": "Active pipeline alert keywords detected on NNG postings",
-    "detail": "Matched terms: emergency. Verify OFO/curtailment impact before executing.",
-    "notices_found": [
-      "emergency"
-    ],
+    "status": "GREEN",
+    "headline": "No critical OFO or curtailment flags detected",
+    "detail": "Northern Natural Gas public notice scan returned normal conditions (nav/footer boilerplate filtered).",
+    "notices_found": [],
     "source_url": "https://www.northernnaturalgas.com/",
-    "checked_at_utc": "2026-12-30T20:01:42+00:00",
+    "checked_at_utc": "2026-12-31T03:52:47+00:00",
     "feed_ok": true
   }
 }

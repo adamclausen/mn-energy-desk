@@ -70,7 +70,7 @@ def _fetch_nws_hub_temps(hub_code: str) -> dict[date, float]:
     return {d: sum(vs) / len(vs) for d, vs in by_day.items() if vs}
 
 
-def fetch_midwest_forecast(*, forecast_days: int = 7, nws_weight: float = 0.50) -> list[WeatherDay]:
+def fetch_midwest_forecast(*, forecast_days: int = 14, nws_weight: float = 0.50) -> list[WeatherDay]:
     """Fetch weighted Midwest daily mean temps blending Open-Meteo + weather.gov (NOAA/NWS).
 
     Falls back cleanly to Open-Meteo alone for any date/hub where weather.gov is unavailable.

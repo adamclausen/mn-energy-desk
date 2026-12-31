@@ -39,6 +39,10 @@ class FeatureRow:
     # Nuanced trader inputs (incubating live via daily snapshots & EIA RMW)
     midwest_storage_vs_5yr_pct: float = 0.0
     weather_hdd_revision_1d: float = 0.0  # today's fwd HDD anomaly minus yesterday's snapshot
+    # Upgraded physical desk signals
+    fwd_hdd_anom_14d: float = 0.0  # extended 6-14d Midwest weather anomaly
+    deep_freeze_days_14d: float = 0.0  # upcoming days with Midwest mean temp < 10F (freeze-off risk)
+    storage_surprise_bcf: float = 0.0  # actual weekly draw minus HDD-implied expected draw
 
     def to_dict(self) -> dict[str, object]:
         out = asdict(self)
@@ -136,9 +140,30 @@ FEATURE_CATALOG: list[dict[str, str]] = [
     {
         "name": "weather_hdd_revision_1d",
         "group": "Weather",
-        "meaning": "Day-over-day shift in the 5-day Midwest HDD forecast vs. yesterday's snapshot. Incubating live.",
+        "meaning": "Day-over-day shift in the 5-day Midwest HDD forecast vs. yesterday's snapshot.",
         "cutoff": "today snapshot minus prior archived snapshot",
         "direction": "Overnight colder revisions move gas markets faster than absolute levels.",
+    },
+    {
+        "name": "fwd_hdd_anom_14d",
+        "group": "Weather",
+        "meaning": "Extended 6-14 day Midwest HDD forecast anomaly (Open-Meteo 14-day run).",
+        "cutoff": "Forecast snapshot issued before 11:00 AM CT",
+        "direction": "Captures brewing cold snaps before they hit the 1-5 day cash window.",
+    },
+    {
+        "name": "deep_freeze_days_14d",
+        "group": "Weather",
+        "meaning": "Upcoming days (next 14d) with Midwest mean temp below 10°F (freeze-off risk).",
+        "cutoff": "Forecast snapshot issued before 11:00 AM CT",
+        "direction": "Polar Vortex cold causes non-linear supply freeze-offs & NNG squeezes.",
+    },
+    {
+        "name": "storage_surprise_bcf",
+        "group": "Fundamentals",
+        "meaning": "Actual EIA weekly storage change minus HDD-implied expected change (Bcf).",
+        "cutoff": "release_date <= decision_date (Thu 9:30 AM CT)",
+        "direction": "Negative = tighter draw than weather predicted (bullish surprise).",
     },
 ]
 
@@ -206,6 +231,25 @@ def build_feature_row(
     fwd_hdd_anom = sum(w.hdd_anomaly for w in fwd_w) / len(fwd_w) if fwd_w else 0.0
     fwd_cdd = sum(w.cdd for w in fwd_w) / len(fwd_w) if fwd_w else 0.0
 
+    # Extended 6-14 day Midwest outlook & Polar Vortex deep-freeze (< 10F mean temp) indicator
+    ext_w = [w_by_date[decision_date + timedelta(days=k)] for k in range(6, 15) if (decision_date + timedelta(days=k)) in w_by_date]
+    fwd_hdd_anom_14d = sum(w.hdd_anomaly for w in ext_w) / len(ext_w) if ext_w else 0.0
+    all_14d = fwd_w + ext_w
+    deep_freeze_days = float(sum(1 for w in all_14d if w.temp_mean_f < 10.0))
+
+    # Free weather-implied storage surprise: actual weekly change minus simple HDD-implied change
+    if avail_storage:
+        s_wk_end = latest_s.week_ending
+        stor_w = [w_by_date[s_wk_end - timedelta(days=k)] for k in range(7) if (s_wk_end - timedelta(days=k)) in w_by_date]
+        if stor_w:
+            avg_hdd_wk = sum(w.hdd for w in stor_w) / len(stor_w)
+            expected_chg_bcf = 85.0 - 5.2 * avg_hdd_wk  # rough injection (+85 in summer) to draw (-175 in peak Jan)
+            storage_surprise = s_chg - expected_chg_bcf
+        else:
+            storage_surprise = 0.0
+    else:
+        storage_surprise = 0.0
+
     return FeatureRow(
         decision_date=decision_date,
         spot_as_of_date=spot_as_of,
@@ -224,6 +268,9 @@ def build_feature_row(
         recent_hdd_anom_5d=round(recent_hdd_anom, 2),
         fwd_hdd_anom_5d=round(fwd_hdd_anom, 2),
         fwd_cdd_5d=round(fwd_cdd, 2),
+        fwd_hdd_anom_14d=round(fwd_hdd_anom_14d, 2),
+        deep_freeze_days_14d=deep_freeze_days,
+        storage_surprise_bcf=round(storage_surprise, 1),
     )
 
 
