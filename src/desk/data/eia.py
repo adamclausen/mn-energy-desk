@@ -30,8 +30,10 @@ def _estimate_release_date(week_ending: date) -> date:
     return week_ending + timedelta(days=days_ahead)
 
 
-def fetch_eia_storage(api_key: str | None = None, *, limit: int = 320) -> list[StoragePoint]:
-    """Fetch Lower 48 weekly working gas in storage from EIA API v2.
+def fetch_eia_storage(
+    api_key: str | None = None, *, duoarea: str = "R48", limit: int = 320
+) -> list[StoragePoint]:
+    """Fetch weekly working gas in storage from EIA API v2 (R48 = Lower 48, RMW = Midwest).
 
     Raises RuntimeError if no EIA_API_KEY is configured so caller can fall back cleanly.
     """
@@ -44,7 +46,7 @@ def fetch_eia_storage(api_key: str | None = None, *, limit: int = 320) -> list[S
             "api_key": key,
             "frequency": "weekly",
             "data[0]": "value",
-            "facets[duoarea][]": "R48",
+            "facets[duoarea][]": duoarea,
             "facets[process][]": "SWO",
             "sort[0][column]": "period",
             "sort[0][direction]": "desc",

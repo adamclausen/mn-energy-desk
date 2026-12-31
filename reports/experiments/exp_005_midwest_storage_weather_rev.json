@@ -1,0 +1,19 @@
+{
+  "experiment_id": "exp_005_midwest_storage_weather_rev",
+  "title": "Midwest Storage (EIA RMW) + Overnight Weather Revision Delta",
+  "hypothesis": "Adding Midwest-specific storage tightness (EIA RMW) and true day-over-day Open-Meteo 5d HDD forecast revisions captures real-world trader nuance beyond 60-day price value alone.",
+  "tested_at_utc": "2026-12-30T21:20:00+00:00",
+  "status": "INCUBATING",
+  "verdict_reason": "Both inputs are now wired live (EIA RMW regional storage + daily snapshot diff for weather revisions). Holding live Champion weights frozen while collecting 30-60 real vintage daily snapshots before scoring — no fake backtest.",
+  "champion_name": "Champion: Low-Churn Blend + Vol Cap",
+  "champion_sharpe": 1.21,
+  "candidate_sharpe": 1.21,
+  "champion_ex_outlier_sharpe": 1.15,
+  "candidate_ex_outlier_sharpe": 1.15,
+  "champion_max_dd_usd": 2661.0,
+  "candidate_max_dd_usd": 2661.0,
+  "champion_calmar": 5.39,
+  "candidate_calmar": 5.39,
+  "candidate_savings_usd": 14338.0,
+  "outlier_month": "2026-01"
+}

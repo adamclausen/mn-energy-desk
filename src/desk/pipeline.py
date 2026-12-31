@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -97,6 +97,37 @@ def _load_or_fetch_feeds(
     return spot, storage, weather, brief, sources
 
 
+def _compute_weather_revision(decision_date: date, today_fwd_hdd_anom: float, out_dir: Path = SNAPSHOTS_DIR) -> float:
+    """Compare today's 5d HDD forecast anomaly against the most recent prior archived snapshot."""
+    if not out_dir.exists():
+        return 0.0
+    prior_snaps = sorted(
+        p for p in out_dir.glob("*.json") if p.stem < decision_date.isoformat()
+    )
+    if not prior_snaps:
+        return 0.0
+    try:
+        prev_payload = json.loads(prior_snaps[-1].read_text(encoding="utf-8"))
+        prev_anom = float(prev_payload.get("features", {}).get("fwd_hdd_anom_5d", today_fwd_hdd_anom))
+        return round(today_fwd_hdd_anom - prev_anom, 2)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return 0.0
+
+
+def _compute_midwest_storage_pct(decision_date: date) -> float:
+    """Fetch EIA Midwest regional (RMW) working gas % vs trailing 5-yr norm, if EIA_API_KEY is set."""
+    try:
+        mw_storage = fetch_eia_storage(duoarea="RMW")
+        avail = [s for s in mw_storage if s.release_date <= decision_date]
+        if not avail:
+            return 0.0
+        latest = max(avail, key=lambda s: s.release_date)
+        return round((latest.working_gas_bcf - latest.five_yr_avg_bcf) / max(latest.five_yr_avg_bcf, 1.0), 5)
+    except Exception as exc:  # noqa: BLE001
+        logger.info("EIA Midwest (RMW) storage unavailable (%s); leaving at 0.0", exc)
+        return 0.0
+
+
 def _write_snapshot(
     decision_date: date,
     feat: FeatureRow,
@@ -182,6 +213,11 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     feat = build_feature_row(decision_date, spot, storage, weather)
     if feat is None:
         raise RuntimeError("Insufficient spot history to build latest decision features")
+
+    # Populate nuanced live trader features (incubating; zero fake backtest history)
+    mw_pct = 0.0 if offline_seed else _compute_midwest_storage_pct(decision_date)
+    w_rev = _compute_weather_revision(decision_date, feat.fwd_hdd_anom_5d)
+    feat = replace(feat, midwest_storage_vs_5yr_pct=mw_pct, weather_hdd_revision_1d=w_rev)
 
     # Compute live calls across the model stack
     recent_pnl = [0.0]

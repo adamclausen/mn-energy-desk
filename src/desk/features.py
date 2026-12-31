@@ -36,6 +36,9 @@ class FeatureRow:
     recent_hdd_anom_5d: float  # strictly obs_date < decision_date
     fwd_hdd_anom_5d: float  # 5-day forecast window [d+1..d+5] available before 11:00 AM CT
     fwd_cdd_5d: float
+    # Nuanced trader inputs (incubating live via daily snapshots & EIA RMW)
+    midwest_storage_vs_5yr_pct: float = 0.0
+    weather_hdd_revision_1d: float = 0.0  # today's fwd HDD anomaly minus yesterday's snapshot
 
     def to_dict(self) -> dict[str, object]:
         out = asdict(self)
@@ -122,6 +125,20 @@ FEATURE_CATALOG: list[dict[str, str]] = [
         "meaning": "Next 5-day Midwest Cooling Degree Days (summer power-burn proxy).",
         "cutoff": "Forecast snapshot issued before 11:00 AM CT",
         "direction": "Hot summer weeks boost gas burn at power plants.",
+    },
+    {
+        "name": "midwest_storage_vs_5yr_pct",
+        "group": "Fundamentals",
+        "meaning": "Midwest-region (EIA RMW) working gas vs. trailing 5-year norm (%). Incubating live.",
+        "cutoff": "release_date <= decision_date (Thu 9:30 AM CT)",
+        "direction": "Local Midwest tightness matters more for MN delivery than national total alone.",
+    },
+    {
+        "name": "weather_hdd_revision_1d",
+        "group": "Weather",
+        "meaning": "Day-over-day shift in the 5-day Midwest HDD forecast vs. yesterday's snapshot. Incubating live.",
+        "cutoff": "today snapshot minus prior archived snapshot",
+        "direction": "Overnight colder revisions move gas markets faster than absolute levels.",
     },
 ]
 
