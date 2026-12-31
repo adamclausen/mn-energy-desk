@@ -241,7 +241,7 @@ def _render_index(state: dict[str, object]) -> str:
         <div class="kpi-sub">5,000 MMBtu/wk · {'Brake ON' if champ['brake_engaged'] else 'Normal vol-sizing'}</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest Savings vs. Spot ({str(bt['start_date'])[:4]}–{str(bt['end_date'])[:4]})</div>
+        <div class="kpi-label">Backtest P/L vs. Spot ({str(bt['start_date'])[:4]}–{str(bt['end_date'])[:4]})</div>
         <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
         <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Ex-Out {float(champ_m['ex_outlier_sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
       </div>
@@ -280,7 +280,7 @@ def _render_index(state: dict[str, object]) -> str:
             <tr>
               <th>Model</th>
               <th class="num">Today Call</th>
-              <th class="num">Total Savings</th>
+              <th class="num">P/L</th>
               <th class="num">Sharpe</th>
               <th class="num">Ex-Outlier</th>
               <th class="num">Max DD</th>
@@ -486,7 +486,7 @@ def _render_research(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Cumulative Savings vs. Buying Spot (Net of Friction)</h2>
+      <h2>Cumulative P/L vs. Buying Spot (Net of Friction)</h2>
       {chart_svg}
     </section>
 
@@ -511,7 +511,7 @@ def _render_research(state: dict[str, object]) -> str:
               <th class="num">Sharpe</th>
               <th class="num">Ex-Outlier</th>
               <th class="num">Max DD</th>
-              <th class="num">Savings</th>
+              <th class="num">P/L</th>
               <th>Reason</th>
             </tr>
           </thead>
