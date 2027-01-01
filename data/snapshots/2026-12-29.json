@@ -1,7 +1,7 @@
 {
   "decision_date": "2026-12-29",
   "cutoff_ct": "11:00",
-  "captured_at_utc": "2026-12-31T17:56:11+00:00",
+  "captured_at_utc": "2027-01-01T17:47:52+00:00",
   "sources": {
     "spot": "live (FRED DHHNGSP)",
     "storage": "live (EIA API v2)",
@@ -24,23 +24,23 @@
     "storage_vs_5yr_pct": 0.06491,
     "storage_weekly_change_bcf": -101.0,
     "recent_hdd_anom_5d": -9.79,
-    "fwd_hdd_anom_5d": -18.88,
+    "fwd_hdd_anom_5d": -18.52,
     "fwd_cdd_5d": 0.0,
     "midwest_storage_vs_5yr_pct": 0.0,
     "weather_hdd_revision_1d": 0.0,
-    "fwd_hdd_anom_14d": -22.42,
+    "fwd_hdd_anom_14d": -22.57,
     "deep_freeze_days_14d": 0.0,
-    "storage_surprise_bcf": 6.9,
-    "yyc_min_temp_3d_f": 27.5,
-    "ext_hdd_anom_6_7d": -27.07
+    "storage_surprise_bcf": 6.0,
+    "yyc_min_temp_3d_f": 29.0,
+    "ext_hdd_anom_6_7d": -26.96
   },
   "risk_brief": {
     "status": "GREEN",
     "headline": "No critical OFO or curtailment flags detected",
-    "detail": "Northern Natural Gas public notice scan returned normal operating conditions.",
+    "detail": "Northern Natural Gas public notice & recent news scan returned normal operating conditions.",
     "notices_found": [],
     "source_url": "https://www.northernnaturalgas.com/",
-    "checked_at_utc": "2026-12-31T17:56:09+00:00",
+    "checked_at_utc": "2027-01-01T17:47:39+00:00",
     "feed_ok": true
   }
 }
