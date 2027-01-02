@@ -33,7 +33,7 @@ def _estimate_release_date(week_ending: date) -> date:
 def fetch_eia_storage(
     api_key: str | None = None, *, duoarea: str = "R48", limit: int = 320
 ) -> list[StoragePoint]:
-    """Fetch weekly working gas in storage from EIA API v2 (R48 = Lower 48, RMW = Midwest).
+    """Fetch weekly working gas in storage from EIA API v2 (R48 = Lower 48, R32 = Midwest).
 
     Raises RuntimeError if no EIA_API_KEY is configured so caller can fall back cleanly.
     """

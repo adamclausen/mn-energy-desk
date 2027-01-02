@@ -135,7 +135,7 @@ FEATURE_CATALOG: list[dict[str, str]] = [
     {
         "name": "midwest_storage_vs_5yr_pct",
         "group": "Fundamentals",
-        "meaning": "Midwest-region (EIA RMW) working gas vs. trailing 5-year norm (%). Incubating live.",
+        "meaning": "Midwest-region (EIA R32) working gas vs. trailing 5-year norm (%). Incubating live.",
         "cutoff": "release_date <= decision_date (Thu 9:30 AM CT)",
         "direction": "Local Midwest tightness matters more for MN delivery than national total alone.",
     },

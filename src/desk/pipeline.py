@@ -115,16 +115,16 @@ def _compute_weather_revision(decision_date: date, today_fwd_hdd_anom: float, ou
 
 
 def _compute_midwest_storage_pct(decision_date: date) -> float:
-    """Fetch EIA Midwest regional (RMW) working gas % vs trailing 5-yr norm, if EIA_API_KEY is set."""
+    """Fetch EIA Midwest regional (R32) working gas % vs trailing 5-yr norm, if EIA_API_KEY is set."""
     try:
-        mw_storage = fetch_eia_storage(duoarea="RMW")
+        mw_storage = fetch_eia_storage(duoarea="R32")
         avail = [s for s in mw_storage if s.release_date <= decision_date]
         if not avail:
             return 0.0
         latest = max(avail, key=lambda s: s.release_date)
         return round((latest.working_gas_bcf - latest.five_yr_avg_bcf) / max(latest.five_yr_avg_bcf, 1.0), 5)
     except Exception as exc:  # noqa: BLE001
-        logger.info("EIA Midwest (RMW) storage unavailable (%s); leaving at 0.0", exc)
+        logger.info("EIA Midwest (R32) storage unavailable (%s); leaving at 0.0", exc)
         return 0.0
 
 
