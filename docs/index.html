@@ -39,9 +39,9 @@
         <div class="kpi-sub">Lock 2,500 · Float 2,500 spot · Today: <strong>OPEN +2,500 MMBtu</strong></div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest P/L vs. Spot (2024–2026)</div>
-        <div class="kpi-value pos">+$31,826</div>
-        <div class="kpi-sub">Sharpe 1.48 · Ex-Outlier 2.06 · Net of $2,446 friction</div>
+        <div class="kpi-label">Live Paper P/L (Incubation)</div>
+        <div class="kpi-value ">Pending</div>
+        <div class="kpi-sub">0 settled · 1 live call(s) logged · awaiting 5d FRED print (backtest: +$31,826)</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">5-Day Expected Gas (P50)</div>
@@ -121,7 +121,7 @@
     </section>
 
     <section class="card">
-      <h2>Model Race: Baselines vs. Challenger vs. Champion (Net of Friction)</h2>
+      <h2>Historical Backtest Race (2024–2026, Pre-Launch Reference · Net of Friction)</h2>
       <p class="kpi-sub" style="margin-top:0;">Value+weather blend (70% 60d value [0.35 anchor], 30% storage/weather, 0.025x Open-Meteo+weather.gov rev tilt) + drawdown brake.</p>
       <div class="table-wrap">
         <table>
@@ -142,7 +142,7 @@
     </section>
 
     <section class="card">
-      <h2>Cumulative P/L vs. Buying Spot (2024–2026, Net of Friction)</h2>
+      <h2>Historical Backtest P/L Curve (2024–2026, Pre-Launch Reference)</h2>
       
     <div class="chart-box">
       <svg viewBox="0 0 980 300" width="100%" height="auto" role="img" aria-label="Cumulative hedge savings vs buying spot">
@@ -159,8 +159,8 @@
     </section>
 
     <section class="card">
-      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5d Window · 5,000 MMBtu/wk)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
+      <h2>Live Paper Trade Log &amp; P/L (Rolling 5d Window · 5,000 MMBtu/wk)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded (<code>$0.04/MMBtu</code> friction). Each row auto-settles once 5 real trading days print on FRED.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -170,12 +170,12 @@
               <th class="num">Target %</th>
               <th class="num">Locked (MMBtu)</th>
               <th class="num">Spot (T-1)</th>
-              <th class="num">Est. Friction</th>
+              <th class="num">Live P/L</th>
               <th class="num">P10 / P50 / P90</th>
               <th>Risk</th>
             </tr>
           </thead>
-          <tbody><tr><td>2026-12-29</td><td><span class='badge blue'>OPEN +2,500 MMBtu</span></td><td class='num'>50%</td><td class='num'>2,500</td><td class='num'>$2.70</td><td class='num'>$20.00</td><td class='num'>$2.13 / $2.80 / $3.47</td><td><span class='badge green'>GREEN</span></td></tr></tbody>
+          <tbody><tr><td>2026-12-29</td><td><span class='badge blue'>OPEN +2,500 MMBtu</span></td><td class='num'>50%</td><td class='num'>2,500</td><td class='num'>$2.70</td><td class='num'><span style='color:var(--muted);'>Pending</span></td><td class='num'>$2.13 / $2.80 / $3.47</td><td><span class='badge green'>GREEN</span></td></tr></tbody>
         </table>
       </div>
     </section>

@@ -359,6 +359,42 @@ def run_pipeline(*, offline_seed: bool = False, write_overview: bool = False) ->
     _write_snapshot(decision_date, feat, brief, sources)
     ledger_rows = _update_ledger(decision_date, feat, calls, brief, sources)
 
+    # Auto-settle any live ledger rows whose 5-trading-day forward window has now printed on FRED
+    spot_dates = [p.obs_date for p in spot]
+    spot_by_date = {p.obs_date: p.price_usd_mmbtu for p in spot}
+    date_to_idx = {d: i for i, d in enumerate(spot_dates)}
+    prev_h = 0.0
+    for r in ledger_rows:
+        dd_str = str(r.get("decision_date", ""))
+        try:
+            dd = date.fromisoformat(dd_str)
+        except ValueError:
+            continue
+        cur_h = float(r.get("champion_hedge_ratio", 0.0))  # type: ignore[arg-type]
+        idx = date_to_idx.get(dd)
+        if idx is not None and idx + 5 <= len(spot_dates):
+            fwd_avg = sum(spot_by_date[spot_dates[idx + k]] for k in range(5)) / 5.0
+            from desk.backtest import score_hedge_day
+
+            net_usd, fric_usd, _ = score_hedge_day(
+                spot_t1=float(r.get("spot_t1", spot_by_date[dd])),  # type: ignore[arg-type]
+                realized_fwd_avg=fwd_avg,
+                hedge_ratio=cur_h,
+                prev_hedge_ratio=prev_h,
+                load_mmbtu_per_day=REFERENCE_LOAD_MMBTU_PER_DAY,
+                friction_usd_mmbtu=FRICTION_USD_PER_MMBTU,
+            )
+            r["settled"] = True
+            r["realized_5d_avg"] = round(fwd_avg, 3)
+            r["live_pnl_usd"] = round(net_usd, 2)
+            r["live_friction_usd"] = round(fric_usd, 2)
+        else:
+            r["settled"] = False
+            r["realized_5d_avg"] = None
+            r["live_pnl_usd"] = None
+        prev_h = cur_h
+    (LEDGER_DIR / "paper_ledger.json").write_text(json.dumps(ledger_rows, indent=2), encoding="utf-8")
+
     charts = _build_cockpit_charts(spot, storage, weather, decision_date)
     charts_path = DATA_DIR / "cache" / "cockpit_charts.json"
     charts_path.parent.mkdir(parents=True, exist_ok=True)

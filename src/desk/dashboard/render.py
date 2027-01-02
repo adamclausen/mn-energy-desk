@@ -398,10 +398,36 @@ def _render_index(state: dict[str, object]) -> str:
 
     latest_action = str(trade_entries[-1]["action"]) if trade_entries else f"TARGET {champ_ratio * 100:.0f}%"
 
+    # Summarize live incubation P/L (strictly post-launch ledger rows)
+    settled_rows = [r for r in ledger if r.get("settled") and isinstance(r.get("live_pnl_usd"), (int, float))]
+    live_settled_count = len(settled_rows)
+    live_total_pnl = sum(float(r["live_pnl_usd"]) for r in settled_rows)  # type: ignore[arg-type]
+    live_wins = sum(1 for r in settled_rows if float(r["live_pnl_usd"]) > 0)  # type: ignore[arg-type]
+    live_win_rate = (live_wins / live_settled_count * 100.0) if live_settled_count else 0.0
+    if live_settled_count == 0:
+        live_pnl_val = "Pending"
+        live_pnl_cls = ""
+        live_pnl_sub = (
+            f"0 settled · {len(ledger)} live call(s) logged · awaiting 5d FRED print "
+            f"(backtest: {_fmt_usd(float(champ_m['total_savings_usd']), signed=True)})"
+        )
+    else:
+        live_pnl_val = _fmt_usd(live_total_pnl, signed=True)
+        live_pnl_cls = "pos" if live_total_pnl > 0 else ("neg" if live_total_pnl < 0 else "")
+        live_pnl_sub = (
+            f"{live_settled_count} settled · {live_win_rate:.0f}% win rate · "
+            f"backtest: {_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}"
+        )
+
     ledger_rows = []
-    for te in reversed(trade_entries[-15:]):
+    for te, raw_r in zip(reversed(trade_entries[-15:]), reversed(ledger[-15:])):
         rs = str(te["risk_status"]).lower()
         r_cls = rs if rs in ("green", "amber", "red") else "muted"
+        if raw_r.get("settled") and isinstance(raw_r.get("live_pnl_usd"), (int, float)):
+            lp = float(raw_r["live_pnl_usd"])  # type: ignore[arg-type]
+            pnl_cell = f"<span class='{'pos' if lp > 0 else ('neg' if lp < 0 else '')}'>{_fmt_usd(lp, signed=True)}</span>"
+        else:
+            pnl_cell = "<span style='color:var(--muted);'>Pending</span>"
         ledger_rows.append(
             f"<tr>"
             f"<td>{html.escape(str(te['decision_date']))}</td>"
@@ -409,7 +435,7 @@ def _render_index(state: dict[str, object]) -> str:
             f"<td class='num'>{float(te['ratio_pct']):.0f}%</td>"  # type: ignore[arg-type]
             f"<td class='num'>{int(te['locked_mmbtu']):,}</td>"  # type: ignore[arg-type]
             f"<td class='num'>${float(te['spot_t1']):.2f}</td>"  # type: ignore[arg-type]
-            f"<td class='num'>${float(te['est_fric']):.2f}</td>"  # type: ignore[arg-type]
+            f"<td class='num'>{pnl_cell}</td>"
             f"<td class='num'>${float(te['p10']):.2f} / ${float(te['p50']):.2f} / ${float(te['p90']):.2f}</td>"  # type: ignore[arg-type]
             f"<td><span class='badge {r_cls}'>{html.escape(str(te['risk_status']))}</span></td>"
             f"</tr>"
@@ -511,9 +537,9 @@ def _render_index(state: dict[str, object]) -> str:
         <div class="kpi-sub">Lock {locked_mmbtu:,} · Float {float_mmbtu:,} spot · Today: <strong>{html.escape(latest_action)}</strong></div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Backtest P/L vs. Spot (2024–2026)</div>
-        <div class="kpi-value {'pos' if float(champ_m['total_savings_usd']) >= 0 else 'neg'}">{_fmt_usd(float(champ_m['total_savings_usd']), signed=True)}</div>
-        <div class="kpi-sub">Sharpe {float(champ_m['sharpe']):.2f} · Ex-Outlier {float(champ_m['ex_outlier_sharpe']):.2f} · Net of ${float(champ_m['friction_paid_usd']):,.0f} friction</div>
+        <div class="kpi-label">Live Paper P/L (Incubation)</div>
+        <div class="kpi-value {live_pnl_cls}">{live_pnl_val}</div>
+        <div class="kpi-sub">{live_pnl_sub}</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">5-Day Expected Gas (P50)</div>
@@ -565,7 +591,7 @@ def _render_index(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Model Race: Baselines vs. Challenger vs. Champion (Net of Friction)</h2>
+      <h2>Historical Backtest Race (2024–2026, Pre-Launch Reference · Net of Friction)</h2>
       <p class="kpi-sub" style="margin-top:0;">{html.escape(str(champ['rationale']))}</p>
       <div class="table-wrap">
         <table>
@@ -586,13 +612,13 @@ def _render_index(state: dict[str, object]) -> str:
     </section>
 
     <section class="card">
-      <h2>Cumulative P/L vs. Buying Spot (2024–2026, Net of Friction)</h2>
+      <h2>Historical Backtest P/L Curve (2024–2026, Pre-Launch Reference)</h2>
       {pnl_svg}
     </section>
 
     <section class="card">
-      <h2>Daily Trade Log &amp; Execution Blotter (Rolling 5d Window · 5,000 MMBtu/wk)</h2>
-      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded, incurring <code>$0.04/MMBtu</code> friction on volume adjusted.</p>
+      <h2>Live Paper Trade Log &amp; P/L (Rolling 5d Window · 5,000 MMBtu/wk)</h2>
+      <p class="kpi-sub" style="margin-top:0;">Re-evaluated every weekday at 11:00 AM CT. Only the <em>delta</em> vs. prior day is traded (<code>$0.04/MMBtu</code> friction). Each row auto-settles once 5 real trading days print on FRED.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -602,7 +628,7 @@ def _render_index(state: dict[str, object]) -> str:
               <th class="num">Target %</th>
               <th class="num">Locked (MMBtu)</th>
               <th class="num">Spot (T-1)</th>
-              <th class="num">Est. Friction</th>
+              <th class="num">Live P/L</th>
               <th class="num">P10 / P50 / P90</th>
               <th>Risk</th>
             </tr>
